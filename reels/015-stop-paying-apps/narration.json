@@ -1,0 +1,42 @@
+[
+ {
+  "id": "hook",
+  "text": "You already have AI. Stop paying for these four apps.",
+  "caps": "You already have **AI.**|Stop **paying**|for these four apps."
+ },
+ {
+  "id": "s1",
+  "text": "One. PDF converters. Ask Claude: turn this Word doc into a PDF.",
+  "caps": "One. PDF **converters.**|Ask Claude:|turn this Word doc|into a **PDF.**"
+ },
+ {
+  "id": "s2",
+  "text": "Two. PDF to Excel tools. Upload the PDF and say: put these tables in a spreadsheet.",
+  "caps": "Two. PDF to **Excel** tools.|Upload the PDF and say:|put these **tables**|in a spreadsheet."
+ },
+ {
+  "id": "s3",
+  "text": "Three. Slide makers. Give it your notes and ask for a deck.",
+  "caps": "Three. Slide **makers.**|Give it your notes|and ask for a **deck.**"
+ },
+ {
+  "id": "s4",
+  "text": "Four. Resume builders. Paste your experience and ask for a resume in Word.",
+  "caps": "Four. Resume **builders.**|Paste your experience|and ask for a **resume**|in Word."
+ },
+ {
+  "id": "setting",
+  "text": "It works on the free plan. Just check that Create and edit files is on, in Settings.",
+  "caps": "It works on|the **free** plan.|Just check that|**Create and edit files**|is on, in Settings."
+ },
+ {
+  "id": "tip",
+  "text": "Files can be up to thirty megabytes. And always check the result before you send it.",
+  "caps": "Files up to **30 MB.**|And always **check**|the result|before you send it."
+ },
+ {
+  "id": "cta",
+  "text": "Which app are you cancelling first?",
+  "caps": "Which app are you|**cancelling** first?"
+ }
+]

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 015 — Stop paying for these apps</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --or:#D97757;--orbg:#FBEDE7;--red:#D93A3A;--redbg:#FCE9E9;--blue:#2F6FEB;--bluebg:#E8F0FE}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 24px "Inter";letter-spacing:.12em;color:var(--muted)}
+
+  /* hook: subscriptions */
+  #subs{left:90px;top:300px;width:900px;padding:34px 0 14px}
+  #subs .cap{padding:0 40px 10px}
+  .srow{position:relative;display:flex;align-items:center;gap:26px;padding:24px 40px;border-top:2px solid var(--hair)}
+  .srow .n{flex:1;font:700 40px "Inter"}
+  .srow .pr{font:700 34px "Inter";color:var(--muted);padding:8px 18px;border-radius:14px;background:#F2F0F4}
+  .strike{position:absolute;left:30px;top:50%;height:7px;border-radius:4px;background:var(--red);transform-origin:left center;transform:scaleX(0);width:calc(100% - 60px)}
+  #all{left:170px;top:1000px;width:740px;padding:28px 34px;display:flex;align-items:center;gap:24px;border:4px solid var(--or)}
+  #all b{font:800 42px "Inter"}#all span{display:block;font:600 28px "Inter";color:var(--green);margin-top:4px}
+
+  /* swap scenes */
+  .chip{left:0;right:0;top:300px;text-align:center;opacity:0}
+  .chip > span{position:relative;display:inline-flex;align-items:center;gap:18px;padding:16px 30px;border-radius:999px;background:#fff;
+        box-shadow:0 14px 40px rgba(0,0,0,.08);font:700 38px "Inter"}
+  .chip .num{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 30px "Inter"}
+  .chip .pr{font:700 30px "Inter";color:var(--muted);padding:6px 14px;border-radius:12px;background:#F2F0F4}
+  .chip .strike{left:96px;width:calc(100% - 116px)}
+  .chat{left:90px;top:440px;width:900px;padding:30px 36px 34px}
+  .chat .hd{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .att{margin-left:auto;width:fit-content;display:flex;align-items:center;gap:16px;padding:14px 22px;border:2px solid #E4E1E8;border-radius:20px;font:600 28px "Inter";opacity:0}
+  .ub{margin-left:auto;margin-top:14px;width:fit-content;max-width:720px;padding:20px 28px;border-radius:28px 28px 8px 28px;background:#F0EEE6;font:500 36px/1.3 "Inter";opacity:0}
+  .rep{display:flex;align-items:center;gap:16px;margin-top:30px;font:500 30px "Inter";color:var(--muted);opacity:0}
+  .dots i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--or);margin-right:8px}
+  .out{display:flex;align-items:center;gap:26px;margin-top:20px;padding:24px 28px;border-radius:26px;border:3px solid var(--hair);opacity:0}
+  .out .t{flex:1;font:700 36px "Inter"}.out .t span{display:block;font:500 24px "Inter";color:var(--muted);margin-top:4px}
+  .dl{padding:14px 24px;border-radius:16px;background:var(--ink);color:#fff;font:700 26px "Inter"}
+
+  /* settings */
+  #plan{left:0;right:0;top:300px;text-align:center;opacity:0}
+  #plan span{display:inline-block;padding:16px 34px;border-radius:999px;background:var(--greenbg);color:var(--green);font:800 32px "Inter";letter-spacing:.12em}
+  #set{left:90px;top:430px;width:900px;padding:30px 0 10px;display:flex}
+  #nav{width:270px;padding:0 0 0 24px;border-right:2px solid var(--hair)}
+  #nav div{padding:16px 20px;border-radius:16px;font:600 28px "Inter";color:var(--muted);margin-bottom:6px}
+  #nav .on{background:var(--lilac);color:var(--purple)}
+  #pane{flex:1;padding:0 34px}
+  .pr2{display:flex;align-items:center;gap:20px;padding:24px 0;border-bottom:2px solid var(--hair)}
+  .pr2:last-child{border-bottom:none}
+  .pr2 .t{flex:1;font:700 31px "Inter"}.pr2 .t span{display:block;font:500 23px/1.3 "Inter";color:var(--muted);margin-top:6px}
+  .pr2.hl{background:var(--lilac);margin:0 -20px;padding:24px 20px;border-radius:20px}
+  .tg{width:88px;height:50px;border-radius:25px;background:#DCD9E0;position:relative;flex:none}
+  .tg i{position:absolute;top:5px;left:5px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+  /* tip */
+  #tip{left:110px;top:380px;width:860px;padding:14px 0}
+  .trow{display:flex;align-items:center;gap:30px;padding:36px 44px;opacity:0}
+  .trow+.trow{border-top:2px solid var(--hair)}
+  .trow .ic{width:110px;height:110px;border-radius:28px;display:flex;align-items:center;justify-content:center;flex:none}
+  .trow .t{font:800 50px/1.1 "Inter"}.trow .t span{display:block;font:500 30px "Inter";color:var(--muted);margin-top:8px}
+
+  #recap{left:110px;top:300px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:22px;padding:22px 40px;border-top:2px solid var(--hair);font:600 34px/1.25 "Inter";opacity:0}
+  .rrow .arr{color:var(--muted);font-weight:500}
+  #handle{left:0;right:0;top:1060px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+  #illus{left:0;right:0;top:1160px;text-align:center;font:500 24px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="abs" id="illus">Illustrative screens</div>
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,f)=>s.start+(s.end-s.start)*f;
+
+// file icon: colored page with label
+const FC={PDF:['#E5484D','#FCE9E9'],XLSX:['#2E9E5B','#E3F4EA'],PPTX:['#D97757','#FBEDE7'],DOCX:['#2F6FEB','#E8F0FE'],TXT:['#7a7680','#F2F0F4']};
+const fileIcon=(k,w=84)=>{const [c,bg]=FC[k],h=Math.round(w*1.22);return `<svg width="${w}" height="${h}" viewBox="0 0 60 73"><path d="M4 6a5 5 0 0 1 5-5h29l18 18v47a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="${bg}" stroke="${c}" stroke-width="3"/><path d="M38 1v18h18" fill="none" stroke="${c}" stroke-width="3"/><rect x="0" y="40" width="${k.length>3?52:44}" height="20" rx="5" fill="${c}"/><text x="${k.length>3?26:22}" y="55" text-anchor="middle" font-family="Inter" font-weight="800" font-size="${k.length>3?13:15}" fill="#fff">${k}</text></svg>`};
+const claudeMark=s=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><g stroke="#D97757" stroke-width="5" stroke-linecap="round">${[0,30,60,90,120,150].map(a=>`<line x1="20" y1="5" x2="20" y2="35" transform="rotate(${a} 20 20)"/>`).join('')}</g></svg>`;
+
+const APPS=[
+  {id:'s1',name:'PDF converter',att:['DOCX','Contract draft.docx'],ask:'Turn this Word doc into a PDF.',out:['PDF','Contract draft.pdf','PDF · ready to send']},
+  {id:'s2',name:'PDF to Excel tool',att:['PDF','Bank statement.pdf'],ask:'Put these tables in a spreadsheet.',out:['XLSX','Statement tables.xlsx','Spreadsheet · 3 sheets']},
+  {id:'s3',name:'Slide maker',att:['TXT','Meeting notes.txt'],ask:'Turn my notes into a deck.',out:['PPTX','Project kickoff.pptx','Presentation · 8 slides']},
+  {id:'s4',name:'Resume builder',att:null,ask:'Here’s my experience. Make my resume in Word.',out:['DOCX','Resume.docx','Word document · 1 page']},
+];
+
+let html=`
+<div class="card" id="subs"><div class="cap">MY SUBSCRIPTIONS</div>
+  ${APPS.map(a=>`<div class="srow">${fileIcon(a.out[0],56)}<span class="n">${a.name}</span><span class="pr">$ / mo</span><span class="strike"></span></div>`).join('')}
+</div>
+<div class="card" id="all">${claudeMark(70)}<div><b>Your AI already does this</b><span>✓ All four, in one chat</span></div></div>`;
+APPS.forEach((a,i)=>{html+=`
+<div class="abs chip" id="${a.id}c"><span><span class="num">${i+1}</span>${a.name}<span class="pr">$ / mo</span><span class="strike"></span></span></div>
+<div class="card chat" id="${a.id}m">
+  <div class="hd">${claudeMark(40)}<span class="cap">CLAUDE</span></div>
+  ${a.att?`<div class="att">${fileIcon(a.att[0],40)}${a.att[1]}</div>`:''}
+  <div class="ub">${a.ask}</div>
+  <div class="rep">${claudeMark(34)}<span class="msg">Working on it</span><span class="dots"><i></i><i></i><i></i></span></div>
+  <div class="out">${fileIcon(a.out[0],84)}<div class="t">${a.out[1]}<span>${a.out[2]}</span></div><span class="dl">Download</span></div>
+</div>`;});
+html+=`
+<div class="abs" id="plan"><span>✓ FREE PLAN</span></div>
+<div class="card" id="set">
+  <div id="nav"><div>General</div><div>Profile</div><div class="on">Capabilities</div><div>Connectors</div></div>
+  <div id="pane"><div class="cap" style="padding:8px 0 6px">CAPABILITIES</div>
+    <div class="pr2 hl" id="cef"><div class="t">Create and edit files<span>Make docs, sheets, slides and PDFs</span></div><span class="tg" id="tgf"><i></i></span></div>
+  </div>
+</div>
+<div class="card" id="tip">
+  <div class="trow"><span class="ic" style="background:var(--lilac)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span><div class="t">30 MB<span>max per file</span></div></div>
+  <div class="trow"><span class="ic" style="background:var(--greenbg)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2E9E5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/><path d="M8 11l2 2 4-4"/></svg></span><div class="t">Check it<span>before you send it</span></div></div>
+</div>
+<div class="card" id="recap"><div class="cap">YOU ALREADY HAVE IT</div>
+  <div class="rrow">${fileIcon('DOCX',44)}<span class="arr">→</span>${fileIcon('PDF',44)}Word to PDF</div>
+  <div class="rrow">${fileIcon('PDF',44)}<span class="arr">→</span>${fileIcon('XLSX',44)}PDF to Excel</div>
+  <div class="rrow">${fileIcon('TXT',44)}<span class="arr">→</span>${fileIcon('PPTX',44)}Notes to slides</div>
+  <div class="rrow">${fileIcon('TXT',44)}<span class="arr">→</span>${fileIcon('DOCX',44)}Text to resume</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>`;
+$('stage').innerHTML=html;
+document.querySelectorAll('.on1').forEach(e=>{e.style.background='var(--green)';e.firstElementChild.style.transform='translateX(38px)'});
+
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=Math.max(0,s.start+(s.end-s.start)*acc/tot-.08);acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d,s.id,c.replace(/\*\*/g,'')]);});
+});
+chunks[0][0]=0; // first caption on screen at frame 0
+const chunkAt=(id,txt)=>{const c=chunks.find(c=>c[2]===id&&c[3].startsWith(txt));return c?c[0]:S[id].start};
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=i===0?1:p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  // HOOK: list fully visible at frame 0; strikes on "Stop paying"
+  const H=S.hook,ts=chunkAt('hook','Stop');
+  const hk=1-p(t,H.next-.2,.2);$('subs').style.opacity=hk;
+  document.querySelectorAll('#subs .strike').forEach((e,i)=>{e.style.transform=`scaleX(${p(t,ts+i*.14,.3)})`;});
+  document.querySelectorAll('#subs .srow').forEach((r,i)=>{r.style.opacity=lerp(1,.55,p(t,ts+i*.14+.2,.3));});
+  const ta=ts+.9;const ak=live(t,ta,H.next,.25);$('all').style.opacity=ak;$('all').style.transform=`scale(${lerp(.7,1,bk((t-ta)/.4))})`;
+
+  // SWAPS
+  APPS.forEach(a=>{const s=S[a.id];
+    const c=$(a.id+'c');const ck=live(t,s.start,s.next);c.style.opacity=ck;c.style.transform=`translateY(${(1-p(t,s.start,.4))*-24}px)`;
+    c.querySelector('.strike').style.transform=`scaleX(${p(t,s.start+.55,.3)})`;
+    const m=$(a.id+'m');pop(m,t,s.start-.05,s.next);
+    const ta2=chunkAt(a.id,a.id==='s4'?'Paste':a.id==='s1'?'Ask':a.id==='s3'?'Give':'Upload');
+    const att=m.querySelector('.att');if(att){const k=p(t,ta2-.1,.3);att.style.opacity=k;att.style.transform=`translateY(${(1-k)*-16}px)`;}
+    const ub=m.querySelector('.ub');const uk=p(t,ta2+.35,.3);ub.style.opacity=uk;ub.style.transform=`translateY(${(1-uk)*20}px)`;
+    const tr=at(s,.62),to=at(s,.8);
+    const rep=m.querySelector('.rep');rep.style.opacity=p(t,tr,.25);
+    rep.querySelector('.msg').textContent=t<to?'Working on it':'Done. Here’s your file:';
+    rep.querySelector('.dots').style.display=t<to?'inline':'none';
+    rep.querySelectorAll('.dots i').forEach((d,j)=>{d.style.opacity=.3+.7*Math.max(0,Math.sin(t*8-j*.9));});
+    const out=m.querySelector('.out');const ok=p(t,to,.3);out.style.opacity=ok;out.style.transform=`scale(${lerp(.85,1,bk((t-to)/.4))})`;
+  });
+
+  // SETTINGS
+  const G=S.setting;const pk=live(t,G.start,G.next);$('plan').style.opacity=pk;$('plan').style.transform=`scale(${lerp(.8,1,bk((t-G.start)/.4))})`;
+  pop($('set'),t,G.start-.05,G.next);
+  const tf=chunkAt('setting','is on');const fk=p(t,tf,.3);$('tgf').style.background=fk>.5?'var(--green)':'#DCD9E0';$('tgf').firstElementChild.style.transform=`translateX(${fk*38}px)`;
+
+  // TIP
+  const T=S.tip;pop($('tip'),t,T.start,T.next);
+  document.querySelectorAll('#tip .trow').forEach((r,i)=>{const a=i?chunkAt('tip','And'):T.start+.1,k=p(t,a,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+
+  $('illus').style.opacity=live(t,S.s1.start,S.cta.start)*.9;
+
+  // CTA
+  const Q=S.cta;const qk=p(t,Q.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=Q.start+.05+i*.14,k=p(t,a,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,Q.start+.7,.4);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+You already have AI. Why are you paying for these apps? 💸
+
+Claude can create and convert files for you. Just ask:
+
+1️⃣ PDF converter → "Turn this Word doc into a PDF."
+2️⃣ PDF to Excel tool → upload the PDF: "Put these tables in a spreadsheet."
+3️⃣ Slide maker → paste your notes: "Turn my notes into a deck."
+4️⃣ Resume builder → paste your experience: "Make my resume in Word."
+
+✅ Works on the free plan, on web, desktop and mobile.
+⚙️ If it doesn't work, check Settings → Capabilities → "Create and edit files" is on.
+📎 Files up to 30 MB each.
+👀 Always check the result before you send it.
+🔒 What you upload goes to Claude, so think twice before uploading sensitive documents.
+
+Screens in the video are illustrative.
+
+Which app are you cancelling first? 🤖
+
+#AI #Claude #AItools #productivity #freetutorial #PDF #Excel
