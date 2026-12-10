@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avatar options</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#ddd;display:flex;gap:40px;padding:40px;flex-wrap:wrap;font-family:"Inter",sans-serif}
+  .av{width:1080px;height:1080px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .purple{background:radial-gradient(90% 90% at 35% 30%,#9B2BE8 0%,#820AD1 55%,#6A06AD 100%)}
+  .paper{background:radial-gradient(90% 90% at 50% 40%,#FFFFFF 0%,#F0F0F0 60%,#E2E2E2 100%)}
+  .tile{width:620px;height:620px;border-radius:170px;background:#fff;display:flex;align-items:center;justify-content:center;
+        box-shadow:0 60px 120px rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.06)}
+</style>
+</head>
+<body>
+
+<!-- A: candle flame, white on purple -->
+<div class="av purple" id="A">
+  <svg width="560" height="560" viewBox="0 0 100 100">
+    <path d="M50 6 C 66 26, 80 42, 80 62 A 30 30 0 0 1 20 62 C 20 50, 26 41, 33 33 C 34 42, 38 47, 43 49 C 41 34, 44 20, 50 6 Z" fill="#fff"/>
+    <path d="M50 52 C 57 60, 61 65, 61 72 A 11 11 0 0 1 39 72 C 39 65, 43 60, 50 52 Z" fill="#820AD1"/>
+  </svg>
+</div>
+
+<!-- B: code brackets, white on purple -->
+<div class="av purple" id="B">
+  <svg width="600" height="600" viewBox="0 0 24 24"><path d="M8.2 6.5L3 12l5.2 5.5M15.8 6.5L21 12l-5.2 5.5M13.6 4.2l-3.2 15.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- C: flame inside the floating tile, like the reels -->
+<div class="av paper" id="C">
+  <div class="tile">
+    <svg width="400" height="400" viewBox="0 0 100 100">
+      <path d="M50 6 C 66 26, 80 42, 80 62 A 30 30 0 0 1 20 62 C 20 50, 26 41, 33 33 C 34 42, 38 47, 43 49 C 41 34, 44 20, 50 6 Z" fill="#820AD1"/>
+      <path d="M50 52 C 57 60, 61 65, 61 72 A 11 11 0 0 1 39 72 C 39 65, 43 60, 50 52 Z" fill="#fff"/>
+    </svg>
+  </div>
+</div>
+
+<!-- D: the whole candle, white on purple -->
+<div class="av purple" id="D">
+  <svg width="600" height="600" viewBox="0 0 100 100">
+    <path d="M50 8 C 58 18, 64 26, 64 34 A 14 14 0 0 1 36 34 C 36 26, 42 18, 50 8 Z" fill="#fff"/>
+    <path d="M50 27 C 53 31, 55 34, 55 37 A 5 5 0 0 1 45 37 C 45 34, 47 31, 50 27 Z" fill="#820AD1"/>
+    <rect x="48.6" y="47" width="2.8" height="7" rx="1.4" fill="#fff"/>
+    <rect x="37" y="55" width="26" height="37" rx="6" fill="#fff"/>
+  </svg>
+</div>
+
+</body>
+</html>
