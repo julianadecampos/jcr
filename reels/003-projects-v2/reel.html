@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 003 — Claude Projects v2</title>
+<style>
+  :root{
+    --ink:#141217; --muted:#7a7680; --hair:rgba(20,18,23,.08);
+    --purple:#820AD1; --lilac:#F1E8FA; --green:#2E9E5B; --greenbg:#E3F4EA;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 40%,#FAFAFA 0%,#F0F0F0 55%,#E4E4E4 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05);opacity:0;will-change:transform,opacity}
+  .mini{width:300px;height:112px;border-radius:26px;padding:28px 30px;display:flex;flex-direction:column;gap:16px}
+  .mini i{display:block;height:14px;border-radius:7px;background:rgba(20,18,23,.10)}
+  .mini i:first-child{background:rgba(20,18,23,.18)}
+
+  /* prompt box */
+  .prompt{width:860px;left:110px;padding:40px 44px 30px}
+  .ptext{font:400 44px/1.32 "Inter";letter-spacing:-.015em;min-height:116px}
+  .cursor{display:inline-block;width:3px;height:48px;background:var(--purple);vertical-align:-9px;margin-left:2px}
+  .pbar{display:flex;align-items:center;justify-content:space-between;margin-top:28px}
+  .plus{width:52px;height:52px;border-radius:14px;border:2px solid var(--hair);display:flex;align-items:center;justify-content:center;font:300 34px "Inter";color:var(--muted)}
+  .send{width:56px;height:56px;border-radius:16px;background:var(--purple);display:flex;align-items:center;justify-content:center}
+  .chip{display:inline-flex;align-items:center;gap:14px;background:var(--lilac);border-radius:16px;padding:12px 20px;font:600 32px "Inter";color:var(--ink);margin-bottom:24px}
+
+  /* node tile + connector */
+  .tile{width:132px;height:132px;border-radius:34px;display:flex;align-items:center;justify-content:center}
+  .wire{width:3px;background:var(--ink);border-radius:2px;transform-origin:top}
+
+  /* coordinator card */
+  #coord{left:120px;width:840px;top:560px}
+  #coordHead{display:flex;align-items:center;gap:26px;padding:36px 40px}
+  .ico{width:84px;height:84px;border-radius:22px;background:var(--lilac);display:flex;align-items:center;justify-content:center;flex:none}
+  .t1{font:700 46px "Inter";letter-spacing:-.02em}
+  .t2{font:400 32px "Inter";color:var(--muted);margin-top:6px}
+  #coordList{border-top:2px solid var(--hair);overflow:hidden;height:0}
+  .cap{font:600 26px "Inter";letter-spacing:.12em;color:var(--muted);padding:30px 40px 6px}
+  .row{display:flex;align-items:center;gap:26px;padding:24px 40px;font:600 44px "Inter";letter-spacing:-.015em;border-bottom:2px solid var(--hair);opacity:0}
+  .row:last-child{border-bottom:0}
+  .badge{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}
+  .ok{background:var(--greenbg)} .nx{background:var(--lilac)}
+
+  /* final prompt card */
+  #final{left:90px;width:900px;top:300px;padding:48px 52px}
+  #final .cap{padding:0 0 26px}
+  #final p{font:400 37px/1.42 "Inter";letter-spacing:-.01em;margin-bottom:22px}
+  #final b{font-weight:700}
+
+  /* big headline */
+  #headline{left:90px;right:90px;top:560px;text-align:center;font:500 112px/1.04 "Inter";letter-spacing:-.045em;opacity:0}
+  #headline b{font-weight:800}
+
+  /* kinetic captions */
+  #captions{position:absolute;left:80px;right:80px;top:1215px;height:220px}
+  .capline{position:absolute;inset:0;display:flex;flex-wrap:nowrap;white-space:nowrap;justify-content:center;align-content:flex-start;
+           gap:0 .26em;font:500 74px/1.14 "Inter";letter-spacing:-.035em;text-align:center}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+
+<div id="minis"></div>
+
+<!-- typing chat (problem) -->
+<div class="card prompt" id="chatA" style="top:560px">
+  <div class="ptext" id="typeA"></div>
+  <div class="pbar"><div class="plus">+</div><div class="send"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</div>
+
+<!-- node: project tile -> coordinator -->
+<div class="card tile" id="tile" style="left:474px;top:330px">
+  <svg width="64" height="64" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="#820AD1" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</div>
+<div class="abs wire" id="wire1" style="left:539px;top:470px;height:82px"></div>
+
+<div class="card" id="coord">
+  <div id="coordHead">
+    <div class="ico"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z M14 4v4h4 M9.5 12.5h6 M9.5 16h4" fill="none" stroke="#820AD1" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+    <div><div class="t1">Coordinator note</div><div class="t2">Updated after every task</div></div>
+  </div>
+  <div id="coordList">
+    <div class="row" id="r1"><span class="badge ok"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Research done</div>
+    <div class="row" id="r2"><span class="badge ok"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Draft done</div>
+    <div class="row" id="r3"><span class="badge nx"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5L18.5 12 13 17.5" fill="none" stroke="#820AD1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Next: review</div>
+  </div>
+</div>
+
+<!-- new chat (beat 03) -->
+<div class="abs wire" id="wire2" style="left:539px;top:0;height:90px"></div>
+<div class="card prompt" id="chatB" style="top:860px">
+  <div class="chip"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z M14 4v4h4" fill="none" stroke="#820AD1" stroke-width="2" stroke-linejoin="round"/></svg>Coordinator note</div>
+  <div class="ptext" id="typeB" style="min-height:58px"></div>
+  <div class="pbar"><div class="plus">+</div><div class="send" id="sendB"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</div>
+
+<div class="abs" id="headline">Feels like a<br><b>small team.</b></div>
+
+<div class="card" id="final">
+  <div class="cap">THE COORDINATOR PROMPT</div>
+  <p>You are the coordinator for this project.</p>
+  <p>After each task, update the coordinator note with: <b>1. What's done&nbsp; 2. What's left&nbsp; 3. Next step.</b> Keep it short.</p>
+  <p style="margin:0">At the start of every new chat, read the note first and continue from there. Don't ask me to re&#8209;explain.</p>
+</div>
+
+<div id="captions"></div>
+
+<script>
+const DURATION = 36;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const win=(t,a,b,fi=.45,fo=.3)=>p(t,a,fi)*(1-p(t,b-fo,fo)); // fade in at a, out ending at b
+
+// ---- captions: word-by-word blur-in, **bold** key word ----
+const CAPS=[
+  [0.15,2.95,"Still jumping between|**12** Claude chats?"],
+  [3.2,5.5,"Every chat|**forgets** the rest."],
+  [5.7,7.95,"You re&#8209;explain|**everything.**"],
+  [8.2,11.95,"One Project.|One **coordinator** note."],
+  [12.2,16.95,"After each task,|**update** the note."],
+  [17.2,21.95,"Next chat starts|from the **note.**"],
+  [22.2,25.95,"that actually **knows**|what's going on."],
+  [26.3,36,"Copy it.|**Save** this for later."],
+];
+// Split each caption into short single-line chunks (<= 20 chars), shown one after another.
+const capChunks=[];
+CAPS.forEach(([a,b,txt])=>{
+  const groups=txt.split('|').map(c=>c.split(' '));
+  const total=b-a, n=groups.length;
+  // last chunk holds longer: give it 1.6x share
+  const share=total/(n-1+1.6);
+  groups.forEach((g,gi)=>{
+    const ca=a+gi*share, cb=gi===n-1?b:a+(gi+1)*share;
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=g.map(w=>{const bold=w.startsWith('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${bold?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);capChunks.push([ca,cb,d]);
+  });
+});
+// ---- 12 mini chats ----
+const MINI=[[90,380],[420,340],[740,410],[60,560],[400,520],[720,600],[110,740],[440,700],[760,790],[70,920],[400,880],[700,960]];
+const minis=MINI.map(([x,y],i)=>{const d=document.createElement('div');d.className='card mini';
+  d.style.left=x+'px';d.style.top=y+'px';d.innerHTML=`<i style="width:${55+(i*23)%35}%"></i><i style="width:${70+(i*41)%28}%"></i>`;
+  $('minis').appendChild(d);return d;});
+
+const TYPE_A="As I said before, the project is about…";
+const TYPE_B="Read the note and continue.";
+function typed(el,str,t,a,cps,cursor){
+  const n=Math.floor(clamp((t-a)*cps,0,str.length));
+  const blink=cursor&&(Math.floor(t*2.2)%2===0||n<str.length);
+  el.innerHTML=str.slice(0,n)+(cursor?`<span class="cursor" style="opacity:${blink?1:0}"></span>`:'');
+}
+
+function render(t){
+  // captions
+  capChunks.forEach(([a,b,el],ci)=>{
+    const last=ci===capChunks.length-1;
+    el.style.opacity=(t>=a-.01&&(t<b||last))?1:0;
+    [...el.children].forEach((w,i)=>{
+      const k=p(t,a+i*.09,.32);
+      w.style.opacity=k; w.style.filter=`blur(${(1-k)*14}px)`; w.style.transform=`translateY(${(1-k)*14}px)`;
+    });
+  });
+
+  // hook: minis pop in, drift, then collapse into chatA
+  minis.forEach((el,i)=>{
+    const [x,y]=MINI[i];
+    const a=p(t,i*.06,.5), c=eio((t-2.7-i*.02)/.6);
+    const dx=Math.sin(t*.8+i)*8, dy=Math.cos(t*.7+i*1.7)*8;
+    const tx=lerp(dx,540-(x+150),c), ty=lerp(dy,720-(y+56),c);
+    el.style.opacity=a*(1-clamp((c-.5)/.5));
+    el.style.transform=`translate(${tx}px,${ty}px) scale(${lerp(lerp(.85,1,bk((t-i*.06)/.5)),.5,c)})`;
+  });
+
+  // problem: chat A types the re-explanation
+  const A=win(t,3.05,8.05,.4,.3);
+  $('chatA').style.opacity=A;
+  $('chatA').style.transform=`translateY(${(1-p(t,3.05,.45))*40}px) scale(${lerp(.96,1,p(t,3.05,.45))})`;
+  typed($('typeA'),TYPE_A,t,3.5,14,true);
+
+  // beat 01: tile -> wire -> coordinator card
+  const T=win(t,8.1,12.5,.45,.35);
+  $('tile').style.opacity=T; $('tile').style.transform=`scale(${lerp(.8,1,bk((t-8.1)/.5))})`;
+  $('wire1').style.opacity=T>0?1-p(t,12.15,.35):0;
+  $('wire1').style.transform=`scaleY(${p(t,8.45,.35)})`;
+  const C=p(t,8.7,.45)*(1-p(t,21.7,.3));
+  const coord=$('coord');
+  coord.style.opacity=C;
+  // beat 02: list expands; beat 03: card moves up and shrinks
+  const up=eio((t-17.1)/.7);
+  coord.style.top=lerp(560,330,eio((t-12.1)/.6))+'px';
+  coord.style.transform=`translateY(${(1-p(t,8.7,.45))*30 + lerp(0,-40,up)}px) scale(${lerp(1,.78,up)})`;
+  coord.style.transformOrigin='top center';
+  $('coordList').style.height=lerp(0,376,eio((t-12.1)/.6))+'px';
+  [['r1',12.6],['r2',13.4],['r3',14.2]].forEach(([id,a])=>{const k=p(t,a,.4);
+    $(id).style.opacity=k;$(id).style.transform=`translateX(${(1-k)*-24}px)`;
+    $(id).querySelector('.badge').style.transform=`scale(${lerp(.4,1,bk((t-a)/.45))})`;});
+
+  // beat 03: wire from card to new chat, chat types instruction
+  const cardBottom=330-40+ (116+376+2)*.78 + 140*.0; // approx bottom after scale
+  $('wire2').style.top=(330-40+ (152+378)*.78)+'px';
+  $('wire2').style.height='70px';
+  $('wire2').style.opacity=p(t,17.6,.2)*(1-p(t,21.7,.3));
+  $('wire2').style.transform=`scaleY(${p(t,17.6,.35)})`;
+  const B=p(t,17.9,.45)*(1-p(t,21.7,.3));
+  $('chatB').style.opacity=B; $('chatB').style.transform=`translateY(${(1-p(t,17.9,.45))*40}px)`;
+  typed($('typeB'),TYPE_B,t,18.5,16,t<21);
+  const s=clamp((t-20.4)/.35); $('sendB').style.transform=`scale(${1-Math.sin(s*Math.PI)*.15})`;
+
+  // verdict headline
+  const H=win(t,22.05,26.1,.5,.3);
+  $('headline').style.opacity=H;
+  $('headline').style.transform=`translateY(${(1-p(t,22.05,.5))*30}px) scale(${lerp(1,1.03,clamp((t-22)/4))})`;
+  $('headline').style.filter=`blur(${(1-p(t,22.05,.5))*12}px)`;
+
+  // final: the prompt, held long enough to read
+  const F=p(t,26.2,.55);
+  $('final').style.opacity=F; $('final').style.transform=`translateY(${(1-F)*50}px)`;
+  [...$('final').children].forEach((el,i)=>{const k=p(t,26.5+i*.35,.5);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*16}px)`});
+}
+window.render=render;window.DURATION=DURATION;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>
