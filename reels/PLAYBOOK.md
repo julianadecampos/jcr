@@ -86,7 +86,10 @@ reels/tools/make-reel.sh reels/NNN-slug     # -> reels/NNN-slug/reel-instagram.m
 - **Formula:** hook line → "Here's the whole recipe, free:" → numbered steps → honest cost line → "Save this…" → 🕯️ → 3–5 hashtags.
 - Put real keywords in the text (Instagram search reads captions); that matters more than hashtags.
 - **Hashtags:** 3–5 specific ones. Avoid giant generic tags (#ai, #viral). Believed limit: 5 per post (not confirmed).
-- Cover frame: pick the big-number frame or the recap card.
+- **Cover:** every reel gets its own `cover.html` → `cover.png` (1080×1920), template in `004-how-this-was-made/cover.html`:
+  "FREE TUTORIAL" lilac pill, 2-line title with one purple word, muted subline, 3–4 tilted floating cards from the reel, handle at the bottom.
+  Keep everything important inside the centered 1080×1440 band (y 240–1680): the profile grid crops the cover there.
+  Render with `node reels/tools/stills.js <reel>/cover.html <outdir> 0`.
 
 ## 6. Brand assets
 
