@@ -1,0 +1,11 @@
+[
+ {"id":"hook","text":"I gave two AI agents my inbox for a week. One caught a court deadline I could have missed. The other promised me a video, then said sorry.","caps":"I gave two **AI agents**|my **inbox** for a week.|One caught a|court **deadline**|I could have missed.|The other **promised**|me a video,|then said **sorry.**"},
+ {"id":"r1","text":"Round one. Getting to know you. Muse's first ideas were random. Duet's morning brief caught what mattered. Point, Duet.","caps":"Round **one.**|Getting to **know** you.|Muse's first ideas|were **random.**|Duet's morning **brief**|caught what mattered.|Point, **Duet.**"},
+ {"id":"r2","text":"Round two. Social media. Muse really gets it, and it pointed me to a fix I still use. Point, Muse.","caps":"Round **two.**|Social **media.**|Muse really **gets** it,|and it pointed me|to a **fix** I still use.|Point, **Muse.**"},
+ {"id":"r3","text":"Round three. Staying organized. Both ask before they act. But Duet sorts everything into channels by topic. Point, Duet.","caps":"Round **three.**|Staying **organized.**|Both **ask**|before they act.|But Duet sorts|everything into|**channels** by topic.|Point, **Duet.**"},
+ {"id":"r4","text":"Round four. Finished work. Muse made great audio, but the video never came. Duet makes docs, but they're hard to fix on a phone. No point.","caps":"Round **four.**|Finished **work.**|Muse made great **audio,**|but the video|never **came.**|Duet makes **docs,**|but they're hard|to **fix** on a phone.|**No** point."},
+ {"id":"r5","text":"Round five. Voice. Muse just took dictation. Duet talks back, but it sounds robotic. No point.","caps":"Round **five.**|**Voice.**|Muse just took|**dictation.**|Duet talks **back,**|but it sounds **robotic.**|**No** point."},
+ {"id":"fine","text":"Heads up. Duet is a research preview, with a waitlist, on paid Claude plans. It also runs on the web.","caps":"Heads **up.**|Duet is a|research **preview,**|with a **waitlist,**|on **paid** Claude plans.|It also runs|on the **web.**"},
+ {"id":"verdict","text":"Two to one, Duet. Muse is great for social insights. Duet catches what you'd miss.","caps":"Two to **one,**|**Duet.**|Muse is great for|social **insights.**|Duet **catches**|what you'd miss."},
+ {"id":"cta","text":"I'd pick Duet. But which one would you fire?","caps":"I'd **pick** Duet.|But which one|would **you** fire?"}
+]

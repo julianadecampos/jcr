@@ -1,0 +1,17 @@
+I gave Meta's Muse and Claude Duet access to my personal inbox for a week. Here's what happened.
+
+Round 1, Getting to know you: Muse's first ideas were random (better once it had context). Duet's morning brief caught what mattered, including a court deadline I could have missed. Point, Duet.
+Round 2, Social media: Muse really gets it, and it pointed me to a fix I still use. Point, Muse.
+Round 3, Staying organized: both ask before they act. Duet sorts everything into channels by topic. Point, Duet.
+Round 4, Finished work: Muse made great audio with ElevenLabs, but the video never came. Duet makes docs, but they're hard to fix on a phone. No point.
+Round 5, Voice: Muse only took dictation for me. Duet talks back, but it sounds robotic. No point.
+
+Duet wins 2–1. Neither one finishes the job yet.
+
+Heads up: Claude Duet is a research preview with a waitlist, on Claude Pro, Max and Ultra plans, in select countries. It runs on iOS, Android and the web at claude.ai.
+
+Full disclosure: I pay for Claude Pro. I tested Muse for free with a referral code. Muse users get codes to share, so ask a friend who uses it.
+
+My experience, your results may vary. I'd pick Duet. But which one would you fire? 🕯️
+
+#claudeai #metaai #aiagents #aitools #ai

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover — Muse vs Duet</title>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--purple:#820AD1;--lilac:#F1E8FA;--or:#D97757}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 45%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  #pill{left:0;right:0;top:330px;text-align:center}
+  #pill span{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--lilac);color:var(--purple);font:800 30px "Inter";letter-spacing:.14em}
+  #title{left:40px;right:40px;top:420px;text-align:center;font:800 116px/1.0 "Inter";letter-spacing:-.05em}
+  #title em{font-style:normal;color:var(--purple)}
+  #sub{left:0;right:0;top:740px;text-align:center;font:500 46px "Inter";color:var(--muted);letter-spacing:-.02em}
+  .f{position:absolute;top:900px;width:400px;height:440px;border-radius:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#fff;box-shadow:0 40px 90px rgba(0,0,0,.14)}
+  .f b{font:800 60px "Inter";letter-spacing:-.03em}.f span{font:600 26px "Inter";letter-spacing:.14em;opacity:.75}
+  #vs{position:absolute;left:440px;top:1020px;width:200px;height:200px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:900 80px "Inter";box-shadow:0 30px 70px rgba(0,0,0,.18)}
+  #handle{left:0;right:0;top:1620px;text-align:center;font:600 34px "Inter";color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="abs" id="pill"><span>FREE TUTORIAL</span></div>
+  <div class="abs" id="title">Which AI agent<br>would you <em>fire?</em></div>
+  <div class="abs" id="sub">I tested both for a week.</div>
+  <div class="f" style="left:80px;background:#3E4FA8;transform:rotate(-4deg)"><span>CORNER 1</span><b>Muse</b></div>
+  <div class="f" style="right:80px;background:var(--or);transform:rotate(4deg)"><span>CORNER 2</span><b>Duet</b></div>
+  <div id="vs">VS</div>
+  <div class="abs" id="handle">@freeaitutorials</div>
+<script>window.render=()=>{};window.DURATION=1;</script>
+</body>
+</html>
