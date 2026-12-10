@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 013 — Claude Duet out of beta</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --or:#D97757;--orbg:#FBEDE7;--amber:#B7791F;--amberbg:#FBF1DE}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 24px "Inter";letter-spacing:.12em;color:var(--muted)}
+  .pill{position:absolute;left:0;right:0;top:300px;text-align:center;opacity:0}
+  .pill span{display:inline-block;padding:14px 30px;border-radius:999px;font:800 28px "Inter";letter-spacing:.14em;background:var(--orbg);color:#B4543A}
+
+  /* hook */
+  #mail{left:110px;top:520px;width:860px;padding:32px 36px;display:flex;gap:26px;align-items:center}
+  #mail .av{width:90px;height:90px;border-radius:26px;background:var(--orbg);display:flex;align-items:center;justify-content:center;flex:none}
+  #mail b{display:block;font:800 40px "Inter";letter-spacing:-.02em}
+  #mail span.s{font:500 30px "Inter";color:var(--muted)}
+  #mail .tag{position:absolute;right:26px;top:-22px;padding:8px 18px;border-radius:14px;background:var(--or);color:#fff;font:800 24px "Inter";letter-spacing:.08em}
+  #stamp{left:0;right:0;top:820px;text-align:center;opacity:0}
+  #stamp span{display:inline-block;padding:22px 44px;border-radius:26px;border:6px solid var(--green);color:var(--green);font:900 64px "Inter";letter-spacing:.06em;background:#fff}
+
+  /* availability */
+  #big{left:0;right:0;top:440px;text-align:center;opacity:0}
+  #big b{font:900 260px/1 "Inter";letter-spacing:-.06em;color:var(--or)}
+  #big span{display:block;font:700 46px "Inter";color:var(--muted);margin-top:6px}
+  #wl{left:0;right:0;top:860px;text-align:center;opacity:0;display:flex;justify-content:center;gap:24px}
+  #wl span{padding:18px 30px;border-radius:22px;font:700 36px "Inter"}
+  #wl .old{background:#EDEBF0;color:var(--muted);position:relative}
+  #wl .old i{position:absolute;left:18px;right:18px;top:50%;height:5px;background:#C62828;border-radius:3px;transform-origin:left}
+  #wl .new{background:var(--greenbg);color:var(--green)}
+
+  /* tasks panel */
+  .panel{left:90px;top:420px;width:900px;padding:30px 0 20px}
+  .tabs{display:flex;gap:12px;padding:0 34px 22px}
+  .tab{padding:12px 24px;border-radius:16px;font:600 30px "Inter";color:var(--muted)}
+  .tab.on{background:#EFEDF2;color:var(--ink)}
+  .sub{padding:8px 34px 6px;font:600 26px "Inter";color:var(--muted)}
+  .row{display:flex;align-items:center;gap:22px;padding:20px 34px;border-top:2px solid var(--hair);opacity:0}
+  .row .ic{width:52px;height:52px;border-radius:16px;background:#F3F1F5;display:flex;align-items:center;justify-content:center;flex:none}
+  .row .t{flex:1;min-width:0}
+  .row .t b{display:block;font:700 32px "Inter";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .t span{font:500 25px "Inter";color:var(--muted)}
+  .row .st{font-weight:600}
+  .go{padding:12px 24px;border-radius:16px;background:#EFEDF2;font:700 26px "Inter";flex:none}
+
+  /* code session */
+  #sess{left:90px;top:420px;width:900px;padding:30px 34px}
+  .srow{display:flex;align-items:center;gap:20px;padding:20px 22px;border-radius:22px;margin-top:10px}
+  .srow b{display:block;font:700 32px "Inter"}.srow span{font:500 25px "Inter";color:var(--muted)}
+  #ccomp{margin-top:30px;border:2px solid #E4E1E8;border-radius:26px;padding:26px 28px;opacity:0}
+  #ccomp .ph{font:500 32px "Inter";color:var(--muted);margin-bottom:22px}
+  #ccomp .opts{display:flex;gap:28px;font:600 28px "Inter"}
+
+  /* rules */
+  #rules{left:90px;top:420px;width:900px;padding:30px 0 14px}
+  .rl{display:flex;align-items:center;gap:22px;padding:24px 36px;border-top:2px solid var(--hair);font:600 32px "Inter";opacity:0}
+  .rl .t{flex:1}.rl .t span{display:block;font:500 25px "Inter";color:var(--muted)}
+  .tg{width:88px;height:50px;border-radius:25px;background:#DCD9E0;position:relative;flex:none}
+  .tg i{position:absolute;top:5px;left:5px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+  /* plans */
+  #plans{left:90px;top:420px;width:900px;padding:30px 0 10px}
+  .pl{display:flex;flex-wrap:wrap;gap:16px;padding:18px 36px 26px}
+  .pl span{padding:16px 28px;border-radius:20px;background:var(--orbg);color:#B4543A;font:800 34px "Inter";opacity:0}
+  .dev{display:flex;gap:16px;padding:22px 36px 26px;border-top:2px solid var(--hair)}
+  .dev span{padding:16px 28px;border-radius:20px;background:#EFEDF2;font:700 32px "Inter";opacity:0}
+
+  #recap{left:110px;top:330px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:22px;padding:22px 40px;border-top:2px solid var(--hair);font:600 32px/1.25 "Inter";opacity:0}
+  .dot{width:24px;height:24px;border-radius:8px;flex:none;background:var(--or)}
+  #handle{left:0;right:0;top:1060px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+  #illus{left:0;right:0;top:1160px;text-align:center;font:500 24px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<div class="pill" id="pill"><span>CLAUDE DUET</span></div>
+
+<!-- HOOK -->
+<div class="card" id="mail"><span class="tag">FOUND BY DUET</span>
+  <span class="av"><svg width="46" height="46" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#D97757" stroke-width="2.2"/><path d="M4 7l8 6 8-6" fill="none" stroke="#D97757" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+  <div><b>Court deadline: Friday</b><span class="s">Buried in my personal inbox</span></div></div>
+<div class="abs" id="stamp"><span>OUT OF BETA</span></div>
+
+<!-- AVAIL -->
+<div class="abs" id="big"><b>150+</b><span>countries</span></div>
+<div class="abs" id="wl"><span class="old">Waitlist<i id="strike"></i></span><span class="new">✓ Open now</span></div>
+
+<!-- TASKS: suggested -->
+<div class="card panel" id="tasks">
+  <div class="tabs"><span class="tab">All</span><span class="tab on">Suggested</span><span class="tab">Scheduled</span></div>
+  <div class="sub">Based on your activity</div>
+  <div class="row"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10h16M9 3v4M15 3v4" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t"><b>Prep for Thursday's meeting</b><span>From your calendar</span></div><span class="go" id="go1">Start</span></div>
+  <div class="row"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8l8 6 8-6" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t"><b>Reply to the landlord</b><span>From your email</span></div><span class="go">Start</span></div>
+  <div class="row"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t"><b>Clean up my Drive</b><span>From your files</span></div><span class="go">Start</span></div>
+</div>
+
+<!-- TASKS: scheduled -->
+<div class="card panel" id="sched">
+  <div class="tabs"><span class="tab">All</span><span class="tab">Suggested</span><span class="tab on">Scheduled</span></div>
+  <div class="row"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 2" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t"><b>Morning brief</b><span>Every day at 8:30</span></div></div>
+  <div class="row"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 2" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t"><b>Check-in</b><span>Three times a day</span></div></div>
+  <div class="row"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 2" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t"><b>Follow-up watch</b><span>Weekdays at 9:00</span></div></div>
+</div>
+
+<!-- CODE SESSION -->
+<div class="card" id="sess">
+  <div class="cap">SESSIONS</div>
+  <div class="srow" id="srow" style="background:#F3F1F5"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="#141217" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>Reels video production</b><span id="sst">Cloud · Working…</span></div></div>
+  <div id="ccomp"><div class="ph">Message Claude Code</div>
+    <div class="opts"><span>Auto</span><span>Opus 5.5</span></div></div>
+</div>
+
+<!-- RULES -->
+<div class="card" id="rules">
+  <div class="cap" style="padding:0 36px 14px">WHAT DUET CAN DO</div>
+  <div class="rl"><div class="t">Read my email<span>Gmail</span></div><span class="tg" data-on="1"><i></i></span></div>
+  <div class="rl"><div class="t">Read my calendar<span>Google Calendar</span></div><span class="tg" data-on="1"><i></i></span></div>
+  <div class="rl"><div class="t">Post in #launches<span>Slack · without asking</span></div><span class="tg" data-on="1"><i></i></span></div>
+  <div class="rl"><div class="t">Send email<span>Always ask me first</span></div><span class="tg" data-on="0"><i></i></span></div>
+</div>
+
+<!-- PLANS -->
+<div class="card" id="plans">
+  <div class="cap" style="padding:0 36px">INCLUDED WITH</div>
+  <div class="pl"><span>Pro</span><span>Max</span><span>Ultra</span><span>Team</span></div>
+  <div class="dev"><span>iOS &amp; Android</span><span>Mac</span><span>Web</span></div>
+</div>
+
+<div class="abs" id="illus">Illustrative screens</div>
+
+<!-- RECAP -->
+<div class="card" id="recap">
+  <div class="cap">CLAUDE DUET · WHAT'S NEW</div>
+  <div class="rrow"><span class="dot"></span>150+ countries, no waitlist</div>
+  <div class="rrow"><span class="dot"></span>Suggested &amp; scheduled tasks</div>
+  <div class="rrow"><span class="dot"></span>Claude Code sessions inside</div>
+  <div class="rrow"><span class="dot"></span>You set what it can do</div>
+  <div class="rrow"><span class="dot" style="background:#C9C6CE"></span>Pro, Max, Ultra &amp; Team</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>
+
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,f)=>s.start+(s.end-s.start)*f;
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=s.start+(s.end-s.start)*acc/tot-.08;acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d]);});
+});
+const rows=(el,t,a,step=.22)=>el.querySelectorAll('.row,.rl').forEach((r,i)=>{const k=p(t,a+i*step,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-18}px)`;});
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  const pk=live(t,S.avail.start,S.cta.start);$('pill').style.opacity=pk;
+
+  // HOOK
+  const H=S.hook;pop($('mail'),t,.05,H.next);
+  $('mail').style.boxShadow=`0 40px 90px rgba(0,0,0,.09),0 0 0 ${p(t,.6,.5)*6}px rgba(217,119,87,.35)`;
+  $('mail').querySelector('.tag').style.opacity=p(t,.7,.3);
+  const ta=at(H,.68),sk=live(t,ta,H.next,.25);$('stamp').style.opacity=sk;
+  $('stamp').style.transform=`rotate(-6deg) scale(${lerp(2,1,bk((t-ta)/.4))})`;
+
+  // AVAIL
+  const A=S.avail;const bkk=live(t,A.start,A.next,.35);$('big').style.opacity=bkk;$('big').style.transform=`scale(${lerp(1.3,1,bk((t-A.start)/.5))})`;
+  const wa=at(A,.6);$('wl').style.opacity=live(t,wa,A.next);$('strike').style.transform=`scaleX(${p(t,wa+.25,.35)})`;
+
+  // TASKS suggested
+  const T=S.tasks;pop($('tasks'),t,T.start,T.next);rows($('tasks'),t,T.start+.2);
+  const gt=at(T,.62),g1=$('go1');
+  if(t>gt){g1.textContent='Working…';g1.style.background='var(--amberbg)';g1.style.color='var(--amber)';}else{g1.textContent='Start';g1.style.background='';g1.style.color='';}
+  g1.style.transform=`scale(${t>gt-.12&&t<gt?0.9:1})`;
+
+  // SCHEDULED
+  const SC=S.sched;pop($('sched'),t,SC.start,SC.next);rows($('sched'),t,SC.start+.2);
+
+  // CODE
+  const C=S.code;pop($('sess'),t,C.start,C.next);
+  const ck=p(t,at(C,.3),.35);$('ccomp').style.opacity=ck;$('ccomp').style.transform=`translateY(${(1-ck)*20}px)`;
+  const done=t>at(C,.72);$('sst').textContent=done?'Cloud · Ready for review':'Cloud · Working…';$('sst').style.color=done?'var(--green)':'var(--amber)';
+
+  // RULES
+  const R=S.rules;pop($('rules'),t,R.start,R.next);rows($('rules'),t,R.start+.15,.18);
+  document.querySelectorAll('#rules .tg').forEach((g,i)=>{const on=g.dataset.on==='1',k=on?p(t,R.start+.5+i*.25,.3):0;
+    g.style.background=on&&k>.5?'var(--green)':'#DCD9E0';g.firstElementChild.style.transform=`translateX(${k*38}px)`;});
+
+  // PLANS
+  const P=S.plans;pop($('plans'),t,P.start,P.next);
+  document.querySelectorAll('#plans .pl span').forEach((s,i)=>{const k=p(t,at(P,.15)+i*.15,.3);s.style.opacity=k;s.style.transform=`scale(${lerp(.7,1,bk((t-at(P,.15)-i*.15)/.4))})`;});
+  document.querySelectorAll('#plans .dev span').forEach((s,i)=>{const k=p(t,at(P,.6)+i*.18,.3);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*16}px)`;});
+
+  $('illus').style.opacity=live(t,S.tasks.start,S.plans.start)*.9;
+
+  // CTA
+  const Q=S.cta;const qk=p(t,Q.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=Q.start+.05+i*.12,k=p(t,a,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,Q.start+.7,.4);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>

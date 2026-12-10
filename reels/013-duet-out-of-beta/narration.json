@@ -1,0 +1,10 @@
+[
+ {"id":"hook","text":"This AI caught a court deadline I could have missed. Today, it's out of beta.","caps":"This AI caught a|court **deadline**|I could have missed.|Today, it's **out of beta.**"},
+ {"id":"avail","text":"Claude Duet is now in over a hundred and fifty countries, with no waitlist.","caps":"**Claude Duet** is now|in over **150** countries,|with **no** waitlist."},
+ {"id":"tasks","text":"It suggests tasks based on your activity. Tap start, and it gets to work.","caps":"It **suggests** tasks|based on your activity.|Tap **start,**|and it gets to work."},
+ {"id":"sched","text":"It runs your morning brief and check-ins on a schedule.","caps":"It runs your|morning **brief**|and check-ins|on a **schedule.**"},
+ {"id":"code","text":"Need something built? Start a Claude Code session right inside Duet. I made this reel in one.","caps":"Need something **built?**|Start a **Claude Code**|session right inside Duet.|I made this **reel** in one."},
+ {"id":"rules","text":"And you choose what it can read, and what it can do without asking.","caps":"And you **choose**|what it can read,|and what it can do|without **asking.**"},
+ {"id":"plans","text":"It's included with Pro, Max, Ultra and Team, on your phone, Mac and the web.","caps":"It's **included**|with Pro, Max, Ultra|and **Team,**|on your phone,|Mac and the **web.**"},
+ {"id":"cta","text":"Would you hand it your inbox?","caps":"Would you hand it|your **inbox?**"}
+]
