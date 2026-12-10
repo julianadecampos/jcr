@@ -1,0 +1,17 @@
+This video was made with Claude. In code. No video editor.
+
+Here's the whole recipe, free:
+
+1. Ask Claude to write the animation as a web page (HTML, CSS and a little JavaScript). Every scene is a function of time: give it a second, it draws that exact frame.
+
+2. Open the page in a headless browser (I used Playwright) and take a screenshot of every frame. 30 per second.
+
+3. Stitch the frames into a video with ffmpeg, a free command-line tool.
+
+4. For the voice, use an open-source text-to-speech model that runs on your own machine. This one is Kokoro.
+
+What it costs: the tools are free. Claude itself needs a paid plan.
+
+Save this for your next video. More free tutorials on the way. 🕯️
+
+#claudeai #aitutorial #motiondesign #learnai #aitools
