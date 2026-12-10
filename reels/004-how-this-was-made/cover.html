@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover — How this video was made</title>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 45%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 40px 90px rgba(0,0,0,.10),0 6px 18px rgba(0,0,0,.05)}
+  .head{display:flex;align-items:center;gap:12px;height:70px;padding:0 32px;border-bottom:2px solid var(--hair)}
+  .head b{width:15px;height:15px;border-radius:50%;background:rgba(20,18,23,.14)}
+  .head span{margin-left:12px;font:500 26px "Inter";color:var(--muted)}
+  .mono{font-family:"DejaVu Sans Mono",monospace}
+  .tg{color:var(--purple);font-weight:700}.st{color:var(--green)}.kw{font-weight:700}
+
+  #pill{left:0;right:0;top:330px;text-align:center}
+  #pill span{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--lilac);color:var(--purple);font:800 30px "Inter";letter-spacing:.14em}
+  #title{left:80px;right:80px;top:420px;text-align:center;font:800 128px/1.0 "Inter";letter-spacing:-.05em}
+  #title em{font-style:normal;color:var(--purple)}
+  #sub{left:0;right:0;top:720px;text-align:center;font:500 48px "Inter";color:var(--muted);letter-spacing:-.02em}
+
+  #code{left:90px;top:900px;width:600px;transform:rotate(-5deg)}
+  #code .body{padding:26px 34px 34px;font-size:28px;line-height:1.6;white-space:pre}
+  #video{left:470px;top:1010px;width:520px;height:340px;background:#17131F;transform:rotate(4deg);overflow:hidden}
+  #video .t{position:absolute;left:28px;top:24px;font:600 24px "Inter";color:rgba(255,255,255,.7)}
+  #video .play{position:absolute;left:50%;top:46%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+  #video .bar{position:absolute;left:28px;right:28px;bottom:28px;height:8px;border-radius:4px;background:rgba(255,255,255,.2)}
+  #video .bar i{display:block;height:100%;width:62%;border-radius:4px;background:var(--purple)}
+  #fps{left:150px;top:1330px;padding:22px 34px;border-radius:28px;display:flex;align-items:baseline;gap:14px;transform:rotate(-2deg)}
+  #fps b{font:800 76px/1 "Inter";letter-spacing:-.04em}
+  #fps span{font:600 30px "Inter";color:var(--muted)}
+  #wave{left:560px;top:1420px;padding:24px 30px;border-radius:28px;display:flex;align-items:center;gap:7px;height:110px;transform:rotate(3deg)}
+  #wave i{width:9px;border-radius:5px;background:var(--purple)}
+  #handle{left:0;right:0;top:1620px;text-align:center;font:600 34px "Inter";color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="abs" id="pill"><span>FREE TUTORIAL</span></div>
+  <div class="abs" id="title">How this video was <em>made</em></div>
+  <div class="abs" id="sub">With Claude. In code. No editor.</div>
+
+  <div class="card" id="code">
+    <div class="head"><b></b><b></b><b></b><span>reel.html</span></div>
+    <div class="body mono"><span class="tg">&lt;div</span> <span class="kw">class</span>=<span class="st">"card"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;h1&gt;</span>Made in code<span class="tg">&lt;/h1&gt;</span>
+<span class="tg">&lt;/div&gt;</span>
+
+<span class="kw">function</span> render(t) {…}</div>
+  </div>
+  <div class="card" id="video">
+    <div class="t">reel.mp4</div>
+    <div class="play"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></div>
+    <div class="bar"><i></i></div>
+  </div>
+  <div class="card" id="fps"><b>30</b><span>fps</span></div>
+  <div class="card" id="wave"></div>
+  <div class="abs" id="handle">@freeaitutorials</div>
+<script>
+  const H=[30,52,78,44,90,60,34,70,96,58,40,74,50,82,46,30,62,88,54,36];
+  document.getElementById('wave').innerHTML=H.map(h=>`<i style="height:${h}px"></i>`).join('');
+  window.render=()=>{};window.DURATION=1;
+</script>
+</body>
+</html>
