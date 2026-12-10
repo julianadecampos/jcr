@@ -1,0 +1,9 @@
+[
+ {"id":"hook","text":"Stop explaining the same thing to Claude every single time. Make it a skill.","caps":"Stop **explaining**|the same thing to Claude|every single **time.**|Make it a **skill.**"},
+ {"id":"what","text":"A skill is just a folder with one file inside. SKILL dot M D.","caps":"A skill is just|a **folder**|with one file inside.|**SKILL.md**"},
+ {"id":"desc","text":"At the top, a name and a short description. The description tells Claude when to use it.","caps":"At the top, a **name**|and a short description.|The **description**|tells Claude|when to use it."},
+ {"id":"pdf","text":"Got a guide you never use? Ask Claude Code to turn it into a skill. It writes the file for you.","caps":"Got a **guide**|you never use?|Ask Claude Code|to turn it into a **skill.**|It **writes** the file|for you."},
+ {"id":"where","text":"Save it in your skills folder, then type slash and its name.","caps":"Save it in your|skills **folder,**|then type **slash**|and its name."},
+ {"id":"app","text":"In the Claude app, upload it as a zip. It kicks in when it's relevant.","caps":"In the Claude **app,**|upload it as a **zip.**|It kicks in|when it's **relevant.**"},
+ {"id":"cta","text":"What's the first skill you'd make?","caps":"What's the first|**skill** you'd make?"}
+]

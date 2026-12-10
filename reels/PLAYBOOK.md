@@ -83,7 +83,7 @@ reels/tools/make-reel.sh reels/NNN-slug     # -> reels/NNN-slug/reel-instagram.m
 
 ## 5. Caption + hashtags
 
-- **Formula:** hook line → "Here's the whole recipe, free:" → numbered steps → honest cost line → "Save this…" → 🕯️ → 3–5 hashtags.
+- **Formula:** hook line → "Here's the whole recipe, free:" → numbered steps → honest cost line → "Save this…" → 🤖 → 3–5 hashtags.
 - Put real keywords in the text (Instagram search reads captions); that matters more than hashtags.
 - **Hashtags:** 3–5 specific ones. Avoid giant generic tags (#ai, #viral). Believed limit: 5 per post (not confirmed).
 - **Cover:** every reel gets its own `cover.html` → `cover.png` (1080×1920), template in `004-how-this-was-made/cover.html`:
@@ -114,3 +114,10 @@ reels/tools/make-reel.sh reels/NNN-slug     # -> reels/NNN-slug/reel-instagram.m
 
 - Confirm Kokoro's license before naming it as "open-source" again.
 - Pushing to GitHub is blocked in these sessions. Download finished files.
+
+
+## Retention rules (from Instagram data, 10 Dec 2026)
+- Average watch time was ~3s and skip rate 72–91%: the first second decides everything.
+- Frame 0 must already show the payoff or the problem, fully visible. No fade-in from an empty screen; the first caption is on screen at frame 0.
+- Captions close with 🤖 (replaced the candle on 10 Dec 2026: nobody understood it).
+- Questions at the end got 0 comments so far; prefer short, easy-to-answer questions.

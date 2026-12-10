@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 014 — Claude Skills</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --or:#D97757;--orbg:#FBEDE7;--red:#C62828}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 24px "Inter";letter-spacing:.12em;color:var(--muted)}
+  .mono{font-family:"DejaVu Sans Mono",monospace}
+
+  /* hook: repeated messages */
+  #rep{left:90px;top:330px;width:900px;padding:34px 36px}
+  .ub{margin-left:auto;width:fit-content;max-width:700px;padding:20px 28px;border-radius:28px 28px 8px 28px;background:#F0EEE6;font:500 32px/1.3 "Inter";margin-top:18px;position:relative}
+  .ub:first-of-type{margin-top:10px}
+  .ub small{display:block;font:600 22px "Inter";color:var(--muted);margin-bottom:6px}
+  #x3{position:absolute;left:-30px;top:-26px;padding:12px 22px;border-radius:18px;background:var(--red);color:#fff;font:900 40px "Inter";transform:rotate(-8deg)}
+  #skf{left:240px;top:1010px;width:600px;padding:26px 30px;display:flex;align-items:center;gap:24px;border:4px solid var(--or)}
+  #skf b{font:800 40px "DejaVu Sans Mono",monospace}#skf span{display:block;font:600 26px "Inter";color:var(--green)}
+
+  /* folder tree */
+  #tree{left:150px;top:470px;width:780px;padding:40px 46px}
+  .tr{display:flex;align-items:center;gap:22px;font:600 40px "DejaVu Sans Mono",monospace;padding:16px 0;opacity:0}
+  .tr.in{padding-left:70px}
+
+  /* skill file */
+  #file{left:70px;top:420px;width:940px;padding:34px 38px}
+  .fl{font:500 29px/1.6 "DejaVu Sans Mono",monospace;white-space:pre-wrap;opacity:0;border-radius:12px;padding:0 10px}
+  .fl .k{color:var(--purple);font-weight:700}
+  .fl.dim{color:var(--muted)}
+  .fl.hl{background:var(--lilac)}
+
+  /* pdf -> terminal */
+  #pdf{left:90px;top:420px;width:340px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  #pdf .ic{width:120px;height:150px;border-radius:16px;background:#E5484D;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;color:#fff;font:800 28px "Inter"}
+  #pdf b{font:700 30px "Inter"}
+  #parr{left:452px;top:540px;opacity:0}
+  #term{left:90px;top:760px;width:900px;padding:32px 36px;background:#16141A;color:#EDEBF0}
+  #term .ln{font:500 29px/1.6 "DejaVu Sans Mono",monospace;opacity:0;white-space:pre-wrap}
+  #term .pr{color:var(--or)}#term .ok{color:#5DD39E}
+  #mini{left:610px;top:420px;width:380px;height:300px;padding:26px 28px;opacity:0}
+  #mini .fl{font-size:20px;opacity:1}
+
+  /* slash command */
+  #menu{left:90px;top:520px;width:900px;padding:16px 0}
+  .mr{display:flex;align-items:baseline;gap:18px;padding:18px 34px;white-space:nowrap;overflow:hidden;opacity:0}
+  .mr b{font:700 34px "Inter";flex:none}.mr span{font:400 27px "Inter";color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+  .mr.hl{background:var(--lilac)}.mr.hl b{color:var(--purple)}
+  #comp{left:90px;top:860px;width:900px;height:128px;border-radius:32px;padding:0 36px;display:flex;align-items:center}
+  #comp .tx{font:500 38px "Inter"}#comp .tx b{color:var(--purple)}
+  #caret{display:inline-block;width:3px;height:44px;background:var(--ink);margin-left:4px}
+  #path{left:0;right:0;top:1040px;text-align:center;font:500 26px "DejaVu Sans Mono",monospace;color:var(--muted);opacity:0}
+
+  /* app */
+  #app{left:90px;top:420px;width:900px;padding:32px 0 18px}
+  #zip{display:flex;align-items:center;gap:22px;margin:16px 36px 24px;padding:22px 26px;border:3px dashed #D5D2D9;border-radius:24px;font:700 32px "Inter";opacity:0}
+  #zip .z{width:70px;height:84px;border-radius:12px;background:#EFEDF2;display:flex;align-items:center;justify-content:center;font:800 20px "Inter";color:var(--muted)}
+  .sk{display:flex;align-items:center;gap:20px;padding:22px 36px;border-top:2px solid var(--hair);opacity:0}
+  .sk .t{flex:1;font:700 32px "Inter"}.sk .t span{display:block;font:500 24px "Inter";color:var(--muted)}
+  .tg{width:88px;height:50px;border-radius:25px;background:#DCD9E0;position:relative;flex:none}
+  .tg i{position:absolute;top:5px;left:5px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+  #recap{left:110px;top:330px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:22px;padding:22px 40px;border-top:2px solid var(--hair);font:600 32px/1.25 "Inter";opacity:0}
+  .dot{width:24px;height:24px;border-radius:8px;flex:none;background:var(--or)}
+  #handle{left:0;right:0;top:1060px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+  #illus{left:0;right:0;top:1160px;text-align:center;font:500 24px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<!-- HOOK (visible from frame 0) -->
+<div class="card" id="rep">
+  <span id="x3">×3</span>
+  <div class="ub"><small>Monday</small>Remember: short lines, no jargon, one bold word…</div>
+  <div class="ub"><small>Wednesday</small>Again: short lines, no jargon, one bold word…</div>
+  <div class="ub"><small>Friday</small>Like I said: short lines, no jargon…</div>
+</div>
+<div class="card" id="skf"><svg width="56" height="68" viewBox="0 0 24 30"><path d="M3 3a2 2 0 0 1 2-2h10l6 6v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#FBEDE7" stroke="#D97757" stroke-width="1.6"/><path d="M15 1v6h6" fill="none" stroke="#D97757" stroke-width="1.6"/></svg>
+  <div><b>SKILL.md</b><span>✓ Explained once. Used forever.</span></div></div>
+
+<!-- WHAT -->
+<div class="card" id="tree">
+  <div class="tr"><svg width="56" height="46" viewBox="0 0 48 38"><path d="M2 6a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#F4C76B"/></svg>reel-style/</div>
+  <div class="tr in"><svg width="40" height="50" viewBox="0 0 24 30"><path d="M3 3a2 2 0 0 1 2-2h10l6 6v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#FBEDE7" stroke="#D97757" stroke-width="1.6"/></svg>SKILL.md</div>
+</div>
+
+<!-- DESC -->
+<div class="card" id="file">
+  <div class="cap" style="margin-bottom:14px">SKILL.md</div>
+  <div class="fl dim">---</div>
+  <div class="fl" id="fname"><span class="k">name:</span> reel-style</div>
+  <div class="fl" id="fdesc"><span class="k">description:</span> Use when writing reel scripts or captions.</div>
+  <div class="fl dim">---</div>
+  <div class="fl">- Short lines, one bold word each</div>
+  <div class="fl">- No jargon, no long intros</div>
+  <div class="fl">- End with one question</div>
+</div>
+
+<!-- PDF -->
+<div class="card" id="pdf"><span class="ic">PDF</span><b>Style guide.pdf</b></div>
+<svg class="abs" id="parr" width="140" height="60" viewBox="0 0 140 60"><path d="M6 30h118M104 12l20 18-20 18" fill="none" stroke="#7a7680" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="card" id="mini"><div class="cap" style="font-size:18px;margin-bottom:10px">SKILL.md</div>
+  <div class="fl dim">---</div><div class="fl"><span class="k">name:</span> reel-style</div><div class="fl"><span class="k">description:</span> Use when…</div><div class="fl dim">---</div><div class="fl">- Short lines…</div></div>
+<div class="card" id="term">
+  <div class="ln"><span class="pr">&gt;</span> Turn this guide into a skill</div>
+  <div class="ln">&nbsp;</div>
+  <div class="ln">Reading Style guide.pdf…</div>
+  <div class="ln ok">✓ Wrote SKILL.md</div>
+</div>
+
+<!-- WHERE -->
+<div class="card" id="menu">
+  <div class="mr"><b>/plan</b><span>Enter plan mode</span></div>
+  <div class="mr hl"><b>/reel-style</b><span>Use when writing reel scripts or captions.</span></div>
+  <div class="mr"><b>/rewind</b><span>Go back to an earlier point</span></div>
+</div>
+<div class="card" id="comp"><div class="tx" id="ctext"></div><span id="caret"></span></div>
+<div class="abs" id="path">~/.claude/skills/reel-style/SKILL.md</div>
+
+<!-- APP -->
+<div class="card" id="app">
+  <div class="cap" style="padding:0 36px">CLAUDE APP · SKILLS</div>
+  <div id="zip"><span class="z">ZIP</span>reel-style.zip</div>
+  <div class="sk"><div class="t">reel-style<span>Use when writing reel scripts or captions.</span></div><span class="tg" id="tg1"><i></i></span></div>
+  <div class="sk"><div class="t">pdf<span>By Anthropic</span></div><span class="tg" id="tg2"><i></i></span></div>
+</div>
+
+<div class="abs" id="illus">Illustrative screens</div>
+
+<!-- RECAP -->
+<div class="card" id="recap">
+  <div class="cap">YOUR FIRST SKILL</div>
+  <div class="rrow"><span class="dot"></span>A folder with one SKILL.md</div>
+  <div class="rrow"><span class="dot"></span>Name + description on top</div>
+  <div class="rrow"><span class="dot"></span>Claude Code can write it for you</div>
+  <div class="rrow"><span class="dot"></span>Type /its-name, or upload a zip</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>
+
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,f)=>s.start+(s.end-s.start)*f;
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=Math.max(0,s.start+(s.end-s.start)*acc/tot-.08);acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d]);});
+});
+chunks[0][0]=0; // first caption on screen at frame 0
+const type=(str,t,a,cps=20)=>str.slice(0,Math.floor(clamp((t-a)*cps,0,str.length)));
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=i===0?1:p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  // HOOK: fully visible at frame 0
+  const H=S.hook,tm=at(H,.72);
+  const rk=1-p(t,H.next-.2,.2);$('rep').style.opacity=rk;
+  $('rep').style.transform=`translateX(${Math.sin(t*18)*(t<.8?4:0)}px)`;
+  $('x3').style.transform=`rotate(-8deg) scale(${1+Math.sin(t*6)*.04})`;
+  const sk=live(t,tm,H.next,.25);$('skf').style.opacity=sk;$('skf').style.transform=`scale(${lerp(.7,1,bk((t-tm)/.4))})`;
+  $('rep').style.filter=`blur(${p(t,tm,.4)*3}px)`;
+
+  // WHAT
+  const W=S.what;pop($('tree'),t,W.start,W.next);
+  document.querySelectorAll('#tree .tr').forEach((r,i)=>{const k=p(t,at(W,[.15,.55][i]),.35);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-20}px)`;});
+
+  // DESC
+  const D=S.desc;pop($('file'),t,D.start,D.next);
+  document.querySelectorAll('#file .fl').forEach((l,i)=>{l.style.opacity=p(t,D.start+.15+i*.1,.25);});
+  $('fname').classList.toggle('hl',t>=at(D,.05)&&t<at(D,.45));$('fdesc').classList.toggle('hl',t>=at(D,.45));
+
+  // PDF
+  const P=S.pdf;pop($('pdf'),t,P.start,P.next);
+  pop($('term'),t,at(P,.35),P.next,30);
+  document.querySelectorAll('#term .ln').forEach((l,i)=>{l.style.opacity=p(t,at(P,.38)+i*.3,.25);});
+  $('parr').style.opacity=live(t,at(P,.72),P.next);
+  const mk=live(t,at(P,.76),P.next);$('mini').style.opacity=mk;$('mini').style.transform=`scale(${lerp(.85,1,bk((t-at(P,.76))/.4))})`;
+
+  // WHERE
+  const R=S.where;pop($('comp'),t,R.start,R.next,30);
+  $('ctext').innerHTML=(()=>{const s=type('/reel-style',t,R.start+.3,14);return s?`<b>${s}</b>`:''})();
+  $('caret').style.opacity=(Math.floor(t*2.4)%2)?.15:1;
+  const mm=live(t,at(R,.45),R.next);$('menu').style.opacity=mm;$('menu').style.transform=`translateY(${(1-p(t,at(R,.45),.4))*20}px)`;
+  document.querySelectorAll('#menu .mr').forEach((r,i)=>{r.style.opacity=p(t,at(R,.45)+i*.08,.3);});
+  $('path').style.opacity=live(t,at(R,.3),R.next)*.95;
+
+  // APP
+  const A=S.app;pop($('app'),t,A.start,A.next);
+  const zk=p(t,A.start+.2,.35);$('zip').style.opacity=zk;$('zip').style.transform=`translateY(${(1-zk)*-30}px)`;
+  document.querySelectorAll('#app .sk').forEach((r,i)=>{const k=p(t,at(A,.4)+i*.2,.3);r.style.opacity=k;});
+  [['tg1',at(A,.55)],['tg2',at(A,.7)]].forEach(([id,a])=>{const k=p(t,a,.3);$(id).style.background=k>.5?'var(--green)':'#DCD9E0';$(id).firstElementChild.style.transform=`translateX(${k*38}px)`;});
+
+  $('illus').style.opacity=live(t,S.what.start,S.cta.start)*.9;
+
+  // CTA
+  const Q=S.cta;const qk=p(t,Q.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=Q.start+.05+i*.14,k=p(t,a,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,Q.start+.7,.4);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>

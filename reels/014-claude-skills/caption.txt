@@ -1,0 +1,17 @@
+Stop explaining the same thing to Claude every single time. Make it a skill.
+
+Here's the whole recipe, free:
+1. A skill is a folder with one file inside: SKILL.md.
+2. At the top go a name and a short description. The description tells Claude when to use the skill.
+3. Below that, write your instructions, like you'd brief a new coworker.
+4. Got a guide you never use? Ask Claude Code to turn it into a skill. It writes the file for you.
+5. Claude Code: save it in ~/.claude/skills/<name>/ and type /<name> (or let Claude pick it up when it's relevant).
+6. Claude app: zip the folder and upload it under Skills. Code execution has to be on (Settings → Capabilities).
+
+Skill vs Project: a Project is a workspace with its own chats and files. A skill is a set of instructions Claude can load in any chat when it fits.
+
+Skills work on Free, Pro, Max, Ultra, Team and Enterprise. Screens are illustrative.
+
+What's the first skill you'd make? 🤖
+
+#claudeai #claudecode #aiskills #aitools #ai
