@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 012 — Slash commands</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --or:#D97757;--orbg:#FBEDE7;--blue:#2F6FEB;--bluebg:#E8F0FE}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 24px "Inter";letter-spacing:.12em;color:var(--muted)}
+  .mono{font-family:"DejaVu Sans Mono",monospace}
+
+  /* platform pill */
+  .pill{position:absolute;left:0;right:0;top:300px;text-align:center;opacity:0}
+  .pill span{display:inline-block;padding:14px 30px;border-radius:999px;font:800 28px "Inter";letter-spacing:.14em}
+
+  /* hook key */
+  #key{left:350px;top:470px;width:380px;height:380px;border-radius:72px;background:#fff;display:flex;align-items:center;justify-content:center;
+       box-shadow:0 18px 0 #D9D6DD,0 50px 90px rgba(0,0,0,.14);opacity:0}
+  #key b{font:800 250px/1 "Inter";color:var(--purple);margin-top:-20px}
+
+  /* composer */
+  #comp{left:90px;top:1010px;width:900px;height:128px;border-radius:32px;padding:0 36px;display:flex;align-items:center;gap:20px}
+  #comp .tx{font:500 38px "Inter";white-space:nowrap}
+  #comp .tx b{color:var(--blue);font-weight:700}
+  #caret{display:inline-block;width:3px;height:44px;background:var(--ink);vertical-align:middle;margin-left:4px}
+  #comp .send{margin-left:auto;width:64px;height:64px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+
+  /* slash menu */
+  #menu{left:90px;top:420px;width:900px;padding:18px 0}
+  .mr{display:flex;align-items:baseline;gap:18px;padding:14px 34px;white-space:nowrap;overflow:hidden;opacity:0}
+  .mr b{font:700 32px "Inter";flex:none}
+  .mr span{font:400 26px "Inter";color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+  .mr.hl{background:var(--bluebg)}
+
+  /* generic scene card */
+  .sc{left:90px;top:420px;width:900px;padding:36px 40px}
+  .q{font:700 40px/1.25 "Inter";margin:10px 0 18px;letter-spacing:-.02em}
+  .sug{display:inline-flex;gap:12px;align-items:center;padding:12px 22px;border-radius:18px;background:var(--bluebg);color:var(--blue);font:600 28px "Inter"}
+  .qa{opacity:0}
+  .qa+.qa{margin-top:34px;padding-top:30px;border-top:2px solid var(--hair)}
+  .step{display:flex;align-items:center;gap:20px;font:600 34px "Inter";padding:16px 0;border-top:2px solid var(--hair)}
+  .step:first-of-type{border-top:0}
+  .ck{width:46px;height:46px;border-radius:14px;border:3px solid #D5D2D9;display:flex;align-items:center;justify-content:center;flex:none}
+  .badge{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:14px 24px;border-radius:18px;background:var(--greenbg);color:var(--green);font:800 30px "Inter";opacity:0}
+  .btns{display:flex;gap:16px;margin-top:30px}
+  .btn{padding:16px 30px;border-radius:18px;font:700 28px "Inter";background:#EFEDF2}
+  .btn.p{background:var(--blue);color:#fff}
+
+  /* terminal */
+  #term{left:90px;top:420px;width:900px;padding:36px 40px;background:#16141A;color:#EDEBF0}
+  #term .ln{font:500 31px/1.55 "DejaVu Sans Mono",monospace;opacity:0;white-space:nowrap}
+  #term .pr{color:var(--or)}
+  #term .dim{color:#8D8894}
+
+  /* rewind */
+  #tl{position:relative;height:200px;margin-top:20px}
+  #tl .bar{position:absolute;left:30px;right:30px;top:60px;height:6px;border-radius:3px;background:#E4E1E8}
+  #tl .dt{position:absolute;top:44px;width:38px;height:38px;border-radius:50%;background:var(--or);margin-left:-19px}
+  #tl .lb{position:absolute;top:108px;width:160px;margin-left:-80px;text-align:center;font:600 24px "Inter";color:var(--muted)}
+  #tl .hd{position:absolute;top:20px;width:6px;height:86px;border-radius:3px;background:var(--ink);margin-left:-3px}
+
+  /* own command */
+  #own{left:90px;top:470px;width:900px;height:380px;display:flex;align-items:center;justify-content:center;gap:40px}
+  .fold{display:flex;flex-direction:column;align-items:center;gap:18px;font:700 32px "Inter"}
+  .chipc{padding:22px 34px;border-radius:24px;background:var(--lilac);color:var(--purple);font:800 44px "Inter";letter-spacing:-.02em}
+
+  /* chat */
+  #chat{left:90px;top:420px;width:900px;padding:36px 40px;min-height:520px}
+  .ub{margin-left:auto;width:fit-content;max-width:640px;padding:22px 30px;border-radius:28px 28px 8px 28px;background:#F0EEE6;font:500 34px/1.3 "Inter";opacity:0}
+  .file{display:flex;align-items:center;gap:24px;margin-top:40px;padding:24px 28px;border-radius:26px;border:2px solid var(--hair);width:560px;opacity:0}
+  .file .ic{width:84px;height:100px;border-radius:14px;background:#D9603B;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;color:#fff;font:800 22px "Inter"}
+  .file b{display:block;font:700 32px "Inter"}.file span{font:500 26px "Inter";color:var(--muted)}
+
+  #recap{left:110px;top:330px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:22px;padding:22px 40px;border-top:2px solid var(--hair);font:600 32px/1.25 "Inter";opacity:0}
+  .rrow b{font-weight:800;min-width:200px}
+  .dot{width:24px;height:24px;border-radius:8px;flex:none}
+  #handle{left:0;right:0;top:1130px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+  #illus{left:0;right:0;top:1160px;text-align:center;font:500 24px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<div class="pill" id="pAG"><span style="background:var(--bluebg);color:var(--blue)">ANTIGRAVITY</span></div>
+<div class="pill" id="pCC"><span style="background:var(--orbg);color:#B4543A">CLAUDE CODE</span></div>
+<div class="pill" id="pCH"><span style="background:var(--orbg);color:#B4543A">CLAUDE CHAT</span></div>
+
+<div class="abs" id="key"><b>/</b></div>
+
+<!-- Antigravity slash menu (labels from the app) -->
+<div class="card" id="menu">
+  <div class="mr" data-k="goal"><b>goal</b><span>Run until the specified goal is completely finished.</span></div>
+  <div class="mr"><b>compact</b><span>Compact the conversation now (summarize history to free up the context window).</span></div>
+  <div class="mr"><b>schedule</b><span>Run an instruction on a recurring schedule or as a one-time timer.</span></div>
+  <div class="mr" data-k="plan"><b>plan</b><span>Plan carefully before executing a task.</span></div>
+  <div class="mr" data-k="grill"><b>grill-me</b><span>Interview me to align on a plan.</span></div>
+  <div class="mr"><b>teamwork</b><span>Invoke a team of agents to autonomously tackle large projects.</span></div>
+  <div class="mr" data-k="learn"><b>learn</b><span>Reflect on recent successes or corrections to capture reusable skills or rules.</span></div>
+  <div class="mr"><b>boost</b><span>Invoke the Boost multi-agent orchestrator for complex tasks.</span></div>
+</div>
+
+<div class="card" id="comp"><div class="tx" id="ctext"></div><span id="caret"></span>
+  <span class="send"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+
+<!-- grill-me -->
+<div class="card sc" id="grill">
+  <div class="qa" id="q1"><div class="cap">QUESTION 1</div><div class="q">Who is this site for?</div><span class="sug">Suggested: recruiters</span></div>
+  <div class="qa" id="q2"><div class="cap">QUESTION 2</div><div class="q">What's the one thing they should do?</div><span class="sug">Suggested: book a call</span></div>
+</div>
+
+<!-- goal -->
+<div class="card sc" id="goal">
+  <div class="cap" style="margin-bottom:10px">GOAL · LAUNCH MY PORTFOLIO SITE</div>
+  <div class="step"><span class="ck"></span>Build the pages</div>
+  <div class="step"><span class="ck"></span>Write the copy</div>
+  <div class="step"><span class="ck"></span>Fix broken links</div>
+  <div class="step"><span class="ck"></span>Check everything works</div>
+  <div class="badge" id="gdone">✓ Completely finished</div>
+</div>
+
+<!-- learn -->
+<div class="card sc" id="learn">
+  <div class="cap">YOU SAID</div>
+  <div class="q" style="font-weight:500;color:var(--muted)">“No, shorter headlines.”</div>
+  <div class="qa" id="lr" style="border-top:2px solid var(--hair);padding-top:28px">
+    <div class="cap" style="color:var(--blue)">PROPOSED RULE</div>
+    <div class="q">Keep headlines under 6 words.</div>
+    <div class="btns"><span class="btn">Review</span><span class="btn p">Save rule</span></div>
+  </div>
+</div>
+
+<!-- Claude Code plan -->
+<div class="card" id="term">
+  <div class="ln"><span class="pr">&gt;</span> /plan add a contact form</div>
+  <div class="ln dim">&nbsp;</div>
+  <div class="ln">Plan</div>
+  <div class="ln dim">1. Read the current page</div>
+  <div class="ln dim">2. Add the form and button</div>
+  <div class="ln dim">3. Test that it sends</div>
+  <div class="ln dim">&nbsp;</div>
+  <div class="ln"><span class="pr">?</span> Approve this plan</div>
+</div>
+
+<!-- rewind -->
+<div class="card sc" id="rew">
+  <div class="cap">REWIND TO</div>
+  <div id="tl"><div class="bar"></div>
+    <div class="dt" style="left:8%"></div><div class="dt" style="left:33%"></div><div class="dt" style="left:58%"></div><div class="dt" id="dbad" style="left:83%;background:#C62828"></div>
+    <div class="lb" style="left:8%">Start</div><div class="lb" style="left:33%">Form added</div><div class="lb" style="left:58%">Styled</div><div class="lb" style="left:83%;color:#C62828">Broke it</div>
+    <div class="hd" id="head"></div></div>
+</div>
+
+<!-- own command -->
+<div class="card" id="own">
+  <div class="fold"><svg width="150" height="120" viewBox="0 0 48 38"><path d="M2 6a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#F4C76B"/></svg><span class="mono" style="font-size:30px">weekly-report/</span></div>
+  <svg id="arr" width="80" height="40" viewBox="0 0 80 40"><path d="M4 20h64M54 8l14 12-14 12" fill="none" stroke="#7a7680" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="chipc" id="chipc">/weekly-report</span>
+</div>
+
+<!-- Claude chat -->
+<div class="card" id="chat">
+  <div class="ub" id="ub">Turn my notes into a deck</div>
+  <div class="file" id="file"><span class="ic">PPTX</span><div><b>Notes deck.pptx</b><span>PowerPoint · 8 slides</span></div></div>
+</div>
+
+<div class="abs" id="illus">Illustrative screens</div>
+
+<!-- RECAP -->
+<div class="card" id="recap">
+  <div class="cap">SLASH COMMANDS WORTH KNOWING</div>
+  <div class="rrow"><span class="dot" style="background:var(--blue)"></span><b>/grill-me</b>interviews you first</div>
+  <div class="rrow"><span class="dot" style="background:var(--blue)"></span><b>/goal</b>runs until it's done</div>
+  <div class="rrow"><span class="dot" style="background:var(--blue)"></span><b>/learn</b>saves your corrections</div>
+  <div class="rrow"><span class="dot" style="background:var(--or)"></span><b>/plan</b>thinks before acting</div>
+  <div class="rrow"><span class="dot" style="background:var(--or)"></span><b>/rewind</b>undo a mistake</div>
+  <div class="rrow"><span class="dot" style="background:#C9C6CE"></span><b>Claude chat</b>just ask</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>
+
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,f)=>s.start+(s.end-s.start)*f;
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=s.start+(s.end-s.start)*acc/tot-.08;acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d]);});
+});
+const CK='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function type(str,t,a,cps=22){const n=Math.floor(clamp((t-a)*cps,0,str.length));return str.slice(0,n)}
+function setComp(raw){const m=raw.match(/^(\/[\w-]*)(.*)$/);$('ctext').innerHTML=m?`<b>${m[1]}</b>${m[2]}`:raw}
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  // pills
+  [['pAG',S.menu.start,S.plan.start],['pCC',S.plan.start,S.chat.start],['pCH',S.chat.start,S.cta.start]].forEach(([id,a,b])=>{const k=live(t,a,b);$(id).style.opacity=k;$(id).style.transform=`translateY(${(1-p(t,a,.4))*-20}px)`;});
+
+  // HOOK key
+  const H=S.hook,kk=live(t,.05,H.next,.25);$('key').style.opacity=kk;
+  const press=t>1.15&&t<1.4?18*Math.sin((t-1.15)/.25*Math.PI):0;
+  $('key').style.transform=`translateY(${(1-bk((t-.05)/.55))*-300+press}px) rotate(${lerp(-12,0,p(t,.05,.6))}deg)`;
+  $('key').style.boxShadow=`0 ${18-press}px 0 #D9D6DD,0 50px 90px rgba(0,0,0,.14)`;
+
+  // MENU + composer (antigravity block)
+  const M=S.menu;
+  pop($('comp'),t,M.start,S.plan.start,30);
+  const tg=S.grill.start,tgo=S.goal.start,tl=S.learn.start;
+  let txt='';
+  if(t<tg) txt=t>at(M,.35)?'/':'';
+  else if(t<tgo) txt=type('/grill-me build my portfolio site',t,tg+.1);
+  else if(t<tl) txt=type('/goal launch my portfolio site',t,tgo+.1);
+  else txt=type('/learn',t,tl+.1);
+  setComp(txt);$('caret').style.opacity=(Math.floor(t*2.4)%2)?.15:1;
+  const mk=live(t,at(M,.4),tg+.6);$('menu').style.opacity=mk;$('menu').style.transform=`translateY(${(1-p(t,at(M,.4),.4))*30}px)`;
+  document.querySelectorAll('#menu .mr').forEach((r,i)=>{const k=p(t,at(M,.4)+i*.06,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-14}px)`;
+    r.classList.toggle('hl',r.dataset.k==='grill'&&t>=tg);});
+
+  // grill
+  const G=S.grill;pop($('grill'),t,tg+.6,tgo);
+  [['q1',tg+.8],['q2',at(G,.6)]].forEach(([id,a])=>{const k=p(t,a,.35);$(id).style.opacity=k;$(id).style.transform=`translateY(${(1-k)*20}px)`;});
+
+  // goal
+  const GO=S.goal;pop($('goal'),t,tgo+.3,tl);
+  document.querySelectorAll('#goal .ck').forEach((c,i)=>{const a=tgo+.8+i*((GO.end-tgo-1.1)/4),on=t>a;
+    c.style.background=on?'var(--green)':'';c.style.borderColor=on?'var(--green)':'';c.innerHTML=on?CK:'';
+    c.style.transform=`scale(${on?1+Math.sin(clamp((t-a)/.3)*Math.PI)*.25:1})`;});
+  const gd=p(t,GO.end-.3,.3);$('gdone').style.opacity=gd;$('gdone').style.transform=`scale(${lerp(1.3,1,bk((t-GO.end+.3)/.4))})`;
+
+  // learn
+  const L=S.learn;pop($('learn'),t,tl+.2,S.plan.start);
+  const lk=p(t,at(L,.45),.35);$('lr').style.opacity=lk;$('lr').style.transform=`translateY(${(1-lk)*20}px)`;
+
+  // plan (terminal)
+  const P=S.plan;pop($('term'),t,P.start,S.rewind.start);
+  document.querySelectorAll('#term .ln').forEach((l,i)=>{const a=i==0?P.start+.2:at(P,.3)+i*.18;l.style.opacity=p(t,a,.25);});
+
+  // rewind
+  const R=S.rewind;pop($('rew'),t,R.start,S.own.start);
+  const hp=lerp(83,58,eo((t-at(R,.35))/.7));$('head').style.left=hp+'%';
+  $('dbad').style.opacity=1-p(t,at(R,.6),.4)*.75;
+
+  // own
+  const O=S.own;pop($('own'),t,O.start,S.chat.start);
+  const ck2=p(t,at(O,.45),.4);$('chipc').style.opacity=ck2;$('chipc').style.transform=`scale(${lerp(.6,1,bk((t-at(O,.45))/.45))})`;
+  $('arr').style.opacity=p(t,at(O,.3),.3);
+
+  // chat
+  const C=S.chat;pop($('chat'),t,C.start,S.cta.start);
+  const uk=p(t,at(C,.4),.35);$('ub').style.opacity=uk;$('ub').style.transform=`translateY(${(1-uk)*20}px)`;
+  const fk=p(t,at(C,.75),.35);$('file').style.opacity=fk;$('file').style.transform=`translateY(${(1-fk)*24}px) scale(${lerp(.92,1,fk)})`;
+
+  $('illus').style.opacity=live(t,tg+.6,S.cta.start)*.9;
+
+  // CTA
+  const Q=S.cta;const qk=p(t,Q.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=Q.start+.05+i*.15,k=p(t,a,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,Q.start+.9,.5);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>

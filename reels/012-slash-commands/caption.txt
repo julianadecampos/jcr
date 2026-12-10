@@ -1,0 +1,17 @@
+One key makes AI way smarter: the slash. Type / and a menu of commands opens.
+
+In Antigravity:
+• /grill-me: interviews you, one question at a time, before it builds anything
+• /goal: runs until the goal is completely finished
+• /learn: turns your corrections into reusable skills or rules
+
+In Claude Code:
+• /plan: plans before it touches anything
+• /rewind: takes the conversation or code back to an earlier point
+• Bonus: any skill folder you create becomes your own /command
+
+In the Claude chat, no slash needed. Ask for a deck, a spreadsheet or a PDF and Claude's built-in skills kick in. (Turn on "Create and edit files" in Settings → Capabilities.)
+
+Screens are illustrative. Which slash will you try first? 🕯️
+
+#claudecode #antigravity #aitools #aitutorial #ai

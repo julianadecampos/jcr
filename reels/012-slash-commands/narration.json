@@ -1,0 +1,12 @@
+[
+ {"id":"hook","text":"One key makes AI way smarter. The slash.","caps":"One **key** makes AI|way **smarter.**|The **slash.**"},
+ {"id":"menu","text":"In Antigravity, type a slash and this menu opens.","caps":"In **Antigravity,**|type a **slash**|and this menu **opens.**"},
+ {"id":"grill","text":"Grill me interviews you, one question at a time, before it builds anything.","caps":"**Grill me**|interviews you,|one **question** at a time,|before it **builds**|anything."},
+ {"id":"goal","text":"Goal keeps working until the job is completely finished.","caps":"**Goal** keeps working|until the job is|completely **finished.**"},
+ {"id":"learn","text":"Learn turns your corrections into rules it reuses.","caps":"**Learn** turns your|corrections into|**rules** it reuses."},
+ {"id":"plan","text":"In Claude Code, plan makes it think before it touches anything.","caps":"In **Claude Code,**|**plan** makes it think|before it **touches**|anything."},
+ {"id":"rewind","text":"Rewind takes you back when something breaks.","caps":"**Rewind** takes you back|when something **breaks.**"},
+ {"id":"own","text":"And any skill folder you make becomes your own slash command.","caps":"And any **skill** folder|you make becomes|your own **command.**"},
+ {"id":"chat","text":"In the Claude chat? No slash needed. Ask for a deck, and the skill kicks in.","caps":"In the **Claude** chat?|No slash **needed.**|Ask for a **deck,**|and the skill **kicks in.**"},
+ {"id":"cta","text":"Which slash will you try first?","caps":"Which **slash**|will you try first?"}
+]
