@@ -1,0 +1,12 @@
+[
+ {"id":"hook","text":"Claude just opened a tab and did my research.","caps":"Claude just opened a **tab**|and did my **research.**"},
+ {"id":"what","text":"It's Claude in Chrome. It works in your browser, like a person.","caps":"It's **Claude in Chrome.**|It works in your browser,|like a **person.**"},
+ {"id":"install","text":"Add it from the Chrome Web Store, sign in, and pin it.","caps":"Add it from|the Chrome Web Store,|**sign in,**|and **pin** it."},
+ {"id":"tabs","text":"Drag tabs into Claude's group, and it works across all of them.","caps":"Drag tabs|into Claude's **group,**|and it works|across **all** of them."},
+ {"id":"logged","text":"It works inside the sites you're already logged into. Catch up on long group chats, or even use other AI tools.","caps":"It works inside the sites|you're already|**logged into.**|Catch up on long|**group chats,**|or even use|other **AI tools.**"},
+ {"id":"bg","text":"Switch tabs. It keeps going.","caps":"Switch tabs.|It keeps **going.**"},
+ {"id":"rec","text":"Record a task once, save it as a shortcut, and even schedule it.","caps":"**Record** a task once,|save it as a **shortcut,**|and even **schedule** it."},
+ {"id":"safe","text":"It asks before acting on new sites, and never makes purchases. Still, skip banking and health sites.","caps":"It **asks** before acting|on new sites,|and never makes|**purchases.**|Still, skip **banking**|and health sites."},
+ {"id":"plan","text":"Paid plans only, on desktop Chrome.","caps":"**Paid** plans only,|on desktop Chrome."},
+ {"id":"cta","text":"Save this, and let it do the clicking.","caps":"**Save** this,|and let it do|the **clicking.**"}
+]

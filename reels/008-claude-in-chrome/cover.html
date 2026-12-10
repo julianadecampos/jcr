@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover — Claude in Chrome</title>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--or:#D97757}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 45%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  #pill{left:0;right:0;top:330px;text-align:center}
+  #pill span{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--lilac);color:var(--purple);font:800 30px "Inter";letter-spacing:.14em}
+  #title{left:50px;right:50px;top:420px;text-align:center;font:800 124px/1.0 "Inter";letter-spacing:-.05em}
+  #title em{font-style:normal;color:var(--or)}
+  #sub{left:0;right:0;top:740px;text-align:center;font:500 46px "Inter";color:var(--muted);letter-spacing:-.02em}
+  .win{position:absolute;left:150px;top:880px;width:780px;height:560px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.10);transform:rotate(-3deg)}
+  .strip{height:74px;background:#ECECEE;display:flex;align-items:flex-end;gap:8px;padding:0 20px}
+  .tab{height:58px;display:flex;align-items:center;padding:0 22px;border-radius:16px 16px 0 0;font:500 24px "Inter";background:#fff;border-bottom:5px solid var(--or)}
+  .grp{height:40px;align-self:center;display:flex;align-items:center;padding:0 16px;border-radius:12px;background:var(--or);color:#fff;font:700 22px "Inter";margin-bottom:4px}
+  .glow{position:absolute;left:0;right:0;top:74px;bottom:0;box-shadow:inset 0 0 0 5px var(--or),inset 0 0 40px rgba(217,119,87,.45)}
+  .ln{height:28px;border-radius:10px;background:#F1F1F3;margin:0 40px 22px}
+  #handle{left:0;right:0;top:1620px;text-align:center;font:600 34px "Inter";color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="abs" id="pill"><span>FREE TUTORIAL</span></div>
+  <div class="abs" id="title">Claude <em>clicks</em><br>for you</div>
+  <div class="abs" id="sub">Claude in Chrome, step by step.</div>
+  <div class="win"><div class="strip"><span class="grp">Claude</span><span class="tab">Research</span></div>
+    <div style="height:46px"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div>
+    <div class="glow"></div>
+    <svg style="position:absolute;left:470px;top:330px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))" width="80" height="80" viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.4L15 19l-2.4 1.1-3-6.6L5 17z" fill="#D97757" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="abs" id="handle">@freeaitutorials</div>
+<script>window.render=()=>{};window.DURATION=1;</script>
+</body>
+</html>

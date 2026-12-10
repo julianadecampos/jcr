@@ -1,0 +1,21 @@
+Claude just opened a tab and did my research. Free tutorial:
+
+1. Add Claude from the Chrome Web Store, sign in, and pin it to your toolbar.
+2. Click the Claude icon to open the side panel and ask for what you need.
+3. It opens tabs in its own tab group and works inside them, like a person. Drag more tabs into the group and it works across all of them.
+
+What else it does:
+• Works inside the sites you're already logged into: catch up on long group chats, or even use other AI tools. (Check each site's terms.)
+• Keeps going while you switch tabs, as long as Chrome is open.
+• Record a task once, save it as a shortcut, and even schedule it.
+
+Safety first:
+• It asks before acting on a site it hasn't used before.
+• It never makes purchases or creates accounts.
+• Skip banking, health and other sensitive sites. Pages can hide instructions meant to redirect it.
+
+Paid plans only, on desktop Chrome.
+
+Save this, and let it do the clicking. More free tutorials on the way. 🕯️
+
+#claudeai #aitutorial #aitools #productivity #aiagents

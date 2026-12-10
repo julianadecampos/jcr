@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 008 — Claude in Chrome</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --or:#D97757;--orbg:#FBEDE7;--blue:#1F5FD1;--bluebg:#E6EEFC}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 26px "Inter";letter-spacing:.12em;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:12px;height:68px;padding:0 30px;border-radius:18px;font:600 32px "Inter"}
+  .btn.dark{background:var(--ink);color:#fff}.btn.soft{background:#EFEFEF;color:var(--ink)}.btn.blue{background:var(--blue);color:#fff}
+
+  /* browser window */
+  .win{position:absolute;opacity:0;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.10),0 6px 18px rgba(0,0,0,.05)}
+  .strip{height:78px;background:#ECECEE;display:flex;align-items:flex-end;gap:8px;padding:0 20px}
+  .tab{height:60px;display:flex;align-items:center;gap:12px;padding:0 22px;border-radius:16px 16px 0 0;font:500 24px "Inter";color:#55525a;white-space:nowrap}
+  .tab.on{background:#fff;color:var(--ink)}
+  .grp{height:40px;align-self:center;display:flex;align-items:center;padding:0 16px;border-radius:12px;background:var(--or);color:#fff;font:700 22px "Inter";margin-bottom:6px}
+  .gline{border-bottom:5px solid var(--or)}
+  .addr{height:66px;display:flex;align-items:center;gap:16px;padding:0 26px;border-bottom:2px solid var(--hair);font:400 24px "Inter";color:var(--muted)}
+  .addr .bar{flex:1;height:44px;border-radius:22px;background:#F2F2F4;display:flex;align-items:center;padding:0 20px}
+  .banner{height:62px;display:flex;align-items:center;justify-content:center;gap:22px;background:#F7F7F9;border-bottom:2px solid var(--hair);font:500 23px "Inter";color:#3a363f}
+  .banner span.c{padding:8px 20px;border-radius:20px;background:var(--blue);color:#fff;font:600 21px "Inter"}
+  .body{position:relative}
+  .glow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 5px var(--or),inset 0 0 40px rgba(217,119,87,.45)}
+
+  /* research table */
+  table{border-collapse:collapse;width:100%;font:500 27px "Inter"}
+  th{font:600 22px "Inter";letter-spacing:.08em;color:var(--muted);text-align:left;padding:16px 18px;border-bottom:2px solid var(--hair)}
+  td{padding:20px 18px;border-bottom:2px solid var(--hair)}
+  td .ok{display:inline-flex;width:34px;height:34px;border-radius:10px;background:var(--greenbg);align-items:center;justify-content:center;vertical-align:-6px}
+
+  /* side panel */
+  .panel{position:absolute;top:0;right:0;bottom:0;width:330px;border-left:2px solid var(--hair);background:#FCFBFA;padding:22px}
+  .ph{display:flex;align-items:center;gap:10px;font:700 24px "Inter";margin-bottom:18px}
+  .pm{font:500 21px/1.35 "Inter";padding:14px 16px;border-radius:18px;margin-bottom:12px}
+  .pm.me{background:#EFEDEA;margin-left:30px}
+  .pst{display:flex;align-items:center;gap:10px;font:600 20px "Inter";color:var(--or)}
+  .spin{width:26px;height:26px;border-radius:50%;border:4px solid var(--orbg);border-top-color:var(--or);flex:none}
+
+  /* orange cursor */
+  .ocur{position:absolute;left:0;top:0;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));z-index:5}
+  .orip{position:absolute;width:40px;height:40px;border-radius:50%;border:4px solid var(--or);opacity:0;z-index:5}
+
+  /* install */
+  #store{left:120px;top:330px;width:840px;padding:40px}
+  #store .row{display:flex;align-items:center;gap:30px}
+  .logo{width:120px;height:120px;border-radius:30px;background:var(--or);display:flex;align-items:center;justify-content:center;flex:none}
+  #store h2{font:800 46px "Inter";letter-spacing:-.02em}
+  #store p{font:500 28px "Inter";color:var(--muted);margin-top:6px}
+  #steps{display:flex;gap:16px;margin-top:34px}
+  .stp{flex:1;padding:22px;border-radius:22px;border:2px solid var(--hair);font:600 28px "Inter";display:flex;align-items:center;gap:14px;opacity:0}
+  .stp b{width:44px;height:44px;border-radius:50%;background:var(--purple);color:#fff;font:800 22px "Inter";display:flex;align-items:center;justify-content:center;flex:none}
+  #addbtn{margin-top:34px}
+
+  /* chat (logged in) */
+  #chatw .msgs{padding:24px 30px;height:430px;overflow:hidden;position:relative}
+  .gm{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
+  .av{width:44px;height:44px;border-radius:50%;flex:none}
+  .gb{height:56px;border-radius:18px;background:#F1F1F3}
+  #unread{position:absolute;right:30px;top:20px;padding:8px 18px;border-radius:14px;background:var(--green);color:#fff;font:700 24px "Inter"}
+  #sum{left:150px;top:700px;width:780px;padding:30px 34px;border:3px solid var(--or)}
+  #sum .cap{color:var(--or);margin-bottom:14px}
+  .si{display:flex;align-items:center;gap:16px;font:600 32px "Inter";padding:8px 0;opacity:0}
+  .si i{width:16px;height:16px;border-radius:50%;background:var(--or);flex:none}
+  #tools{left:170px;top:520px;width:740px;display:flex;gap:30px;opacity:0}
+  .tt{flex:1;height:200px;border-radius:32px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 28px "Inter";color:var(--muted)}
+  #terms{left:0;right:0;top:780px;text-align:center;font:500 24px "Inter";color:var(--muted);opacity:0}
+
+  /* recording */
+  #recp{left:140px;top:310px;width:800px;padding:34px 38px}
+  .recb{display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:16px;background:#FDECEC;color:#C62828;font:700 26px "Inter"}
+  .recb i{width:18px;height:18px;border-radius:50%;background:#E53935}
+  .rs{display:flex;align-items:center;gap:18px;font:500 31px "Inter";padding:16px 0;border-bottom:2px solid var(--hair);opacity:0}
+  .rs b{width:40px;height:40px;border-radius:12px;background:var(--orbg);color:var(--or);font:800 20px "Inter";display:flex;align-items:center;justify-content:center;flex:none}
+  #short{left:180px;top:870px;width:720px;padding:26px 32px;display:flex;align-items:center;gap:20px}
+  #short .sl{font:700 36px "DejaVu Sans Mono",monospace;color:var(--or)}
+  #short .when{margin-left:auto;display:flex;align-items:center;gap:10px;font:600 28px "Inter";color:var(--muted);opacity:0}
+
+  /* safety */
+  #perm{left:110px;top:300px;width:860px;padding:38px}
+  #perm h3{font:800 40px "Inter";letter-spacing:-.02em;display:flex;align-items:center;gap:16px}
+  #perm p{font:400 29px/1.4 "Inter";color:var(--muted);margin:14px 0 24px}
+  .po{display:block;padding:20px 26px;border-radius:20px;border:2px solid var(--hair);font:600 30px "Inter";margin-top:12px;position:relative}
+  .po.hi{border-color:transparent;background:var(--bluebg)}
+  #never{left:110px;top:820px;width:400px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+  #skip{left:570px;top:820px;width:400px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+  #never b,#skip b{font:800 36px/1.2 "Inter";letter-spacing:-.02em}
+
+  .big{position:absolute;opacity:0;width:420px;height:420px;border-radius:44px;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.09);
+       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+  .big b{font:800 64px/1.05 "Inter";letter-spacing:-.03em}
+  .big span{font:500 30px "Inter";color:var(--muted)}
+
+  #recap{left:110px;top:310px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:24px;padding:24px 40px;border-top:2px solid var(--hair);font:600 40px "Inter";opacity:0}
+  .num{width:60px;height:60px;border-radius:50%;background:var(--purple);color:#fff;font:800 26px "Inter";display:flex;align-items:center;justify-content:center;flex:none}
+  #handle{left:0;right:0;top:1110px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<!-- HOOK + WHAT: browser working in Claude's tab group -->
+<div class="win" id="w1" style="left:50px;top:290px;width:980px;height:860px">
+  <div class="strip"><span class="tab">Inbox</span><span class="grp">Claude</span><span class="tab on gline" id="ntab">Research</span><span class="tab gline" style="opacity:.0" id="ntab2">Pricing</span></div>
+  <div class="addr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg><div class="bar">compare-tools.example</div></div>
+  <div class="banner" id="dbg">"Claude" started debugging this browser <span class="c">Cancel</span></div>
+  <div class="body" id="b1" style="height:654px">
+    <div style="position:absolute;left:30px;top:26px;right:30px" id="tblwrap">
+      <div style="font:800 36px Inter;letter-spacing:-.02em;margin-bottom:12px">3 tools, compared</div>
+      <table><tr><th>TOOL</th><th>FREE PLAN</th><th>BEST FOR</th></tr>
+        <tr class="tr"><td>Tool A</td><td><span class="ok"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td>Notes</td></tr>
+        <tr class="tr"><td>Tool B</td><td>—</td><td>Teams</td></tr>
+        <tr class="tr"><td>Tool C</td><td><span class="ok"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td>Students</td></tr>
+      </table>
+    </div>
+    <div class="panel" id="side">
+      <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 6l-4.2 4.8L22 12l-6.2 1.2L20 18l-6.2-2.2L12 22l-1.8-6.2L4 18l4.2-4.8L2 12l6.2-1.2L4 6l6.2 2.2z" fill="#D97757"/></svg>Claude</div>
+      <div class="pm me">Compare these 3 tools in a table</div>
+      <div class="pm">On it. Opening each site…</div>
+      <div class="pst"><span class="spin" id="sp1"></span>Working</div>
+    </div>
+    <div class="glow" id="g1"></div>
+  </div>
+</div>
+
+<!-- INSTALL -->
+<div class="card" id="store">
+  <div class="row"><div class="logo"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 6l-4.2 4.8L22 12l-6.2 1.2L20 18l-6.2-2.2L12 22l-1.8-6.2L4 18l4.2-4.8L2 12l6.2-1.2L4 6l6.2 2.2z" fill="#fff"/></svg></div>
+    <div><h2>Claude</h2><p>Chrome Web Store</p></div></div>
+  <div id="addbtn"><span class="btn blue" id="add">Add to Chrome</span></div>
+  <div id="steps"><div class="stp"><b>1</b>Add</div><div class="stp"><b>2</b>Sign in</div><div class="stp"><b>3</b>Pin it
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/></svg></div></div>
+</div>
+
+<!-- TABS: drag into group -->
+<div class="win" id="w2" style="left:50px;top:420px;width:980px;height:420px">
+  <div class="strip" style="height:110px;align-items:center;padding:0 24px;gap:14px" id="strip2">
+    <span class="grp" style="height:52px;font-size:26px;margin:0">Claude</span>
+    <span class="tab on gline" style="border-radius:16px" id="g0">Research</span>
+    <span class="tab gline" style="border-radius:16px;background:#fff" id="g1t">Pricing</span>
+    <span class="tab gline" style="border-radius:16px;background:#fff" id="g2t">Reviews</span>
+  </div>
+  <div style="padding:40px 50px;display:flex;flex-direction:column;gap:20px">
+    <div style="height:30px;width:70%;border-radius:10px;background:#F1F1F3"></div>
+    <div style="height:30px;width:90%;border-radius:10px;background:#F1F1F3"></div>
+    <div style="height:30px;width:55%;border-radius:10px;background:#F1F1F3"></div>
+  </div>
+  <div class="glow"></div>
+</div>
+
+<!-- LOGGED IN: long group chat -> catch-up -->
+<div class="win" id="chatw" style="left:110px;top:290px;width:860px;height:560px">
+  <div class="strip"><span class="grp">Claude</span><span class="tab on gline">Group chat</span></div>
+  <div class="msgs" id="msgs"><div id="unread">248 unread</div><div id="mlist"></div></div>
+  <div class="glow"></div>
+</div>
+<div class="card" id="sum">
+  <div class="cap">YOUR CATCH-UP</div>
+  <div class="si"><i></i>3 decisions made</div>
+  <div class="si"><i></i>2 dates to save</div>
+  <div class="si"><i></i>1 question for you</div>
+</div>
+<div class="abs" id="tools">
+  <div class="tt"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>AI tool</div>
+  <div class="tt"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2E9E5B" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>AI tool</div>
+</div>
+<div class="abs" id="terms">Check each site's terms.</div>
+
+<!-- BG: switching tabs, still working -->
+<div class="win" id="w3" style="left:50px;top:420px;width:980px;height:420px">
+  <div class="strip" style="height:110px;align-items:center;padding:0 24px;gap:14px">
+    <span class="tab" id="b0" style="border-radius:16px">Email</span>
+    <span class="tab" id="b1t" style="border-radius:16px">Calendar</span>
+    <span class="grp" style="height:52px;font-size:26px;margin:0;display:flex;gap:12px"><span class="spin" id="sp2" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></span>Claude</span>
+  </div>
+  <div style="padding:40px 50px;display:flex;flex-direction:column;gap:20px">
+    <div style="height:30px;width:60%;border-radius:10px;background:#F1F1F3"></div>
+    <div style="height:30px;width:85%;border-radius:10px;background:#F1F1F3"></div>
+    <div style="height:30px;width:45%;border-radius:10px;background:#F1F1F3"></div>
+  </div>
+</div>
+
+<!-- REC -->
+<div class="card" id="recp">
+  <span class="recb"><i id="rdot"></i>Recording</span>
+  <div style="margin-top:20px">
+    <div class="rs"><b>1</b>Open the report site</div>
+    <div class="rs"><b>2</b>Filter by this week</div>
+    <div class="rs"><b>3</b>Copy the totals</div>
+  </div>
+</div>
+<div class="card" id="short"><span class="sl">/weekly-report</span>
+  <span class="when" id="when"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7a7680" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Every Monday</span></div>
+
+<!-- SAFE -->
+<div class="card" id="perm">
+  <h3><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>New permissions required</h3>
+  <p>Claude wants to act on a site it hasn't used before.</p>
+  <span class="po hi" id="po0">Allow this action</span>
+  <span class="po">Always allow actions on this site</span>
+  <span class="po">Decline</span>
+</div>
+<div class="card" id="never"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11L21 8H6.3"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M3 21L21 3"/></svg><b>Never buys</b></div>
+<div class="card" id="skip"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#7a7680" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg><b>Skip banking<br>&amp; health sites</b></div>
+
+<!-- PLAN -->
+<div class="big" id="pp" style="left:100px;top:440px"><b>Paid<br>plans</b><span>only</span></div>
+<div class="big" id="pc" style="left:560px;top:440px"><b>Desktop<br>Chrome</b><span>no mobile</span></div>
+
+<!-- RECAP -->
+<div class="card" id="recap">
+  <div class="cap">CLAUDE IN CHROME</div>
+  <div class="rrow"><span class="num">01</span>Add to Chrome, pin it</div>
+  <div class="rrow"><span class="num">02</span>Drag tabs into its group</div>
+  <div class="rrow"><span class="num">03</span>Approve new sites</div>
+  <div class="rrow"><span class="num">04</span>Save tasks as shortcuts</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>
+
+<svg class="ocur" id="cur" width="58" height="58" viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.4L15 19l-2.4 1.1-3-6.6L5 17z" fill="#D97757" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div class="orip" id="rip"></div>
+
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,frac)=>s.start+(s.end-s.start)*frac;
+
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=s.start+(s.end-s.start)*acc/tot-.08;acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d]);});
+});
+
+// group chat filler
+const cols=['#F4B183','#9FC5E8','#B6D7A8','#D5A6BD','#FFE599'];
+for(let i=0;i<14;i++){const r=document.createElement('div');r.className='gm';
+  r.innerHTML=`<span class="av" style="background:${cols[i%5]}"></span><span class="gb" style="width:${260+((i*137)%330)}px"></span>`;$('mlist').appendChild(r);}
+
+// cursor path: list of [time, x, y, click?]
+function cursorAt(t,keys){if(t<=keys[0][0])return keys[0];for(let i=1;i<keys.length;i++){if(t<keys[i][0]){const a=keys[i-1],b=keys[i],k=eio((t-a[0])/(b[0]-a[0]));return [t,lerp(a[1],b[1],k),lerp(a[2],b[2],k)];}}return keys[keys.length-1];}
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  const H=S.hook,W=S.what,I=S.install,T=S.tabs,L=S.logged,B=S.bg,R=S.rec,F=S.safe,P=S.plan,C=S.cta;
+  let curOp=0,cx=0,cy=0,clicks=[];
+
+  // HOOK + WHAT: one browser, table fills, side panel slides in
+  const wk=live(t,0,I.start);$('w1').style.opacity=wk;$('w1').style.transform=`translateY(${(1-p(t,0,.45))*40}px) scale(${lerp(.95,1,p(t,0,.45))})`;
+  $('ntab').style.opacity=p(t,.1,.3);$('ntab2').style.opacity=p(t,at(H,.6),.3);
+  $('g1').style.opacity=.6+.4*Math.abs(Math.sin(t*2.2));
+  document.querySelectorAll('#w1 .tr').forEach((r,i)=>{const a=.5+i*.55,k=p(t,a,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*20}px)`;});
+  const sk=eio((t-W.start+.1)/.5);$('side').style.transform=`translateX(${(1-sk)*340}px)`;
+  $('tblwrap').style.right=lerp(30,360,sk)+'px';
+  $('dbg').style.height=lerp(0,62,eio((t-W.start)/.4))+'px';$('dbg').style.opacity=p(t,W.start,.4);
+  $('sp1').style.transform=`rotate(${t*400}deg)`;
+  if(t<I.start){curOp=wk;const c=cursorAt(t,[[0,700,900],[.5,300,800],[1.05,500,890],[1.6,380,980],[2.4,640,700],[3.5,560,760],[5.5,420,880],[7,520,820]]);cx=c[1];cy=c[2];
+    clicks=[.45,1.0,1.55];}
+
+  // INSTALL
+  pop($('store'),t,I.start,I.next);
+  document.querySelectorAll('#store .stp').forEach((s,i)=>{const a=at(I,[.05,.55,.8][i]),k=p(t,a,.3);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*16}px)`;});
+  const ab=$('add').getBoundingClientRect();
+  if(t>=I.start-.1&&t<I.next){curOp=live(t,I.start,I.next);const c=cursorAt(t,[[I.start,760,1000],[I.start+.7,ab.left+ab.width/2,ab.top+ab.height/2]]);cx=c[1];cy=c[2];clicks=[I.start+.8];}
+  const ak=clamp((t-I.start-.8)/.25);$('add').style.transform=`scale(${1-Math.sin(ak*Math.PI)*.08})`;
+
+  // TABS: drag into group
+  pop($('w2'),t,T.start,T.next);
+  [['g1t',.35],['g2t',.62]].forEach(([id,f])=>{const a=at(T,f),k=eio((t-a)/.55);const e=$(id);
+    e.style.transform=`translate(${(1-k)*(id=='g1t'?120:260)}px,${(1-k)*170}px) rotate(${(1-k)*-4}deg)`;
+    e.style.borderBottomColor=k>.95?'#D97757':'transparent';e.style.boxShadow=k<1?'0 20px 40px rgba(0,0,0,.12)':'none';});
+
+  // LOGGED: long chat scrolls, then catch-up, then other AI tools
+  const lEnd=at(L,.62);
+  const ck2=live(t,L.start,at(L,.76));$('chatw').style.opacity=ck2;$('chatw').style.transform=`translateY(${(1-p(t,L.start,.45))*40}px)`;
+  $('mlist').style.transform=`translateY(${-lerp(0,420,clamp((t-L.start)/(lEnd-L.start)))}px)`;
+  $('unread').textContent=Math.max(0,Math.round(248*(1-clamp((t-L.start-.3)/(lEnd-L.start-.6)))))+' unread';
+  const sumk=live(t,at(L,.4),at(L,.72),.35);$('sum').style.opacity=sumk;$('sum').style.transform=`translateY(${(1-p(t,at(L,.4),.4))*40}px)`;
+  document.querySelectorAll('#sum .si').forEach((s,i)=>{const a=at(L,.45)+i*.25,k=p(t,a,.3);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-20}px)`;});
+  const tk=live(t,at(L,.74),L.next,.35);$('tools').style.opacity=tk;$('tools').style.transform=`translateY(${(1-p(t,at(L,.74),.4))*40}px)`;
+  $('terms').style.opacity=live(t,at(L,.78),L.next,.4);
+
+  // BG
+  pop($('w3'),t,B.start,B.next);
+  const ti=Math.floor(clamp((t-B.start)/(B.next-B.start))*3);['b0','b1t'].forEach((id,i)=>$(id).classList.toggle('on',ti===i||(ti>1&&i===1)));
+  $('sp2').style.transform=`rotate(${t*400}deg)`;
+
+  // REC
+  pop($('recp'),t,R.start,R.next);
+  $('rdot').style.opacity=.4+.6*Math.abs(Math.sin(t*4));
+  document.querySelectorAll('#recp .rs').forEach((s,i)=>{const a=R.start+.25+i*.35,k=p(t,a,.3);s.style.opacity=k;});
+  pop($('short'),t,at(R,.42),R.next,30);
+  const wh=p(t,at(R,.75),.3);$('when').style.opacity=wh;$('when').style.transform=`scale(${lerp(.6,1,bk((t-at(R,.75))/.4))})`;
+
+  // SAFE
+  pop($('perm'),t,F.start,F.next);
+  [['never',at(F,.42)],['skip',at(F,.66)]].forEach(([id,a])=>{const k=live(t,a,F.next,.35);$(id).style.opacity=k;
+    $(id).style.transform=`translateY(${(1-p(t,a,.4))*40}px) scale(${lerp(.85,1,bk((t-a)/.45))})`;});
+  const pb=$('po0').getBoundingClientRect();
+  if(t>=F.start&&t<at(F,.45)){curOp=live(t,F.start+.2,at(F,.45));const c=cursorAt(t,[[F.start,820,1100],[F.start+.9,pb.left+pb.width*.6,pb.top+pb.height*.55]]);cx=c[1];cy=c[2];clicks=[F.start+1.0];}
+
+  // PLAN
+  [['pp',P.start],['pc',at(P,.5)]].forEach(([id,a])=>{const k=live(t,a,P.next,.35);$(id).style.opacity=k;
+    $(id).style.transform=`translateY(${(1-p(t,a,.4))*40}px) scale(${lerp(.85,1,bk((t-a)/.45))})`;});
+
+  // CTA
+  const qk=p(t,C.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=C.start+.1+i*.2,k=p(t,a,.35);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,C.start+1.0,.5);
+
+  // orange cursor + click ripple
+  $('cur').style.opacity=curOp;$('cur').style.transform=`translate(${cx-8}px,${cy-6}px)`;
+  let rk=-1;clicks.forEach(c=>{if(t>=c&&t<c+.5)rk=(t-c)/.5;});
+  $('rip').style.opacity=rk>=0?(1-rk)*.9*curOp:0;$('rip').style.transform=`translate(${cx-20}px,${cy-20}px) scale(${1+Math.max(rk,0)*2.5})`;
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>
