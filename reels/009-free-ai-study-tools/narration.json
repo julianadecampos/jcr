@@ -1,8 +1,32 @@
 [
- {"id":"hook","text":"Stop paying for AI study apps. The AI you already use does this for free.","caps":"Stop **paying**|for AI study apps.|The AI you already use|does this for **free.**"},
- {"id":"one","text":"One. ChatGPT Study mode. Tap plus, choose Study. It quizzes you, instead of just giving you the answer.","caps":"**One.**|ChatGPT **Study mode.**|Tap plus,|choose **Study.**|It **quizzes** you,|instead of just|giving you the answer."},
- {"id":"two","text":"Two. Gemini Guided Learning. Open Tools, pick Guided Learning. It teaches step by step, and checks if you got it.","caps":"**Two.**|Gemini|**Guided Learning.**|Open **Tools,**|pick Guided Learning.|It teaches|**step by step,**|and checks|if you **got it.**"},
- {"id":"three","text":"Three. Gemini Notebook. Upload your material, and turn it into a podcast, a quiz, or flashcards.","caps":"**Three.**|**Gemini Notebook.**|Upload your material,|and turn it into|a **podcast,** a **quiz,**|or **flashcards.**"},
- {"id":"free","text":"All three have free plans.","caps":"All three|have **free** plans."},
- {"id":"cta","text":"Save this before you buy another course.","caps":"**Save** this|before you buy|another **course.**"}
+ {
+  "id": "hook",
+  "text": "Stop paying for AI study apps. The AI you already use does this for free.",
+  "caps": "Stop **paying**|for AI study apps.|The AI you already use|does this for **free.**"
+ },
+ {
+  "id": "one",
+  "text": "One. ChatGPT Study mode. Type study, and pick it from the list. It quizzes you, instead of just giving you the answer.",
+  "caps": "**One.**|ChatGPT **Study mode.**|Type study,|and **pick it**|from the list.|It **quizzes** you,|instead of just|giving you the answer."
+ },
+ {
+  "id": "two",
+  "text": "Two. Gemini Guided Learning. Tap plus, then More tools, and pick Guided Learning. It teaches step by step, and checks if you got it.",
+  "caps": "**Two.**|Gemini|**Guided Learning.**|Tap plus,|then **More tools,**|and pick|**Guided Learning.**|It teaches|**step by step,**|and checks|if you **got it.**"
+ },
+ {
+  "id": "three",
+  "text": "Three. Gemini Notebook. Upload your material, and turn it into a podcast, a quiz, or flashcards.",
+  "caps": "**Three.**|**Gemini Notebook.**|Upload your material,|and turn it into|a **podcast,** a **quiz,**|or **flashcards.**"
+ },
+ {
+  "id": "free",
+  "text": "All three have free plans.",
+  "caps": "All three|have **free** plans."
+ },
+ {
+  "id": "cta",
+  "text": "Save this before you buy another course.",
+  "caps": "**Save** this|before you buy|another **course.**"
+ }
 ]

@@ -1,10 +1,10 @@
 Stop paying for AI study apps. The AI you already use does this for free. 3 free tools:
 
 1. ChatGPT Study mode
-Tap + in the message box and choose Study. Instead of just handing you the answer, it asks you questions and guides you step by step.
+Type "study" in the message box and pick Study from the list (or tap + and choose it). Instead of just handing you the answer, it asks you questions and guides you step by step.
 
 2. Gemini Guided Learning
-Open Tools in the Gemini chat box and pick Guided Learning. It teaches a topic in steps and checks if you got it. (Personal Google account, 18+.)
+Tap + in the Gemini chat box, then More tools, and pick Guided Learning. It teaches a topic in steps and checks if you got it. (Personal Google account, 18+.)
 
 3. Gemini Notebook (the new name for NotebookLM)
 Upload your notes, PDFs or videos, open the Studio, and turn them into a podcast, a quiz or flashcards.
