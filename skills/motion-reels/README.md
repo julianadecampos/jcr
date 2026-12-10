@@ -12,5 +12,5 @@ Then ask Claude for a reel ("make a 35-second reel explaining X"), or type `/mot
 ## Requirements
 Node with Playwright, ffmpeg and Python 3. The voice model downloads on the first run.
 
-## Credits
-The voice is [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), and the font is Inter.
+## License
+The skill's own files are under the MIT license (see `LICENSE`). The voice, font and tools it uses keep their own licenses, listed in `THIRD_PARTY.md`.
