@@ -1,0 +1,26 @@
+Did you know your AI can work inside your apps? 🔌
+
+That's what a connector does. Instead of copying and pasting, you connect an app once and Claude can search it and take actions there.
+
+Try asking:
+📅 "What's on my calendar this week?"
+📁 "Find my lease in Drive and list the deadlines."
+✉️ "Draft a reply to my landlord." (It stays a draft until you send it.)
+
+How to connect in Claude:
+1️⃣ Click + in the chat
+2️⃣ Connectors → Manage connectors
+3️⃣ Connect one app you use
+4️⃣ Ask in plain words
+
+✅ Connectors are on the free plan too.
+📱 Once connected, they work on the Claude phone app.
+🔒 You're giving Claude access to your account, so connect only what you need.
+
+ChatGPT and Gemini have their own versions. Different names, same idea: check each app's settings.
+
+Screens in the video are illustrative.
+
+Which app would you connect first? 🤖
+
+#AI #Claude #AItools #productivity #freetutorial #Gmail #GoogleDrive

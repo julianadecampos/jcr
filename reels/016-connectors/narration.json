@@ -1,0 +1,12 @@
+[
+ {"id":"hook","text":"Your AI can work inside your apps. It's called a connector.","caps":"Your AI can work|**inside** your apps.|It's called|a **connector.**"},
+ {"id":"what","text":"Without it, you copy and paste. With it, Claude can search your email, files and calendar, and take actions there.","caps":"Without it,|you **copy** and paste.|With it, Claude can|**search** your email,|files and calendar,|and take **actions** there."},
+ {"id":"cal","text":"Ask: what's on my calendar this week?","caps":"Ask: what's on|my **calendar**|this week?"},
+ {"id":"drive","text":"Find my lease in Drive and list the deadlines.","caps":"Find my **lease** in Drive|and list the **deadlines.**"},
+ {"id":"mail","text":"Or: draft a reply in Gmail. It waits for you to send it.","caps":"Or: draft a **reply**|in Gmail.|It **waits** for you|to send it."},
+ {"id":"how","text":"To connect, click the plus button in the chat, then Connectors, then Manage connectors.","caps":"To connect, click|the **plus** button|in the chat,|then **Connectors,**|then **Manage connectors.**"},
+ {"id":"plans","text":"It's on the free plan too. And once you connect, it works on your phone.","caps":"It's on the|**free** plan too.|And once you connect,|it works on your **phone.**"},
+ {"id":"safe","text":"You're giving it access to your account. So connect only what you need.","caps":"You're giving it|**access**|to your account.|So connect only|what you **need.**"},
+ {"id":"others","text":"ChatGPT and Gemini have their own versions. Different names, same idea.","caps":"ChatGPT and Gemini|have their **own** versions.|Different names,|**same** idea."},
+ {"id":"cta","text":"Which app would you connect first?","caps":"Which app would|you **connect** first?"}
+]

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 016 — Connectors</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --or:#D97757;--orbg:#FBEDE7;--red:#D93A3A;--redbg:#FCE9E9;--blue:#2F6FEB;--bluebg:#E8F0FE;--yel:#E0A21B;--yelbg:#FDF3DC}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 24px "Inter";letter-spacing:.12em;color:var(--muted)}
+  .ai{display:inline-flex;align-items:center;justify-content:center;border-radius:24px;flex:none}
+
+  /* hook */
+  .tile{top:300px;width:250px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 28px "Inter"}
+  #wires{left:0;top:0;opacity:0}
+  #hchat{left:140px;top:640px;width:800px;padding:30px 36px}
+  #ctag{left:0;right:0;top:1030px;text-align:center;opacity:0}
+  #ctag span{display:inline-flex;align-items:center;gap:14px;padding:16px 32px;border-radius:999px;background:var(--orbg);color:var(--or);font:800 34px "Inter";letter-spacing:.1em;border:3px solid var(--or)}
+
+  /* chat bits */
+  .hd{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .ub{margin-left:auto;width:fit-content;max-width:720px;padding:20px 28px;border-radius:28px 28px 8px 28px;background:#F0EEE6;font:500 36px/1.3 "Inter"}
+  .rep{display:flex;align-items:center;gap:14px;margin-top:26px;font:500 28px "Inter";color:var(--muted)}
+  .conn{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:14px;background:#F2F0F4;font:600 24px "Inter";color:var(--ink)}
+  .res{margin-top:18px;border:3px solid var(--hair);border-radius:26px;padding:10px 26px}
+  .ev{display:flex;align-items:center;gap:20px;padding:16px 0;font:600 32px "Inter";opacity:0}
+  .ev+.ev{border-top:2px solid var(--hair)}
+  .ev .d{width:150px;flex:none;font:700 26px "Inter";color:var(--blue)}
+  .chat{left:90px;top:330px;width:900px;padding:30px 36px 34px}
+
+  /* what */
+  #what{left:90px;top:330px;width:900px;display:flex;padding:0}
+  .half{flex:1;padding:50px 34px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+  .half+.half{border-left:2px solid var(--hair)}
+  .half .t{font:800 46px "Inter"}.half .s{font:500 32px/1.4 "Inter";color:var(--muted)}
+  .flow{display:flex;align-items:center;gap:10px}
+
+  /* how */
+  #comp{left:90px;top:900px;width:900px;height:120px;padding:0 30px;display:flex;align-items:center;gap:22px}
+  #plus{width:68px;height:68px;border-radius:50%;border:3px solid #D5D2D9;display:flex;align-items:center;justify-content:center;font:400 50px/1 "Inter";color:var(--ink)}
+  #comp .ph{font:500 32px "Inter";color:var(--muted)}
+  #menu{left:90px;top:560px;width:430px;padding:14px 0}
+  #sub{left:500px;top:440px;width:490px;padding:14px 0}
+  .mi{display:flex;align-items:center;gap:16px;padding:20px 30px;font:600 32px "Inter"}
+  .mi.hl{background:var(--lilac);color:var(--purple)}
+  .mi .tg{margin-left:auto}
+  #sub .mi{font-size:29px}
+  #dir{left:90px;top:330px;width:900px;padding:30px 0 14px}
+  .dr{display:flex;align-items:center;gap:22px;padding:20px 36px;border-top:2px solid var(--hair)}
+  .dr .t{flex:1;font:700 32px "Inter"}.dr .t span{display:block;font:500 23px "Inter";color:var(--muted);margin-top:4px}
+  .btn{padding:14px 26px;border-radius:16px;font:700 26px "Inter";background:var(--ink);color:#fff;min-width:170px;text-align:center}
+  .tg{width:80px;height:46px;border-radius:23px;background:#DCD9E0;position:relative;flex:none}
+  .tg i{position:absolute;top:5px;left:5px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+  /* plans / safe / others */
+  #plans{left:140px;top:360px;width:800px;padding:14px 0}
+  .pr{display:flex;align-items:center;gap:26px;padding:30px 40px;font:700 40px "Inter";opacity:0}
+  .pr+.pr{border-top:2px solid var(--hair)}
+  .ck{width:64px;height:64px;border-radius:50%;background:var(--greenbg);display:flex;align-items:center;justify-content:center;flex:none}
+  #safe{left:140px;top:330px;width:800px;padding:30px 0 10px}
+  #oth{left:90px;top:400px;width:900px;display:flex;gap:24px;opacity:1}
+  .oc{flex:1;padding:34px 20px;display:flex;flex-direction:column;align-items:center;gap:22px;position:relative}
+  .oc b{font:800 36px "Inter"}.oc span{font:500 24px "Inter";color:var(--muted)}
+  .mini{display:flex;gap:8px}
+
+  #recap{left:110px;top:330px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:22px;padding:24px 40px;border-top:2px solid var(--hair);font:600 34px/1.25 "Inter";opacity:0}
+  .num{width:50px;height:50px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 26px "Inter";flex:none}
+  #handle{left:0;right:0;top:1060px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+  #illus{left:0;right:0;top:1160px;text-align:center;font:500 24px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="abs" id="illus">Illustrative screens</div>
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,f)=>s.start+(s.end-s.start)*f;
+
+// generic icons (not brand logos)
+const IC={
+ mail:(s,c='#D93A3A',bg='#FCE9E9')=>`<span class="ai" style="width:${s}px;height:${s}px;background:${bg};border-radius:${s*.28}px"><svg width="${s*.56}" height="${s*.56}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>`,
+ drive:(s,c='#E0A21B',bg='#FDF3DC')=>`<span class="ai" style="width:${s}px;height:${s}px;background:${bg};border-radius:${s*.28}px"><svg width="${s*.56}" height="${s*.56}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>`,
+ cal:(s,c='#2F6FEB',bg='#E8F0FE')=>`<span class="ai" style="width:${s}px;height:${s}px;background:${bg};border-radius:${s*.28}px"><svg width="${s*.56}" height="${s*.56}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>`,
+ copy:(s)=>`<span class="ai" style="width:${s}px;height:${s}px;background:#F2F0F4;border-radius:${s*.28}px"><svg width="${s*.56}" height="${s*.56}" viewBox="0 0 24 24" fill="none" stroke="#7a7680" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>`,
+ check:(s=34)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`,
+ link:(s=26,c='#7a7680')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`,
+};
+const claudeMark=s=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><g stroke="#D97757" stroke-width="5" stroke-linecap="round">${[0,30,60,90,120,150].map(a=>`<line x1="20" y1="5" x2="20" y2="35" transform="rotate(${a} 20 20)"/>`).join('')}</g></svg>`;
+const head=(conn)=>`<div class="hd">${claudeMark(40)}<span class="cap">CLAUDE</span>${conn?`<span class="conn" style="margin-left:auto">${IC.link()}${conn}</span>`:''}</div>`;
+
+let H=`
+<div class="card tile" id="t0" style="left:90px">${IC.mail(84)}Gmail</div>
+<div class="card tile" id="t1" style="left:415px">${IC.drive(84)}Google Drive</div>
+<div class="card tile" id="t2" style="left:740px">${IC.cal(84)}Calendar</div>
+<svg class="abs" id="wires" width="1080" height="700"><g fill="none" stroke="#D97757" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 16">
+  <path d="M215 490 C215 570 420 570 460 640"/><path d="M540 490 L540 640"/><path d="M865 490 C865 570 660 570 620 640"/></g></svg>
+<div class="card" id="hchat">${head('')}<div class="ub">What's on my calendar this week?</div>
+  <div class="rep">${IC.cal(40)}<span>Checked your calendar · 3 events</span></div></div>
+<div class="abs" id="ctag"><span>${IC.link(34,'#D97757')}CONNECTOR</span></div>
+
+<div class="card" id="what">
+  <div class="half" id="wl">${IC.copy(130)}<div class="t">Without</div><div class="s">Copy from the app.<br>Paste in the chat.<br>Repeat.</div></div>
+  <div class="half" id="wr"><div class="flow" id="wf">${IC.mail(84)}${IC.drive(84)}${IC.cal(84)}</div><div class="t" style="color:var(--green)">With</div><div class="s">Claude searches<br>your apps and<br>takes actions there.</div></div>
+</div>
+
+<div class="card chat" id="calc">${head('Google Calendar')}<div class="ub">What's on my calendar this week?</div>
+  <div class="res">
+    <div class="ev"><span class="d">MON 9:00</span>Dentist</div>
+    <div class="ev"><span class="d">WED 18:30</span>Jiu-jitsu class</div>
+    <div class="ev"><span class="d">FRI 12:00</span>Lunch with Ana</div>
+  </div></div>
+
+<div class="card chat" id="drvc">${head('Google Drive')}<div class="ub">Find my lease and list the deadlines.</div>
+  <div class="rep">${IC.drive(40)}<span>Found “Lease agreement.pdf”</span></div>
+  <div class="res">
+    <div class="ev"><span class="d" style="color:var(--yel)">5TH</span>Rent due every month</div>
+    <div class="ev"><span class="d" style="color:var(--yel)">30 DAYS</span>Notice before moving out</div>
+    <div class="ev"><span class="d" style="color:var(--yel)">MAR 1</span>Renewal date</div>
+  </div></div>
+
+<div class="card chat" id="mailc">${head('Gmail')}<div class="ub">Draft a reply to my landlord.</div>
+  <div class="res" style="padding:22px 28px">
+    <div class="ev" style="font-size:26px;color:var(--muted)">To: Landlord · Re: Repairs</div>
+    <div class="ev" style="font:500 30px/1.4 Inter;border:none">Hi! Thanks for the update. Tuesday morning works for me…</div>
+  </div>
+  <div class="rep" id="dtag"><span class="conn" style="background:var(--yelbg);color:#9A6A00">Draft · not sent</span></div></div>
+
+<div class="card" id="sub"><div class="mi">${IC.mail(46)}Gmail<span class="tg"><i></i></span></div><div class="mi">${IC.drive(46)}Google Drive<span class="tg"><i></i></span></div><div class="mi hl" id="mng">Manage connectors</div></div>
+<div class="card" id="menu"><div class="mi hl" id="mconn">${IC.link(30,'#820AD1')}Connectors<span style="margin-left:auto">›</span></div></div>
+<div class="card" id="comp"><span id="plus">+</span><span class="ph">Reply to Claude…</span></div>
+<div class="card" id="dir"><div class="cap" style="padding:0 36px 14px">CONNECTORS</div>
+  <div class="dr">${IC.mail(70)}<div class="t">Gmail<span>Draft replies, search your inbox</span></div><span class="btn">Connect</span></div>
+  <div class="dr">${IC.drive(70)}<div class="t">Google Drive<span>Search and read files</span></div><span class="btn">Connect</span></div>
+  <div class="dr">${IC.cal(70)}<div class="t">Google Calendar<span>Manage your schedule</span></div><span class="btn">Connect</span></div>
+</div>
+
+<div class="card" id="plans">
+  <div class="pr"><span class="ck">${IC.check()}</span>Free plan</div>
+  <div class="pr"><span class="ck">${IC.check()}</span>Web &amp; desktop</div>
+  <div class="pr"><span class="ck">${IC.check()}</span>Your phone</div>
+</div>
+
+<div class="card" id="safe"><div class="cap" style="padding:0 40px 14px">ONLY WHAT YOU NEED</div>
+  <div class="dr">${IC.mail(64)}<div class="t">Gmail</div><span class="tg" id="sg0"><i></i></span></div>
+  <div class="dr">${IC.drive(64)}<div class="t">Google Drive</div><span class="tg" id="sg1"><i></i></span></div>
+  <div class="dr">${IC.cal(64)}<div class="t">Google Calendar</div><span class="tg" id="sg2"><i></i></span></div>
+</div>
+
+<div class="abs" id="oth">
+  <div class="card oc" id="o0">${claudeMark(70)}<b>Claude</b><div class="mini">${IC.mail(40)}${IC.drive(40)}${IC.cal(40)}</div></div>
+  <div class="card oc" id="o1"><span class="ai" style="width:70px;height:70px;background:#E3F4EA">${IC.link(40,'#2E9E5B')}</span><b>ChatGPT</b><div class="mini">${IC.mail(40)}${IC.drive(40)}${IC.cal(40)}</div></div>
+  <div class="card oc" id="o2"><span class="ai" style="width:70px;height:70px;background:#E8F0FE">${IC.link(40,'#2F6FEB')}</span><b>Gemini</b><div class="mini">${IC.mail(40)}${IC.drive(40)}${IC.cal(40)}</div></div>
+</div>
+
+<div class="card" id="recap"><div class="cap">CONNECT YOUR FIRST APP</div>
+  <div class="rrow"><span class="num">1</span>Click + in the chat</div>
+  <div class="rrow"><span class="num">2</span>Connectors → Manage connectors</div>
+  <div class="rrow"><span class="num">3</span>Connect one app you use</div>
+  <div class="rrow"><span class="num">4</span>Ask in plain words</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>`;
+$('stage').innerHTML=H;
+
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=Math.max(0,s.start+(s.end-s.start)*acc/tot-.08);acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d,s.id,c.replace(/\*\*/g,'')]);});
+});
+chunks[0][0]=0;
+const chunkAt=(id,txt)=>{const c=chunks.find(c=>c[2]===id&&c[3].startsWith(txt));return c?c[0]:S[id].start};
+const tog=(el,k)=>{el.style.background=k>.5?'var(--green)':'#DCD9E0';el.firstElementChild.style.transform=`translateX(${k*34}px)`;};
+const rows=(sel,t,a,step=.25)=>document.querySelectorAll(sel).forEach((r,i)=>{const k=p(t,a+i*step,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-20}px)`;});
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=i===0?1:p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  // HOOK — fully visible at frame 0
+  const Hk=S.hook,out=1-p(t,Hk.next-.2,.2);
+  ['t0','t1','t2','hchat'].forEach(id=>{$(id).style.opacity=out;$(id).style.transform='none';});
+  $('wires').style.opacity=out;
+  document.querySelectorAll('#wires path').forEach(e=>{e.style.strokeDashoffset=-t*60;});
+  const tc=chunkAt('hook','a conn');const ck=live(t,tc,Hk.next,.25);$('ctag').style.opacity=ck;$('ctag').style.transform=`scale(${lerp(.7,1,bk((t-tc)/.4))})`;
+
+  // WHAT
+  const W=S.what;pop($('what'),t,W.start,W.next);
+  const tw=chunkAt('what','With');
+  $('wl').style.opacity=lerp(1,.35,p(t,tw,.3));
+  $('wr').style.opacity=lerp(.25,1,p(t,tw,.3));
+  const hs=[chunkAt('what','search'),chunkAt('what','files')+.05,chunkAt('what','files')+.6];
+  [...$('wf').children].forEach((e,i)=>{const k=Math.sin(clamp((t-hs[i])/.5)*Math.PI);e.style.transform=`scale(${1+k*.25}) translateY(${-k*10}px)`;});$('wr').style.transform=`scale(${lerp(.95,1,bk((t-tw)/.4))})`;
+
+  // EXAMPLES
+  const C=S.cal;pop($('calc'),t,C.start-.05,C.next);rows('#calc .ev',t,at(C,.55),.2);
+  const D=S.drive;pop($('drvc'),t,D.start-.05,D.next);
+  $('drvc').querySelector('.rep').style.opacity=p(t,at(D,.35),.3);rows('#drvc .ev',t,at(D,.6),.2);
+  const M=S.mail;pop($('mailc'),t,M.start-.05,M.next);rows('#mailc .ev',t,at(M,.2),.25);
+  const dk=p(t,chunkAt('mail','It'),.3);$('dtag').style.opacity=dk;$('dtag').style.transform=`scale(${lerp(.8,1,bk((t-chunkAt('mail','It'))/.4))})`;
+
+  // HOW
+  const O=S.how,td=chunkAt('how','then Manage')+.5;
+  const cend=Math.min(O.next,td+.1);
+  pop($('comp'),t,O.start-.05,cend,30);
+  const tp=chunkAt('how','the plus');const pk=p(t,tp,.25);
+  $('plus').style.background=pk>.5?'var(--lilac)':'#fff';$('plus').style.borderColor=pk>.5?'var(--purple)':'#D5D2D9';$('plus').style.color=pk>.5?'var(--purple)':'var(--ink)';
+  pop($('menu'),t,tp+.35,cend,20);
+  const tcn=chunkAt('how','then Conn');pop($('sub'),t,tcn+.2,cend,20);
+  $('mng').classList.toggle('hl',t>=chunkAt('how','then Manage'));
+  document.querySelectorAll('#sub .tg').forEach(e=>tog(e,0));
+  pop($('dir'),t,td,O.next);
+  document.querySelectorAll('#dir .btn').forEach((b,i)=>{const on=t>=td+.6+i*.3;b.textContent=on?'Connected':'Connect';b.style.background=on?'var(--greenbg)':'var(--ink)';b.style.color=on?'var(--green)':'#fff';});
+
+  // PLANS
+  const P=S.plans;pop($('plans'),t,P.start-.05,P.next);
+  const pr=document.querySelectorAll('#plans .pr');
+  [[P.start+.1],[chunkAt('plans','And once')],[chunkAt('plans','it works')]].forEach(([a],i)=>{const k=p(t,a,.3);pr[i].style.opacity=k;pr[i].style.transform=`translateX(${(1-k)*-20}px)`;});
+
+  // SAFE
+  const F=S.safe;pop($('safe'),t,F.start-.05,F.next);
+  const ts=chunkAt('safe','So');
+  tog($('sg0'),1-p(t,ts+.3,.25));tog($('sg1'),1);tog($('sg2'),1-p(t,ts+.6,.25));
+  document.querySelectorAll('#safe .dr').forEach((r,i)=>{r.style.opacity=(i!==1)?lerp(1,.45,p(t,ts+.3+i*.15,.3)):1;});
+
+  // OTHERS
+  const R=S.others;['o0','o1','o2'].forEach((id,i)=>pop($(id),t,R.start-.05+i*.15,R.next));
+
+  $('illus').style.opacity=live(t,S.cal.start,S.others.start)*.9;
+
+  // CTA
+  const Q=S.cta;const qk=p(t,Q.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=Q.start+.05+i*.14,k=p(t,a,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,Q.start+.7,.4);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>

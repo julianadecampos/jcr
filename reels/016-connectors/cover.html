@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cover — Connectors</title>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--purple:#820AD1;--lilac:#F1E8FA;--or:#D97757}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 45%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  #pill{left:0;right:0;top:330px;text-align:center}
+  #pill span{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--lilac);color:var(--purple);font:800 30px "Inter";letter-spacing:.14em}
+  #title{left:40px;right:40px;top:420px;text-align:center;font:800 118px/1.02 "Inter";letter-spacing:-.05em}
+  #title em{font-style:normal;color:var(--purple)}
+  #sub{left:0;right:0;top:700px;text-align:center;font:500 46px "Inter";color:var(--muted);letter-spacing:-.02em}
+  .tile{position:absolute;top:900px;width:250px;height:200px;background:#fff;border-radius:36px;box-shadow:0 40px 90px rgba(0,0,0,.09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:700 30px "Inter"}
+  .ai{display:inline-flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:27px}
+  #wires{left:0;top:0}
+  #core{left:390px;top:1240px;width:300px;height:150px;background:#fff;border-radius:36px;border:5px solid var(--or);box-shadow:0 40px 90px rgba(0,0,0,.09);display:flex;align-items:center;justify-content:center;gap:18px;font:800 40px "Inter"}
+  #handle{left:0;right:0;top:1620px;text-align:center;font:600 34px "Inter";color:var(--muted)}
+</style></head><body>
+  <div class="abs" id="pill"><span>FREE TUTORIAL</span></div>
+  <div class="abs" id="title">Your AI works<br><em>inside</em> your apps</div>
+  <div class="abs" id="sub">What a connector is, in 40 seconds</div>
+  <svg class="abs" id="wires" width="1080" height="1920"><g fill="none" stroke="#D97757" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 18">
+    <path d="M215 1100 C215 1190 430 1180 470 1240"/><path d="M540 1100 L540 1240"/><path d="M865 1100 C865 1190 650 1180 610 1240"/></g></svg>
+  <div class="tile" style="left:90px"><span class="ai" style="background:#FCE9E9"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Gmail</div>
+  <div class="tile" style="left:415px"><span class="ai" style="background:#FDF3DC"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#E0A21B" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Drive</div>
+  <div class="tile" style="left:740px"><span class="ai" style="background:#E8F0FE"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#2F6FEB" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Calendar</div>
+  <div class="abs" id="core"><svg width="56" height="56" viewBox="0 0 40 40"><g stroke="#D97757" stroke-width="5" stroke-linecap="round"><line x1="20" y1="5" x2="20" y2="35"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(30 20 20)"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(60 20 20)"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(90 20 20)"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(120 20 20)"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(150 20 20)"/></g></svg>AI</div>
+  <div class="abs" id="handle">@freeaitutorials</div>
+<script>window.render=()=>{};window.DURATION=1;</script>
+</body></html>
