@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 009 — 3 free AI study tools</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --blue:#1F5FD1;--bluebg:#E6EEFC;--red:#C62828}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 26px "Inter";letter-spacing:.12em;color:var(--muted)}
+
+  /* hook */
+  #app{left:190px;top:330px;width:700px;padding:40px 44px}
+  #app .row{display:flex;align-items:center;gap:26px}
+  .appic{width:110px;height:110px;border-radius:28px;background:linear-gradient(135deg,#FFB86B,#FF6B6B);flex:none}
+  #app h2{font:800 42px "Inter";letter-spacing:-.02em}
+  #app .pr{display:flex;align-items:baseline;gap:10px;margin-top:30px;position:relative;width:fit-content}
+  #app .pr b{font:800 96px "Inter";letter-spacing:-.04em}
+  #app .pr span{font:600 34px "Inter";color:var(--muted)}
+  #strike{position:absolute;left:-10px;top:52%;height:10px;border-radius:5px;background:var(--red);width:0}
+  #big3{left:0;right:0;top:760px;text-align:center;opacity:0}
+  #big3 b{font:800 220px/1 "Inter";letter-spacing:-.06em;color:var(--purple)}
+  #big3 span{display:block;font:700 46px "Inter";letter-spacing:-.02em;margin-top:6px}
+
+  /* tool scenes */
+  .badge{position:absolute;left:90px;top:300px;display:flex;align-items:center;gap:22px;opacity:0}
+  .badge .n{width:96px;height:96px;border-radius:50%;background:var(--purple);color:#fff;font:800 48px "Inter";display:flex;align-items:center;justify-content:center}
+  .badge .t{font:800 50px/1.05 "Inter";letter-spacing:-.03em}
+  .badge .t small{display:block;font:600 28px "Inter";color:var(--muted);letter-spacing:0;margin-top:6px}
+  .comp{left:90px;top:470px;width:900px;padding:26px 30px}
+  .inbar{display:flex;align-items:center;gap:20px;height:96px;padding:0 22px;border-radius:48px;background:#F4F4F5;font:400 34px "Inter";color:#9a96a0}
+  .plus{width:60px;height:60px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;position:relative}
+  .chip{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:24px;background:var(--bluebg);color:var(--blue);font:600 28px "Inter";opacity:0}
+  .menu{position:absolute;left:30px;top:130px;width:520px;padding:16px;border-radius:28px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.14);opacity:0}
+  .mi{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:18px;font:500 32px "Inter"}
+  .mi.hi{background:#F1F1F3}
+  .ring{position:absolute;inset:-6px;border-radius:22px;border:5px solid var(--purple);opacity:0}
+  .resp{position:absolute;left:90px;top:860px;width:900px;padding:30px 34px;opacity:0}
+  .resp p{font:500 34px/1.4 "Inter"}
+  .opts{display:flex;gap:14px;margin-top:20px}
+  .opt{padding:16px 24px;border-radius:18px;border:2px solid var(--hair);font:600 28px "Inter"}
+  .opt.ok{background:var(--greenbg);border-color:transparent;color:var(--green)}
+  .stepbar{display:flex;gap:10px;margin-bottom:18px}
+  .stepbar i{flex:1;height:10px;border-radius:5px;background:#EEE}
+  .stepbar i.on{background:var(--purple)}
+
+  /* notebook */
+  #nbsrc{left:90px;top:470px;width:900px;height:560px;opacity:0}
+  .src{position:absolute;display:flex;align-items:center;gap:14px;padding:20px 26px;border-radius:24px;background:#fff;font:600 30px "Inter";box-shadow:0 24px 60px rgba(0,0,0,.08)}
+  .out{position:absolute;width:250px;height:200px;border-radius:32px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 32px "Inter"}
+  #nbhub{position:absolute;left:384px;top:190px;width:132px;height:132px;border-radius:34px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.09);display:flex;align-items:center;justify-content:center}
+
+  /* free */
+  #freec{left:110px;top:330px;width:860px}
+  .fr{display:flex;align-items:center;gap:22px;padding:30px 40px;border-top:2px solid var(--hair);font:600 38px "Inter";opacity:0}
+  .fr:first-of-type{border-top:0}
+  .fr em{margin-left:auto;font-style:normal;padding:10px 20px;border-radius:14px;background:var(--greenbg);color:var(--green);font:700 28px "Inter";opacity:0}
+
+  #recap{left:110px;top:310px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:24px;padding:24px 40px;border-top:2px solid var(--hair);font:600 38px "Inter";opacity:0}
+  .rrow span.s{margin-left:auto;font:500 28px "Inter";color:var(--muted)}
+  .num{width:60px;height:60px;border-radius:50%;background:var(--purple);color:#fff;font:800 26px "Inter";display:flex;align-items:center;justify-content:center;flex:none}
+  #handle{left:0;right:0;top:1110px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<!-- HOOK -->
+<div class="card" id="app">
+  <div class="row"><div class="appic"></div><div><h2>AI Study App</h2><div style="font:500 28px Inter;color:#7a7680;margin-top:6px">Premium plan</div></div></div>
+  <div class="pr"><b>$$$</b><span>/ month</span><i id="strike"></i></div>
+</div>
+<div class="abs" id="big3"><b>3</b><span>free tools instead</span></div>
+
+<!-- ONE: ChatGPT Study mode -->
+<div class="badge" id="bd1"><span class="n">1</span><span class="t">ChatGPT<small>Study mode</small></span></div>
+<div class="card comp" id="cp1">
+  <div class="inbar"><span class="plus" id="pl1"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#141217" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <span class="chip" id="ch1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4zM7 10v5c2.5 2 7.5 2 10 0v-5"/></svg>Study</span>
+    <span id="ph1">Ask anything</span></div>
+  <div class="menu" id="mn1">
+    <div class="mi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3a363f" stroke-width="1.8"><rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4 4 3 2-2 3 3"/></svg>Create image</div>
+    <div class="mi hi" id="mst" style="position:relative"><span class="ring" id="rg1"></span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4zM7 10v5c2.5 2 7.5 2 10 0v-5"/></svg>Study</div>
+    <div class="mi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3a363f" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Deep research</div>
+  </div>
+</div>
+<div class="card resp" id="rs1">
+  <p>Before I explain compound interest: what do you think happens to $100 at 10% after two years?</p>
+  <div class="opts"><span class="opt">$120</span><span class="opt" id="ok1">$121</span><span class="opt">$110</span></div>
+</div>
+
+<!-- TWO: Gemini Guided Learning -->
+<div class="badge" id="bd2"><span class="n">2</span><span class="t">Gemini<small>Guided Learning</small></span></div>
+<div class="card comp" id="cp2">
+  <div class="inbar"><span class="plus"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#141217" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <span style="display:flex;align-items:center;gap:10px;font:600 30px Inter;color:#141217;position:relative" id="tl2"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Tools</span>
+    <span class="chip" id="ch2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/></svg>Guided Learning</span></div>
+  <div class="menu" id="mn2" style="left:120px">
+    <div class="mi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3a363f" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Deep Research</div>
+    <div class="mi hi" style="position:relative"><span class="ring" id="rg2"></span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/></svg>Guided Learning</div>
+    <div class="mi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3a363f" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>Canvas</div>
+  </div>
+</div>
+<div class="card resp" id="rs2">
+  <div class="stepbar"><i class="on"></i><i id="sb2"></i><i></i><i></i></div>
+  <p><b>Step 1 of 4.</b> Interest is earned on interest too. Quick check: which grows faster?</p>
+  <div class="opts"><span class="opt" id="ok2">Compound</span><span class="opt">Simple</span></div>
+</div>
+
+<!-- THREE: Gemini Notebook -->
+<div class="badge" id="bd3"><span class="n">3</span><span class="t">Gemini Notebook<small>Studio</small></span></div>
+<div class="abs" id="nbsrc">
+  <svg style="position:absolute;inset:0" width="900" height="560"><g id="wires" fill="none" stroke="#141217" stroke-width="3" stroke-linecap="round"></g></svg>
+  <div class="src" id="s0" style="left:20px;top:40px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D93025" stroke-width="1.9"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></svg>Your notes.pdf</div>
+  <div class="src" id="s1" style="left:600px;top:40px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="#820AD1"/></svg>Lecture</div>
+  <div id="nbhub"><svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8.5h6"/></svg></div>
+  <div class="out" id="o0" style="left:0;top:380px"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linecap="round"><path d="M5 10v4M9 7v10M13 9v6M17 5v14"/></svg>Podcast</div>
+  <div class="out" id="o1" style="left:325px;top:380px"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Quiz</div>
+  <div class="out" id="o2" style="left:650px;top:380px"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#E37400" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="12" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V15"/></svg>Flashcards</div>
+</div>
+
+<!-- FREE -->
+<div class="card" id="freec">
+  <div class="fr"><span class="num">1</span>ChatGPT Study mode<em>FREE PLAN</em></div>
+  <div class="fr"><span class="num">2</span>Gemini Guided Learning<em>FREE PLAN</em></div>
+  <div class="fr"><span class="num">3</span>Gemini Notebook<em>FREE PLAN</em></div>
+</div>
+
+<!-- RECAP -->
+<div class="card" id="recap">
+  <div class="cap">3 FREE AI STUDY TOOLS</div>
+  <div class="rrow"><span class="num">01</span>ChatGPT<span class="s">+ → Study</span></div>
+  <div class="rrow"><span class="num">02</span>Gemini<span class="s">Tools → Guided Learning</span></div>
+  <div class="rrow"><span class="num">03</span>Gemini Notebook<span class="s">Studio</span></div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>
+
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,frac)=>s.start+(s.end-s.start)*frac;
+const popIn=(el,t,a,b)=>{const k=live(t,a,b,.35);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.4))*30}px) scale(${lerp(.85,1,bk((t-a)/.45))})`;};
+
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=s.start+(s.end-s.start)*acc/tot-.08;acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d]);});
+});
+
+// notebook wires
+[[150,110,450,256],[700,110,450,256],[450,322,125,380],[450,322,450,380],[450,322,775,380]].forEach(([x1,y1,x2,y2])=>{
+  const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',`M ${x1} ${y1} C ${x1} ${y1+60}, ${x2} ${y2-60}, ${x2} ${y2}`);$('wires').appendChild(e);});
+
+function tool(t,s,n,steps){ // shared choreography for tools 1 and 2
+  popIn($('bd'+n),t,s.start,s.next);
+  pop($('cp'+n),t,s.start,s.next);
+  const mo=at(s,steps.menu),pick=at(s,steps.pick),res=at(s,steps.res);
+  const mk=live(t,mo,pick+.35,.3);$('mn'+n).style.opacity=mk;$('mn'+n).style.transform=`translateY(${(1-p(t,mo,.35))*20}px) scale(${lerp(.95,1,p(t,mo,.35))})`;
+  $('rg'+n).style.opacity=p(t,pick-.3,.25);
+  const ck=p(t,pick+.2,.3);$('ch'+n).style.opacity=ck;$('ch'+n).style.transform=`scale(${lerp(.6,1,bk((t-pick-.2)/.4))})`;
+  pop($('rs'+n),t,res,s.next);
+  const ok=$('ok'+n);ok.classList.toggle('ok',t>at(s,steps.ok));
+}
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  const H=S.hook,O=S.one,T=S.two,R=S.three,F=S.free,C=S.cta;
+  // HOOK: paid app gets struck out, big 3 arrives
+  pop($('app'),t,0,H.next);
+  $('strike').style.width=lerp(0,330,eio((t-.6)/.5))+'px';
+  $('app').style.filter=`grayscale(${p(t,1.1,.5)})`;
+  const bk3=live(t,at(H,.5),H.next,.35);$('big3').style.opacity=bk3;$('big3').style.transform=`scale(${lerp(.6,1,bk((t-at(H,.5))/.5))})`;
+
+  tool(t,O,1,{menu:.25,pick:.38,res:.55,ok:.85});
+  $('ph1').style.display=t>at(O,.38)+.2?'none':'inline';
+  tool(t,T,2,{menu:.3,pick:.42,res:.6,ok:.88});
+  $('sb2').classList.toggle('on',t>at(T,.88));
+
+  // THREE
+  popIn($('bd3'),t,R.start,R.next);
+  const nk=live(t,R.start,R.next);$('nbsrc').style.opacity=nk;
+  ['s0','s1'].forEach((id,i)=>{const a=at(R,.3)+i*.15,k=p(t,a,.35);$(id).style.opacity=k;$(id).style.transform=`translateY(${(1-k)*-20}px)`;});
+  [...$('wires').children].forEach((w,i)=>{const L=w.getTotalLength(),k=p(t,i<2?at(R,.4)+i*.1:at(R,.62)+(i-2)*.12,.4);w.style.strokeDasharray=L;w.style.strokeDashoffset=L*(1-k);});
+  $('nbhub').style.transform=`scale(${lerp(.7,1,bk((t-at(R,.35))/.45))})`;$('nbhub').style.opacity=p(t,at(R,.35),.3);
+  [0,1,2].forEach(i=>{const a=at(R,[.68,.8,.92][i]);const e=$('o'+i);e.style.opacity=p(t,a,.3);e.style.transform=`scale(${lerp(.6,1,bk((t-a)/.45))})`;});
+
+  // FREE
+  pop($('freec'),t,F.start,F.next);
+  document.querySelectorAll('#freec .fr').forEach((r,i)=>{const a=F.start+i*.12,k=p(t,a,.3);r.style.opacity=k;});
+  document.querySelectorAll('#freec em').forEach((e,i)=>{const a=at(F,.55)+i*.12;e.style.opacity=p(t,a,.25);e.style.transform=`scale(${lerp(.4,1,bk((t-a)/.4))})`;});
+
+  // CTA
+  const qk=p(t,C.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=C.start+.1+i*.22,k=p(t,a,.35);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,C.start+.9,.5);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>
