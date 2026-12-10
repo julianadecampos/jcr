@@ -1,0 +1,11 @@
+[
+  {"id":"hook",  "text":"Turn a pile of study notes into a podcast you actually want to listen to.", "caps":"Turn a pile of **notes**|into a **podcast**|you actually want|to listen to."},
+  {"id":"src",   "text":"Open Gemini Notebook, the new name for Notebook L M, and add your sources. PDFs, links, even videos.", "caps":"Open **Gemini Notebook,**|the new name|for NotebookLM,|and add your **sources.**|PDFs, links,|even **videos.**"},
+  {"id":"studio","text":"On the right, the Studio turns them into audio, video, flashcards, or a quiz.", "caps":"On the right,|the **Studio**|turns them into **audio,**|**video,** flashcards,|or a **quiz.**"},
+  {"id":"focus", "text":"Before you generate, tell it what to focus on.", "caps":"Before you generate,|tell it what to **focus** on."},
+  {"id":"listen","text":"Now your reading plays like a show on your commute.", "caps":"Now your reading|plays like a **show**|on your commute."},
+  {"id":"quiz",  "text":"Then test yourself. Pick the difficulty and the question types.", "caps":"Then **test** yourself.|Pick the **difficulty**|and the question **types.**"},
+  {"id":"cards", "text":"And flashcards now use spaced repetition, so you review right before you forget.", "caps":"And **flashcards**|now use|**spaced repetition,**|so you review|right before you **forget.**"},
+  {"id":"free",  "text":"The free plan is enough to start.", "caps":"The **free** plan|is enough to start."},
+  {"id":"cta",   "text":"Save this for your next study session.", "caps":"**Save** this|for your next study session."}
+]

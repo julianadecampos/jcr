@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 006 — Gemini Notebook for studying</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --blue:#1F5FD1;--bluebg:#E6EEFC;--amber:#FFF6E5}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 26px "Inter";letter-spacing:.12em;color:var(--muted)}
+  .tile{width:132px;height:132px;border-radius:34px;display:flex;align-items:center;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:12px;height:68px;padding:0 30px;border-radius:18px;font:600 32px "Inter"}
+  .btn.dark{background:var(--ink);color:#fff}.btn.soft{background:#EFEFEF;color:var(--ink)}
+  .ico{width:34px;height:34px;flex:none}
+
+  /* hook */
+  #tree{left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+  .chip{position:absolute;opacity:0;display:flex;align-items:center;gap:14px;padding:20px 26px;border-radius:24px;background:#fff;
+        font:600 32px "Inter";box-shadow:0 24px 60px rgba(0,0,0,.08)}
+  #pod{left:230px;top:850px;width:620px;height:170px;display:flex;align-items:center;gap:30px;padding:0 40px}
+  .play{width:96px;height:96px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;flex:none}
+  .wave{display:flex;align-items:center;gap:9px;height:100px}
+  .wave i{display:block;width:10px;border-radius:5px;background:var(--purple)}
+
+  /* notebook + sources */
+  #nb{left:110px;top:300px;width:860px;padding-bottom:16px}
+  #nbhead{display:flex;align-items:center;gap:18px;padding:34px 40px 10px;font:800 42px "Inter";letter-spacing:-.02em}
+  #renamed{margin:6px 40px 0;display:inline-flex;align-items:center;gap:12px;padding:8px 18px;border-radius:12px;background:var(--lilac);color:var(--purple);font:600 26px "Inter";opacity:0}
+  #renamed s{color:var(--muted);text-decoration-thickness:3px}
+  #srchead{display:flex;align-items:center;justify-content:space-between;padding:30px 40px 18px;margin-top:20px;border-top:2px solid var(--hair)}
+  #srchead span{font:700 34px "Inter"}
+  #addsrc{position:relative}
+  .srow{display:flex;align-items:center;gap:22px;padding:20px 40px;font:500 34px "Inter";opacity:0}
+  .srow em{margin-left:auto;font-style:normal;font:600 24px "Inter";letter-spacing:.08em;color:var(--muted)}
+  .badge{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:none}
+  #cursor{position:absolute;left:0;top:0;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  #ripple{position:absolute;width:40px;height:40px;border-radius:50%;border:4px solid var(--purple);opacity:0}
+
+  /* studio */
+  #studio{left:90px;top:300px;width:900px;padding:34px 36px 40px}
+  #studio h3{font:800 42px "Inter";letter-spacing:-.02em;margin:0 4px 26px}
+  #grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .st{position:relative;display:flex;align-items:center;gap:20px;height:110px;padding:0 26px;border-radius:26px;border:2px solid var(--hair);font:600 33px "Inter";opacity:0}
+  .st .ring{position:absolute;inset:-6px;border-radius:30px;border:5px solid var(--purple);opacity:0}
+
+  /* focus */
+  #focus{left:80px;top:290px;width:920px;padding:40px}
+  #focus h2{font:800 42px "Inter";letter-spacing:-.02em;display:flex;align-items:center;gap:16px}
+  .lbl{font:600 30px "Inter";color:var(--muted);margin:30px 0 16px}
+  .fmt{display:flex;gap:18px}
+  .fo{flex:1;padding:24px 26px;border-radius:24px;border:2px solid var(--hair);font:700 34px "Inter"}
+  .fo.on{background:var(--bluebg);border-color:transparent}
+  .fo span{display:block;font:400 26px/1.35 "Inter";color:var(--muted);margin-top:8px}
+  #fbox{min-height:150px;padding:26px 28px;border-radius:24px;border:3px solid var(--ink);font:500 36px/1.35 "Inter"}
+  #caret{display:inline-block;width:3px;height:40px;background:var(--purple);vertical-align:-6px;margin-left:2px}
+  #fbtns{display:flex;justify-content:flex-end;margin-top:28px}
+
+  /* listen */
+  #player{left:130px;top:330px;width:820px;padding:40px}
+  #cover{height:300px;border-radius:28px;background:linear-gradient(135deg,#820AD1,#B35CF0 60%,#E8C8FF);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  #cover .wave i{background:#fff}
+  #ptitle{font:800 42px "Inter";letter-spacing:-.02em;margin-top:30px}
+  #psub{font:500 30px "Inter";color:var(--muted);margin-top:8px}
+  #bar{height:10px;border-radius:5px;background:#EEE;margin-top:30px;overflow:hidden}
+  #bar i{display:block;height:100%;background:var(--purple);width:0}
+  #ctrl{display:flex;justify-content:center;align-items:center;gap:60px;margin-top:26px}
+
+  /* quiz */
+  #quiz{left:80px;top:300px;width:920px;padding:40px}
+  #quiz h2{font:800 42px "Inter";letter-spacing:-.02em;display:flex;align-items:center;gap:16px}
+  .seg{display:flex;gap:12px}
+  .seg span{flex:1;text-align:center;padding:20px 0;border-radius:18px;background:#F3F3F3;font:600 32px "Inter";color:var(--muted)}
+  .seg span.on{background:var(--ink);color:#fff}
+  .types{display:flex;flex-wrap:wrap;gap:14px}
+  .ty{display:flex;align-items:center;gap:12px;padding:18px 24px;border-radius:20px;border:2px solid var(--hair);font:600 30px "Inter"}
+  .ty .ck{width:34px;height:34px;border-radius:10px;background:var(--greenbg);display:flex;align-items:center;justify-content:center;opacity:0}
+
+  /* flashcards */
+  #flip{left:190px;top:340px;width:700px;height:440px;perspective:2200px;opacity:0}
+  #flipin{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+  .face{position:absolute;inset:0;background:#fff;border-radius:40px;backface-visibility:hidden;box-shadow:0 40px 90px rgba(0,0,0,.09);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:50px;text-align:center}
+  .face .cap{font-size:24px}
+  .face b{font:800 52px/1.15 "Inter";letter-spacing:-.03em}
+  .face.back{transform:rotateY(180deg);background:var(--purple);color:#fff}
+  .face.back .cap{color:rgba(255,255,255,.7)}
+  #rev{left:190px;top:850px;width:700px;height:120px;opacity:0}
+  #banner{left:150px;top:1020px;width:780px;padding:22px 30px;border-radius:24px;display:flex;align-items:center;gap:18px;font:500 28px/1.35 "Inter";background:var(--bluebg)}
+
+  /* free */
+  .big{position:absolute;opacity:0;width:560px;height:440px;border-radius:44px;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.09);
+       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;left:260px;top:420px}
+  .big b{font:800 120px "Inter";letter-spacing:-.04em;color:var(--purple)}
+  .big span{font:500 34px "Inter";color:var(--muted)}
+
+  /* recap */
+  #recap{left:110px;top:310px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:24px;padding:24px 40px;border-top:2px solid var(--hair);font:600 40px "Inter";opacity:0}
+  .num{width:60px;height:60px;border-radius:50%;background:var(--purple);color:#fff;font:800 26px "Inter";display:flex;align-items:center;justify-content:center;flex:none}
+  #handle{left:0;right:0;top:1110px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+
+  /* captions */
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<!-- HOOK: sources flow into a notebook, out comes a podcast -->
+<svg class="abs" id="tree" viewBox="0 0 1080 1920"><g id="wires" fill="none" stroke="#141217" stroke-width="3" stroke-linecap="round"></g></svg>
+<div class="chip" id="c0" style="left:60px;top:330px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#D93025" stroke-width="1.9"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></svg>PDF</div>
+<div class="chip" id="c1" style="left:300px;top:290px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="1.9" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Link</div>
+<div class="chip" id="c2" style="left:560px;top:290px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="#820AD1"/></svg>Video</div>
+<div class="chip" id="c3" style="left:800px;top:330px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E9E5B" stroke-width="1.9"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></svg>Notes</div>
+<div class="card tile" id="hub" style="left:474px;top:560px">
+  <svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8.5h6"/></svg>
+</div>
+<div class="card" id="pod">
+  <div class="play"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></div>
+  <div class="wave" id="w0"></div>
+</div>
+
+<!-- SRC: notebook with sources -->
+<div class="card" id="nb">
+  <div id="nbhead"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8.5h6"/></svg>Gemini Notebook</div>
+  <div id="renamed">formerly <s>NotebookLM</s></div>
+  <div id="srchead"><span>Sources</span><span class="btn dark" id="addsrc"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Add sources</span></div>
+  <div class="srow"><span class="badge" style="background:#FCE8E6"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#D93025" stroke-width="1.9"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></svg></span>Chapter 3.pdf<em>PDF</em></div>
+  <div class="srow"><span class="badge" style="background:var(--bluebg)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="1.9" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>Article you saved<em>LINK</em></div>
+  <div class="srow"><span class="badge" style="background:var(--lilac)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="#820AD1"/></svg></span>Recorded lecture<em>VIDEO</em></div>
+</div>
+<svg id="cursor" width="54" height="54" viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.4L15 19l-2.4 1.1-3-6.6L5 17z" fill="#141217" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div id="ripple"></div>
+
+<!-- STUDIO -->
+<div class="card" id="studio">
+  <h3>Studio</h3>
+  <div id="grid">
+    <div class="st" id="t0"><div class="ring"></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linecap="round"><path d="M5 10v4M9 7v10M13 9v6M17 5v14"/></svg>Audio Overview</div>
+    <div class="st" id="t1"><div class="ring"></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E9E5B" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Video Overview</div>
+    <div class="st" id="t2"><div class="ring"></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="2"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-4M8.3 13l7.4 4"/></svg>Mind Map</div>
+    <div class="st" id="t3"><div class="ring"></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#D93025" stroke-width="2"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Reports</div>
+    <div class="st" id="t4"><div class="ring"></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#E37400" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="12" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V15"/></svg>Flashcards</div>
+    <div class="st" id="t5"><div class="ring"></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Quiz</div>
+  </div>
+</div>
+
+<!-- FOCUS -->
+<div class="card" id="focus">
+  <h2><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>Customize Video Overview</h2>
+  <div class="lbl">Format</div>
+  <div class="fmt"><div class="fo on">Short<span>The main ideas, fast</span></div><div class="fo">Explainer<span>Connects the dots</span></div></div>
+  <div class="lbl">What should the video focus on?</div>
+  <div id="fbox"><span id="ftxt"></span><span id="caret"></span></div>
+  <div id="fbtns"><span class="btn dark" id="gen">Generate</span></div>
+</div>
+
+<!-- LISTEN -->
+<div class="card" id="player">
+  <div id="cover"><div class="wave" id="w1"></div></div>
+  <div id="ptitle">Chapter 3, explained</div>
+  <div id="psub">Audio Overview · from your sources</div>
+  <div id="bar"><i id="prog"></i></div>
+  <div id="ctrl">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2" stroke-linecap="round"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg>
+    <div class="play"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="#fff"/></svg></div>
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2" stroke-linecap="round"><path d="M13 7l5 5-5 5M6 7l5 5-5 5"/></svg>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="card" id="quiz">
+  <h2><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>Quiz</h2>
+  <div class="lbl">Difficulty</div>
+  <div class="seg" id="diff"><span>Easy</span><span>Medium</span><span>Hard</span></div>
+  <div class="lbl">Question types</div>
+  <div class="types">
+    <div class="ty"><span class="ck"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>One correct answer</div>
+    <div class="ty"><span class="ck"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>More than one</div>
+    <div class="ty"><span class="ck"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fill in the blank</div>
+    <div class="ty"><span class="ck"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Short answer</div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="abs" id="flip"><div id="flipin">
+  <div class="face"><div class="cap">FLASHCARD</div><b>What is spaced repetition?</b></div>
+  <div class="face back"><div class="cap">ANSWER</div><b>Reviewing right before you forget.</b></div>
+</div></div>
+<svg class="abs" id="rev" viewBox="0 0 700 120"><path id="revline" d="M40 60 H660" stroke="#C9C6CE" stroke-width="4" stroke-linecap="round"/><g id="revdots"></g></svg>
+<div class="card" id="banner"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/></svg><div>Flashcards are now powered by <b>spaced repetition</b></div></div>
+
+<!-- FREE -->
+<div class="big" id="free"><b>Free</b><span>is enough to start</span></div>
+
+<!-- RECAP -->
+<div class="card" id="recap">
+  <div class="cap">STUDY LIKE IT'S A SHOW</div>
+  <div class="rrow"><span class="num">01</span>Add your sources</div>
+  <div class="rrow"><span class="num">02</span>Open the Studio</div>
+  <div class="rrow"><span class="num">03</span>Set the focus</div>
+  <div class="rrow"><span class="num">04</span>Listen, quiz, review</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>
+
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,frac)=>s.start+(s.end-s.start)*frac;
+
+// captions
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=s.start+(s.end-s.start)*acc/tot-.08;acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d]);});
+});
+
+// waveforms
+const mkWave=(id,n,h)=>{for(let i=0;i<n;i++){const b=document.createElement('i');b.style.height=h+'px';$(id).appendChild(b);}};
+mkWave('w0',26,60);mkWave('w1',34,80);
+const waveT=(id,t,k,maxH)=>[...$(id).children].forEach((b,i)=>{const v=.25+.75*Math.abs(Math.sin(t*5.2+i*.62)*Math.cos(t*2.1+i*.31));b.style.height=(10+v*maxH*k)+'px';});
+
+// hook wires: chips -> hub -> podcast
+const W=[[160,400,540,560],[400,360,540,560],[660,360,540,560],[900,400,540,560],[540,692,540,850]];
+W.forEach(([x1,y1,x2,y2])=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');
+  e.setAttribute('d',`M ${x1} ${y1} C ${x1} ${y1+110}, ${x2} ${y2-110}, ${x2} ${y2}`);$('wires').appendChild(e);});
+
+// review dots (illustrative: gaps grow)
+[60,130,240,400,620].forEach((x,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',x);c.setAttribute('cy',60);c.setAttribute('r',18);c.setAttribute('fill','#820AD1');$('revdots').appendChild(c);});
+
+const FOCUS='Explain it simply, with real examples';
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  // HOOK
+  const H=S.hook, hb=S.src.start, hk=live(t,0,hb);
+  [0,1,2,3].forEach(i=>{const a=.1+i*.12,el=$('c'+i);el.style.opacity=live(t,a,hb);
+    el.style.transform=`translateY(${(1-p(t,a,.4))*-30}px) scale(${lerp(.8,1,bk((t-a)/.45))})`;});
+  [...$('wires').children].forEach((w,i)=>{const L=w.getTotalLength(),k=p(t,(i<4?.6+i*.1:at(H,.45)),.5);
+    w.style.strokeDasharray=L;w.style.strokeDashoffset=L*(1-k);w.style.opacity=hk;});
+  const ha=.9;$('hub').style.opacity=live(t,ha,hb);$('hub').style.transform=`scale(${lerp(.8,1,bk((t-ha)/.5))})`;
+  const pa=at(H,.5);$('pod').style.opacity=live(t,pa,hb);
+  $('pod').style.transform=`translateY(${(1-p(t,pa,.45))*40}px) scale(${lerp(.9,1,bk((t-pa)/.5))})`;
+  waveT('w0',t,p(t,pa+.2,.5),80);
+
+  // SRC
+  const R=S.src;
+  pop($('nb'),t,R.start,R.next);
+  const rk=p(t,at(R,.28),.4);$('renamed').style.opacity=rk;$('renamed').style.transform=`translateY(${(1-rk)*14}px)`;
+  const ab=$('addsrc').getBoundingClientRect();
+  const cx0=880,cy0=1150,cx1=ab.left+ab.width*.5,cy1=ab.top+ab.height*.55;
+  const mvA=at(R,.38),mv=eio((t-mvA)/.6);
+  $('cursor').style.opacity=live(t,mvA-.2,at(R,.72),.25);
+  $('cursor').style.transform=`translate(${lerp(cx0,cx1,mv)}px,${lerp(cy0,cy1,mv)}px)`;
+  const clickT=mvA+.65,ck=clamp((t-clickT)/.25);
+  $('addsrc').style.transform=`scale(${1-Math.sin(ck*Math.PI)*.08})`;
+  const rpk=clamp((t-clickT)/.5);$('ripple').style.opacity=(t>clickT&&t<R.next)?(1-rpk)*.9:0;
+  $('ripple').style.transform=`translate(${cx1-20}px,${cy1-20}px) scale(${1+rpk*2.5})`;
+  document.querySelectorAll('#nb .srow').forEach((r,i)=>{const a=at(R,[.62,.75,.88][i]),k=p(t,a,.35);
+    r.style.opacity=k;r.style.transform=`translateX(${(1-k)*40}px)`;});
+
+  // STUDIO
+  const T=S.studio;
+  pop($('studio'),t,T.start,T.next);
+  [0,1,2,3,4,5].forEach(i=>{const a=T.start+.1+i*.08,k=p(t,a,.35),el=$('t'+i);el.style.opacity=k;el.style.transform=`scale(${lerp(.9,1,bk((t-a)/.4))})`;});
+  // highlight in sync with "audio, video, flashcards, quiz"
+  [[0,.5],[1,.66],[4,.8],[5,.93]].forEach(([i,f])=>{const a=at(T,f);$('t'+i).querySelector('.ring').style.opacity=p(t,a,.25)*(1-p(t,T.next-.2,.2));});
+
+  // FOCUS
+  const F=S.focus;
+  pop($('focus'),t,F.start,S.listen.start);
+  const n=Math.floor(FOCUS.length*clamp((t-at(F,.25))/1.4));$('ftxt').textContent=FOCUS.slice(0,n);
+  $('caret').style.opacity=(Math.floor(t*3)%2||n<FOCUS.length)?1:0;
+  const gT=F.end-.1,gk=clamp((t-gT)/.25);$('gen').style.transform=`scale(${1-Math.sin(gk*Math.PI)*.08})`;
+
+  // LISTEN
+  const L=S.listen;
+  pop($('player'),t,L.start,L.next);
+  waveT('w1',t,p(t,L.start+.2,.4),110);
+  $('prog').style.width=lerp(8,46,clamp((t-L.start)/(L.next-L.start)))+'%';
+
+  // QUIZ
+  const Q=S.quiz;
+  pop($('quiz'),t,Q.start,Q.next);
+  const ds=[...$('diff').children],dT=at(Q,.45);
+  ds.forEach((s,i)=>s.classList.toggle('on',(t<dT?0:1)===i));
+  document.querySelectorAll('#quiz .ck').forEach((c,i)=>{const a=at(Q,.68)+i*.18;c.style.opacity=p(t,a,.3);c.style.transform=`scale(${lerp(.3,1,bk((t-a)/.4))})`;});
+
+  // FLASHCARDS
+  const C=S.cards;
+  const fk=live(t,C.start,C.next);$('flip').style.opacity=fk;
+  $('flip').style.transform=`translateY(${(1-p(t,C.start,.45))*40}px)`;
+  const flipT=at(C,.62);$('flipin').style.transform=`rotateY(${eio((t-flipT)/.7)*180}deg)`;
+  $('rev').style.opacity=live(t,at(C,.3),C.next);
+  [...$('revdots').children].forEach((d,i)=>{const a=at(C,.32)+i*.18;d.setAttribute('r',18*bk((t-a)/.4));});
+  pop($('banner'),t,at(C,.15),C.next,20);
+
+  // FREE
+  const FR=S.free;const bk2=live(t,FR.start,FR.next,.35);$('free').style.opacity=bk2;
+  $('free').style.transform=`translateY(${(1-p(t,FR.start,.4))*40}px) scale(${lerp(.85,1,bk((t-FR.start)/.45))})`;
+
+  // CTA: recap stays to the end
+  const X=S.cta;
+  const qk=p(t,X.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=X.start+.15+i*.25,k=p(t,a,.35);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,X.start+1.1,.5);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>

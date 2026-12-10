@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover — Gemini Notebook</title>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--bluebg:#E6EEFC}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 45%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 40px 90px rgba(0,0,0,.10),0 6px 18px rgba(0,0,0,.05)}
+  #pill{left:0;right:0;top:330px;text-align:center}
+  #pill span{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--lilac);color:var(--purple);font:800 30px "Inter";letter-spacing:.14em}
+  #title{left:60px;right:60px;top:420px;text-align:center;font:800 128px/1.0 "Inter";letter-spacing:-.05em}
+  #title em{font-style:normal;color:var(--purple)}
+  #sub{left:0;right:0;top:740px;text-align:center;font:500 46px "Inter";color:var(--muted);letter-spacing:-.02em}
+  .play{width:96px;height:96px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;flex:none}
+  .wave{display:flex;align-items:center;gap:8px;height:100px}
+  .wave i{display:block;width:10px;border-radius:5px;background:var(--purple)}
+  .chip{display:flex;align-items:center;gap:14px;padding:20px 26px;font:600 32px "Inter"}
+  .face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px}
+  #handle{left:0;right:0;top:1620px;text-align:center;font:600 34px "Inter";color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="abs" id="pill"><span>FREE TUTORIAL</span></div>
+  <div class="abs" id="title">Turn your notes<br>into a <em>podcast</em></div>
+  <div class="abs" id="sub">Study with Gemini Notebook, free.</div>
+
+  <div class="card" style="left:150px;top:960px;width:640px;height:170px;display:flex;align-items:center;gap:30px;padding:0 40px;transform:rotate(-3deg)">
+    <div class="play"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></div>
+    <div class="wave" id="wv"></div>
+  </div>
+  <div class="card chip" style="left:110px;top:1210px;transform:rotate(-5deg)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D93025" stroke-width="1.9"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></svg>PDF</div>
+  <div class="card chip" style="left:150px;top:1340px;transform:rotate(3deg)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="#820AD1"/></svg>Video</div>
+  <div class="card face" style="left:470px;top:1190px;width:470px;height:300px;transform:rotate(4deg)">
+    <div style="font:600 22px Inter;letter-spacing:.12em;color:#7a7680">FLASHCARD</div>
+    <div style="font:800 44px/1.15 Inter;letter-spacing:-.03em">What is spaced repetition?</div>
+  </div>
+  <div class="abs" id="handle">@freeaitutorials</div>
+<script>
+const w=document.getElementById('wv');for(let i=0;i<24;i++){const b=document.createElement('i');b.style.height=(14+70*Math.abs(Math.sin(i*.9)*Math.cos(i*.37)))+'px';w.appendChild(b);}
+window.render=()=>{};window.DURATION=1;
+</script>
+</body>
+</html>

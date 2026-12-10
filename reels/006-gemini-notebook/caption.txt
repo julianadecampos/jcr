@@ -1,0 +1,17 @@
+Turn a pile of study notes into a podcast you actually want to listen to. Free tutorial:
+
+1. Open Gemini Notebook (the new name for NotebookLM) and create a notebook.
+2. Add your sources: PDFs, links, even videos.
+3. On the right, open the Studio and pick what you want: Audio Overview, Video Overview, flashcards, a quiz, a mind map and more.
+4. Before you generate, tell it what to focus on. Example: "Explain it simply, with real examples."
+
+Then:
+• Listen on your commute, like it's a show.
+• Test yourself with a quiz. You choose the difficulty and the question types.
+• Review with flashcards, now powered by spaced repetition: you review right before you forget.
+
+The free plan is enough to start. Paid plans mostly give you more generations.
+
+Save this for your next study session. More free tutorials on the way. 🕯️
+
+#notebooklm #studytips #aitutorial #aitools #learnai
