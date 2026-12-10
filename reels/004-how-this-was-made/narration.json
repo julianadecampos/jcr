@@ -1,0 +1,10 @@
+[
+  {"id":"hook",  "text":"This video was made with Claude. In code.", "caps":"This video was made|with **Claude.**|In **code.**"},
+  {"id":"noedit","text":"No video editor. No timeline. Just a conversation.", "caps":"No video **editor.**|No **timeline.**|Just a **conversation.**"},
+  {"id":"s1",    "text":"Step one. Claude writes the animation as a web page. HTML, CSS, and a little JavaScript.", "caps":"Step **one.**|Claude writes the animation|as a **web page.**|HTML, CSS,|and a little **JavaScript.**"},
+  {"id":"s2",    "text":"Step two. A browser opens that page and takes a picture of every frame. Thirty per second.", "caps":"Step **two.**|A browser opens that page|and takes a **picture**|of every frame.|**Thirty** per second."},
+  {"id":"s3",    "text":"Step three. A free tool called f f m peg stitches those frames into a video.", "caps":"Step **three.**|A free tool called **ffmpeg**|stitches those frames|into a **video.**"},
+  {"id":"s4",    "text":"Step four. The voice. An open source model, running right on the machine.", "caps":"Step **four.**|The **voice.**|An **open-source** model,|running right on the machine."},
+  {"id":"recap", "text":"Everything here is free, except Claude itself.", "caps":"Everything here is **free,**|except **Claude** itself."},
+  {"id":"cta",   "text":"Save this, and try it on your next video.", "caps":"**Save** this,|and try it on your next video."}
+]
