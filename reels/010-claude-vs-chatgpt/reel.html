@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 010 — Claude vs ChatGPT</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --or:#D97757;--orbg:#FBEDE7;--gp:#141217;--gpbg:#EDEDEF;--red:#C62828}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 26px "Inter";letter-spacing:.12em;color:var(--muted)}
+
+  /* hook fighters */
+  .fighter{position:absolute;top:420px;width:420px;height:500px;border-radius:44px;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+           box-shadow:0 40px 90px rgba(0,0,0,.12)}
+  .fighter b{font:800 64px "Inter";letter-spacing:-.03em}
+  .fighter span{font:600 28px "Inter";letter-spacing:.14em;opacity:.75}
+  #fg{left:70px;background:var(--gp);color:#fff}
+  #fc{right:70px;background:var(--or);color:#fff}
+  #vs{left:440px;top:570px;width:200px;height:200px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+      font:900 84px "Inter";letter-spacing:-.04em;box-shadow:0 30px 70px rgba(0,0,0,.18);opacity:0;z-index:3}
+
+  /* scoreboard */
+  #board{left:90px;top:280px;width:900px;height:130px;display:flex;align-items:center;padding:0 34px;border-radius:32px}
+  #board .side{display:flex;align-items:center;gap:18px;font:800 38px "Inter";letter-spacing:-.02em}
+  #board .sc{width:84px;height:84px;border-radius:22px;display:flex;align-items:center;justify-content:center;font:900 52px "Inter";color:#fff}
+  #board .mid{margin:0 auto;text-align:center}
+  #board .mid small{display:block;font:600 22px "Inter";letter-spacing:.14em;color:var(--muted)}
+  #board .mid b{font:800 34px "Inter"}
+
+  /* round card */
+  .round{left:90px;top:450px;width:900px;padding:34px 36px 40px}
+  .round .rt{font:800 46px "Inter";letter-spacing:-.025em;margin:6px 0 26px;display:flex;align-items:center;gap:16px}
+  .round .ps{display:inline-block;padding:6px 14px;border-radius:10px;background:var(--lilac);color:var(--purple);font:700 22px "Inter";letter-spacing:.06em}
+  .cols{display:flex;gap:22px}
+  .col{flex:1;position:relative;border-radius:26px;padding:24px 26px;min-height:300px}
+  .col.g{background:var(--gpbg)}.col.c{background:var(--orbg)}
+  .col h4{font:800 32px "Inter";margin-bottom:16px}
+  .col.c h4{color:#B4543A}
+  .it{display:flex;align-items:center;gap:14px;font:600 30px/1.25 "Inter";padding:10px 0;opacity:0}
+  .mk{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+  .mk.y{background:var(--greenbg)}.mk.n{background:#FDECEC}
+  .big{font:800 44px/1.1 "Inter";letter-spacing:-.02em;margin-top:30px;opacity:0}
+  .stamp{position:absolute;right:18px;bottom:-22px;padding:10px 22px;border-radius:16px;background:var(--purple);color:#fff;font:900 30px "Inter";letter-spacing:.08em;opacity:0;transform:rotate(8deg)}
+
+  /* price */
+  #price{left:90px;top:450px;width:900px;padding:30px 36px 34px}
+  .pr{display:flex;align-items:center;padding:20px 6px;border-top:2px solid var(--hair);font:600 32px "Inter";opacity:0}
+  .pr .l{width:250px;color:var(--muted);font-weight:600}
+  .pr .v{flex:1;text-align:center}
+  .pr.h{border-top:0;font:800 32px "Inter";opacity:1}
+  .pr.h .v.g{color:var(--gp)}.pr.h .v.c{color:var(--or)}
+  .pr small{display:block;font:500 22px "Inter";color:var(--muted)}
+
+  /* verdict */
+  #tie{left:0;right:0;top:450px;text-align:center;opacity:0}
+  #tie b{font:900 150px/1 "Inter";letter-spacing:-.05em}
+  #tie span{display:block;font:700 40px "Inter";color:var(--muted);margin-top:6px}
+  .pick{position:absolute;top:720px;width:430px;padding:34px;border-radius:36px;opacity:0;color:#fff;box-shadow:0 40px 90px rgba(0,0,0,.12)}
+  .pick b{display:block;font:800 44px "Inter";letter-spacing:-.02em;margin-bottom:12px}
+  .pick span{font:600 32px/1.3 "Inter"}
+  #pg{left:90px;background:var(--gp)}#pc{left:560px;background:var(--or)}
+
+  #recap{left:110px;top:310px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:24px;padding:24px 40px;border-top:2px solid var(--hair);font:600 34px/1.25 "Inter";opacity:0}
+  .dot{width:26px;height:26px;border-radius:8px;flex:none}
+  #handle{left:0;right:0;top:1110px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<!-- HOOK -->
+<div class="fighter" id="fg"><span>CORNER 1</span><b>ChatGPT</b></div>
+<div class="fighter" id="fc"><span>CORNER 2</span><b>Claude</b></div>
+<div class="abs" id="vs">VS</div>
+
+<!-- SCOREBOARD -->
+<div class="card" id="board">
+  <div class="side"><span class="sc" style="background:var(--gp)" id="sg">0</span>ChatGPT</div>
+  <div class="mid"><small>ROUND</small><b id="rn">1 / 5</b></div>
+  <div class="side">Claude<span class="sc" style="background:var(--or)" id="scl">0</span></div>
+</div>
+
+<div id="rounds"></div>
+
+<!-- PRICE -->
+<div class="card" id="price">
+  <div class="cap" style="margin-bottom:10px">PRICE · USD / MONTH</div>
+  <div class="pr h"><span class="l"></span><span class="v g">ChatGPT</span><span class="v c">Claude</span></div>
+  <div class="pr"><span class="l">Free</span><span class="v">$0</span><span class="v">$0</span></div>
+  <div class="pr"><span class="l">Budget</span><span class="v">$8<small>Go</small></span><span class="v">—</span></div>
+  <div class="pr"><span class="l">Main</span><span class="v">$20<small>Plus</small></span><span class="v">$20<small>Pro</small></span></div>
+  <div class="pr"><span class="l">Heavy use</span><span class="v">$100+<small>Pro</small></span><span class="v">$100+<small>Max · Ultra</small></span></div>
+</div>
+
+<!-- VERDICT -->
+<div class="abs" id="tie"><b>2 – 2</b><span>It's a tie. So pick by need:</span></div>
+<div class="pick" id="pg"><b>ChatGPT</b><span>A buddy that talks, draws and cheers you on</span></div>
+<div class="pick" id="pc"><b>Claude</b><span>A critic that gets work done: files, slides, code</span></div>
+
+<!-- RECAP -->
+<div class="card" id="recap">
+  <div class="cap">WHO SHOULD YOU PAY FOR?</div>
+  <div class="rrow"><span class="dot" style="background:var(--gp)"></span>ChatGPT: voice, images, quick answers</div>
+  <div class="rrow"><span class="dot" style="background:var(--or)"></span>Claude: files, code, honest reviews</div>
+  <div class="rrow"><span class="dot" style="background:#C9C6CE"></span>Not sure? Start on both free plans</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>
+
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,frac)=>s.start+(s.end-s.start)*frac;
+
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=s.start+(s.end-s.start)*acc/tot-.08;acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d]);});
+});
+// time of a caption chunk that starts with given text inside a segment
+const chunkAt=(id,txt)=>{const s=S[id];const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);
+  let acc=0;for(let i=0;i<parts.length;i++){if(parts[i].replace(/\*\*/g,'').startsWith(txt))return s.start+(s.end-s.start)*acc/tot;acc+=lens[i];}return s.end;};
+
+const Y='<span class="mk y"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const N='<span class="mk n"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#C62828" stroke-width="3.2" stroke-linecap="round"/></svg></span>';
+const R=[
+ {id:'r1',n:1,title:'Personality',people:true,win:null,
+  g:{h:'The cheerleader',big:'“Love the ambition!”'},c:{h:'The critic',big:'“That won’t work. Here’s why.”'}},
+ {id:'r2',n:2,title:'Voice & images',win:'g',g:{h:'ChatGPT',items:[[Y,'Real-time voice'],[Y,'Makes images']]},c:{h:'Claude',items:[[Y,'Voice mode'],[N,'No image generation']]}},
+ {id:'r3',n:3,title:'Getting work done',win:'c',g:{h:'ChatGPT',items:[[Y,'Great answers'],[Y,'Writes docs & code']]},c:{h:'Claude',items:[[Y,'Files, slides, docs'],[Y,'Even on Free'],[Y,'Claude Code on Pro']]}},
+ {id:'r4',n:4,title:'Reviews',people:true,win:'c',g:{h:'ChatGPT',big:'“Looks good to me!”'},c:{h:'Claude',big:'“I found 12 issues.”'}},
+ {id:'r5',n:5,title:'Getting to the point',win:'g',g:{h:'ChatGPT',big:'Short & sweet'},c:{h:'Claude',big:'…and another thing…'}},
+];
+R.forEach(r=>{const d=document.createElement('div');d.className='card round';d.id='c_'+r.id;
+  const col=(k,o)=>`<div class="col ${k}"><span class="stamp">POINT</span><h4>${o.h}</h4>${o.items?o.items.map(([m,tx])=>`<div class="it">${m}${tx}</div>`).join(''):`<div class="big">${o.big}</div>`}</div>`;
+  d.innerHTML=`<div class="cap">ROUND ${r.n}</div><div class="rt">${r.title}${r.people?'<span class="ps">PEOPLE SAY</span>':''}</div><div class="cols">${col('g',r.g)}${col('c',r.c)}</div>`;
+  $('rounds').appendChild(d);
+  r.pt=r.win?chunkAt(r.id,'Point,'):1e9;});
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  // HOOK
+  const H=S.hook,hk=live(t,0,H.next);
+  [['fg',-1],['fc',1]].forEach(([id,s])=>{const k=eio((t-.05)/.5);$(id).style.opacity=hk;
+    const shake=t>1.2&&t<1.5?Math.sin(t*90)*6:0;$(id).style.transform=`translateX(${s*(1-k)*600+shake}px) rotate(${s*-3}deg)`;});
+  const vk=live(t,1.0,H.next,.3);$('vs').style.opacity=vk;$('vs').style.transform=`scale(${lerp(2.2,1,bk((t-1)/.45))}) rotate(${lerp(-20,0,p(t,1,.4))}deg)`;
+
+  // SCOREBOARD across rounds
+  const bk0=live(t,S.r1.start,S.verdict.start);$('board').style.opacity=bk0;$('board').style.transform=`translateY(${(1-p(t,S.r1.start,.4))*-30}px)`;
+  let g=0,c=0;R.forEach(r=>{if(t>r.pt+.15){if(r.win=='g')g++;if(r.win=='c')c++;}});
+  $('sg').textContent=g;$('scl').textContent=c;
+  [['sg','g'],['scl','c']].forEach(([id,k])=>{const last=R.filter(r=>r.win==k).map(r=>r.pt+.15).filter(x=>x<=t).pop();
+    const q=last?clamp((t-last)/.4):1;$(id).style.transform=`scale(${1+Math.sin(q*Math.PI)*.35})`;});
+  const cur=R.filter(r=>t>=S[r.id].start-.2).pop();
+  $('rn').textContent=t>=S.price.start-.2?'PRICE':(cur?cur.n+' / 5':'1 / 5');
+
+  // ROUNDS
+  R.forEach(r=>{const s=S[r.id],el=$('c_'+r.id);pop(el,t,s.start,s.next);
+    el.querySelectorAll('.it').forEach((it,i)=>{const a=at(s,.3)+i*.35,k=p(t,a,.3);it.style.opacity=k;it.style.transform=`translateX(${(1-k)*-16}px)`;});
+    el.querySelectorAll('.big').forEach((b,i)=>{const a=at(s,i?.55:.3),k=p(t,a,.35);b.style.opacity=k;b.style.transform=`translateY(${(1-k)*16}px)`;});
+    if(r.win){const st=el.querySelector('.col.'+r.win+' .stamp');const k=p(t,r.pt,.25);st.style.opacity=k;st.style.transform=`rotate(8deg) scale(${lerp(2,1,bk((t-r.pt)/.35))})`;}
+  });
+
+  // PRICE
+  const P=S.price;pop($('price'),t,P.start,P.next);
+  document.querySelectorAll('#price .pr:not(.h)').forEach((r,i)=>{const a=at(P,[.15,.3,.45,.75][i]),k=p(t,a,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-20}px)`;});
+
+  // VERDICT
+  const V=S.verdict;
+  const tk=live(t,V.start,V.next,.35);$('tie').style.opacity=tk;$('tie').style.transform=`scale(${lerp(1.4,1,bk((t-V.start)/.45))})`;
+  [['pg',chunkAt('verdict','Want a buddy')],['pc',chunkAt('verdict','Want work')]].forEach(([id,a])=>{const k=live(t,a,V.next,.35);$(id).style.opacity=k;
+    $(id).style.transform=`translateY(${(1-p(t,a,.4))*40}px) scale(${lerp(.9,1,bk((t-a)/.45))})`;});
+
+  // CTA
+  const C=S.cta;const qk=p(t,C.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=C.start+.1+i*.2,k=p(t,a,.35);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,C.start+.9,.5);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>

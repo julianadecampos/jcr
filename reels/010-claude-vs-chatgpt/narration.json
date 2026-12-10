@@ -1,0 +1,11 @@
+[
+ {"id":"hook","text":"Claude or ChatGPT. Which one should you actually pay for? Let's fight.","caps":"**Claude** or **ChatGPT.**|Which one should you|actually **pay** for?|Let's **fight.**"},
+ {"id":"r1","text":"Round one. Personality. People say ChatGPT is your cheerleader. Claude is your toughest critic.","caps":"Round **one.**|Personality.|People say ChatGPT|is your **cheerleader.**|Claude is your|toughest **critic.**"},
+ {"id":"r2","text":"Round two. Voice and images. ChatGPT talks in real time and makes images. Claude doesn't make images. Point, ChatGPT.","caps":"Round **two.**|Voice and images.|ChatGPT talks|in real time|and makes **images.**|Claude doesn't.|Point, **ChatGPT.**"},
+ {"id":"r3","text":"Round three. Getting work done. Claude creates files, slides and docs, even on the free plan. Point, Claude.","caps":"Round **three.**|Getting work **done.**|Claude creates **files,**|slides and docs,|even on the **free** plan.|Point, **Claude.**"},
+ {"id":"r4","text":"Round four. Reviews. People say Claude finds problems in everything. Great for checking your work. Point, Claude.","caps":"Round **four.**|Reviews.|People say Claude|finds **problems**|in everything.|Great for **checking**|your work.|Point, **Claude.**"},
+ {"id":"r5","text":"Round five. Getting to the point. Claude can be long-winded. Point, ChatGPT.","caps":"Round **five.**|Getting to the **point.**|Claude can be|**long-winded.**|Point, **ChatGPT.**"},
+ {"id":"price","text":"Price. Both have free plans, and the main plans cost twenty dollars a month. ChatGPT also has a cheaper plan.","caps":"**Price.**|Both have **free** plans,|and the main plans cost|**twenty dollars**|a month.|ChatGPT also has|a **cheaper** plan."},
+ {"id":"verdict","text":"It's a tie. Want a buddy that talks and draws? ChatGPT. Want work done? Claude.","caps":"It's a **tie.**|Want a buddy|that talks and **draws?**|ChatGPT.|Want work **done?**|Claude."},
+ {"id":"cta","text":"Which one do you pay for? Save this before you subscribe.","caps":"Which one|do **you** pay for?|**Save** this|before you subscribe."}
+]
