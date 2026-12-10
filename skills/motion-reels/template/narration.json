@@ -1,0 +1,6 @@
+[
+ {"id":"hook","text":"Stop doing this by hand. Here's the one-minute fix.","caps":"Stop doing this|by **hand.**|Here's the|one-minute **fix.**"},
+ {"id":"step1","text":"Step one. Open the settings and find the feature.","caps":"Step **one.**|Open the **settings**|and find the feature."},
+ {"id":"step2","text":"Step two. Turn it on, and try it once.","caps":"Step **two.**|Turn it **on,**|and try it once."},
+ {"id":"cta","text":"Which tool should I explain next?","caps":"Which **tool**|should I explain next?"}
+]

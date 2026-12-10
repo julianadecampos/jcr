@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel template</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--accent:#820AD1;--accentbg:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;left:90px;top:420px;width:900px;padding:36px 40px;background:#fff;border-radius:36px;opacity:0;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 24px "Inter";letter-spacing:.12em;color:var(--muted)}
+  .big{font:800 56px/1.1 "Inter";letter-spacing:-.03em;margin-top:14px}
+  .item{display:flex;align-items:center;gap:20px;font:600 34px "Inter";padding:18px 0;border-top:2px solid var(--hair);opacity:0}
+  .item:first-of-type{border-top:0}
+  .dot{width:24px;height:24px;border-radius:8px;flex:none;background:var(--accent)}
+  #illus{left:0;right:0;top:1160px;text-align:center;font:500 24px "Inter";color:var(--muted);opacity:0}
+  #handle{left:0;right:0;top:1000px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<!-- One card per narration id: id="sc-<id>". The hook card is fully visible at frame 0. -->
+<div class="card" id="sc-hook"><div class="cap">THE PROBLEM</div><div class="big">Copy, paste, repeat. Every single day.</div></div>
+<div class="card" id="sc-step1"><div class="cap">STEP 1</div><div class="big">Settings → Features</div></div>
+<div class="card" id="sc-step2"><div class="cap">STEP 2</div><div class="big">Toggle it on</div></div>
+<div class="card" id="sc-cta" style="top:330px">
+  <div class="cap" style="margin-bottom:10px">RECAP</div>
+  <div class="item"><span class="dot"></span>Open the settings</div>
+  <div class="item"><span class="dot"></span>Turn the feature on</div>
+  <div class="item"><span class="dot"></span>Try it once</div>
+</div>
+<div class="abs" id="illus">Illustrative screens</div>
+<div class="abs" id="handle">@yourhandle</div>
+<div id="captions"></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+// crossfade: next scene starts before the previous ends, so the screen is never empty
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const chunks=[];
+TIMING.forEach(s=>{const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=Math.max(0,s.start+(s.end-s.start)*acc/tot-.08);acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d]);});});
+chunks[0][0]=0; // first caption visible at frame 0
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=i===0?1:p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+  TIMING.forEach(s=>{const el=$('sc-'+s.id);if(!el)return;
+    if(s.id==='hook'){el.style.opacity=1-p(t,S.hook.next-.2,.2);el.style.transform='none';return;} // frame 0 = full payoff
+    if(s.id==='cta'){const k=p(t,s.start-.22,.35);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*50}px)`;return;}
+    pop(el,t,s.start,S[s.id].next);});
+  document.querySelectorAll('#sc-cta .item').forEach((r,i)=>{const k=p(t,S.cta.start+.05+i*.14,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('illus').style.opacity=0; // set to .9 while showing recreated UI
+  $('handle').style.opacity=p(t,S.cta.start+.7,.4);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>
