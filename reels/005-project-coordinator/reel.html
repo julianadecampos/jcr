@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 005 — Project coordinator</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --amber:#FFF6E5;--amberink:#B26A00;--blue:#1F5FD1;--bluebg:#E6EEFC}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 26px "Inter";letter-spacing:.12em;color:var(--muted)}
+  .tile{width:132px;height:132px;border-radius:34px;display:flex;align-items:center;justify-content:center}
+  .btn{display:inline-flex;align-items:center;height:68px;padding:0 30px;border-radius:18px;font:600 32px "Inter"}
+  .btn.dark{background:var(--ink);color:#fff}.btn.soft{background:#EFEFEF;color:var(--ink)}
+  .new{display:inline-block;margin-left:12px;padding:4px 14px;border-radius:10px;background:var(--bluebg);color:var(--blue);font:600 24px "Inter";vertical-align:4px}
+
+  /* hook: coordinator tree */
+  #tree{left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+  .tp{position:absolute;opacity:0;display:flex;align-items:center;gap:16px;padding:22px 28px;border-radius:24px;background:#fff;
+      font:600 34px "Inter";box-shadow:0 24px 60px rgba(0,0,0,.08)}
+  .dot{width:18px;height:18px;border-radius:50%}
+
+  /* project page */
+  #page{left:120px;top:330px;width:840px;padding:0 0 10px}
+  #pname{padding:34px 40px 0;font:800 44px "Inter";letter-spacing:-.02em}
+  #offer{margin:26px 30px 10px;padding:34px;border-radius:26px;background:#F5F5F5;position:relative}
+  #offer h3{font:700 38px/1.25 "Inter";letter-spacing:-.015em}
+  #offer p{font:400 31px/1.4 "Inter";color:var(--muted);margin:14px 0 26px}
+  #offer .btns{display:flex;gap:14px}
+  #ring{position:absolute;inset:-8px;border-radius:32px;border:5px solid var(--purple);opacity:0}
+  .prow{display:flex;align-items:center;gap:22px;padding:24px 40px;border-top:2px solid var(--hair);font:500 34px "Inter"}
+  .prow em{margin-left:auto;font-style:normal;color:var(--muted);font-weight:500}
+  .ico{width:30px;height:30px;flex:none}
+  #cursor{position:absolute;left:0;top:0;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  #ripple{position:absolute;width:40px;height:40px;border-radius:50%;border:4px solid var(--purple);opacity:0}
+
+  /* dialog */
+  #dialog{left:80px;top:310px;width:920px;padding:42px}
+  #dialog h2{font:800 46px/1.15 "Inter";letter-spacing:-.025em}
+  #dialog .sub{font:400 31px/1.4 "Inter";color:var(--muted);margin:14px 0 30px}
+  #ctx{border:2px solid var(--hair);border-radius:26px;padding:26px 30px}
+  #ctx .cap{margin-bottom:8px}
+  .crow{display:flex;align-items:center;gap:22px;padding:16px 0;font:500 36px "Inter"}
+  .chk{margin-left:auto;width:50px;height:50px;border-radius:14px;background:var(--greenbg);display:flex;align-items:center;justify-content:center;opacity:0}
+  #warn{margin-top:26px;padding:26px 30px;border-radius:24px;background:var(--amber);display:flex;gap:20px;font:500 31px/1.4 "Inter";opacity:0}
+  #warn b{font-weight:700}
+  #dbtns{display:flex;justify-content:flex-end;gap:14px;margin-top:28px;opacity:0}
+
+  /* threads panel */
+  #panel{left:90px;top:300px;width:900px;padding-bottom:20px}
+  #tabs{display:flex;align-items:center;gap:30px;height:96px;padding:0 36px;border-bottom:2px solid var(--hair);font:600 34px "Inter"}
+  #tabs .on{padding:12px 22px;border-radius:16px;background:#F1F1F1}
+  #tabs .off{color:var(--muted)}
+  .sec{padding:26px 36px 8px;font:600 30px "Inter";color:var(--muted)}
+  .trow{display:flex;align-items:center;gap:22px;padding:18px 36px;font:500 35px "Inter";opacity:0}
+  .trow .st{margin-left:auto;display:flex;align-items:center;gap:12px;font:600 28px "Inter";color:var(--muted)}
+  .spin{width:30px;height:30px;border-radius:50%;border:4px solid var(--lilac);border-top-color:var(--purple)}
+  #active{overflow:hidden;height:0}
+  #msg{left:130px;top:1000px;width:820px;padding:30px 34px;border-radius:30px;display:flex;gap:20px;align-items:flex-start}
+  #msg p{font:400 34px/1.38 "Inter"}
+
+  /* note */
+  .big{position:absolute;opacity:0;width:420px;height:420px;border-radius:44px;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.09);
+       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+  .big b{font:800 64px "Inter";letter-spacing:-.03em}
+  .big span{font:500 30px "Inter";color:var(--muted)}
+
+  /* recap */
+  #recap{left:110px;top:330px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:24px;padding:24px 40px;border-top:2px solid var(--hair);font:600 40px "Inter";opacity:0}
+  .num{width:60px;height:60px;border-radius:50%;background:var(--purple);color:#fff;font:800 26px "Inter";display:flex;align-items:center;justify-content:center;flex:none}
+  #handle{left:0;right:0;top:1110px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+
+  /* captions */
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<svg class="abs" id="tree" viewBox="0 0 1080 1920"><g id="wires" fill="none" stroke="#141217" stroke-width="3" stroke-linecap="round"></g></svg>
+<div class="card tile" id="hub" style="left:474px;top:360px">
+  <svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="12" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v8.2M10.6 7l-4.4 8.8M13.4 7l4.4 8.8"/></svg>
+</div>
+<div class="tp" id="tp0" style="left:70px;top:760px"><span class="dot" style="background:#2E9E5B"></span>Research</div>
+<div class="tp" id="tp1" style="left:420px;top:820px"><span class="dot" style="background:#820AD1"></span>Draft</div>
+<div class="tp" id="tp2" style="left:730px;top:760px"><span class="dot" style="background:#C9C6CE"></span>Review</div>
+
+<!-- project page -->
+<div class="card" id="page">
+  <div id="pname">My project</div>
+  <div id="offer">
+    <div id="ring"></div>
+    <h3>Let Claude coordinate this project<span class="new">New</span></h3>
+    <p>Claude splits the work into threads, runs it, and reports progress along the way.</p>
+    <div class="btns"><span class="btn dark" id="go">Get started</span><span class="btn soft">Learn more</span></div>
+  </div>
+  <div class="prow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7a7680" stroke-width="1.8"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></svg>Instructions<em>Edit</em></div>
+  <div class="prow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7a7680" stroke-width="1.8"><path d="M8 4h8l3 3v13H8zM5 7v14h11"/></svg>Context<em>Add</em></div>
+  <div class="prow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7a7680" stroke-width="1.8"><path d="M12 4a6 6 0 0 0-6 6c0 3 2 4 2 6v2h8v-2c0-2 2-3 2-6a6 6 0 0 0-6-6zM9.5 21h5"/></svg>Memory<em>View</em></div>
+  <div class="prow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7a7680" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>Scheduled<em>Add</em></div>
+</div>
+<svg id="cursor" width="54" height="54" viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.4L15 19l-2.4 1.1-3-6.6L5 17z" fill="#141217" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div id="ripple"></div>
+
+<!-- upgrade dialog -->
+<div class="card" id="dialog">
+  <h2>Upgrade to Project coordinator</h2>
+  <div class="sub">Your project's features and context come along.</div>
+  <div id="ctx">
+    <div class="cap">PROJECT CONTEXT</div>
+    <div class="crow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></svg>Files<span class="chk"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="crow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7"/></svg>Instructions<span class="chk"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="crow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M12 4a6 6 0 0 0-6 6c0 3 2 4 2 6v2h8v-2c0-2 2-3 2-6a6 6 0 0 0-6-6zM9.5 21h5"/></svg>Memory<span class="chk"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="crow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Chats<span class="chk"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </div>
+  <div id="warn"><svg width="40" height="40" viewBox="0 0 24 24" style="flex:none"><path d="M12 3l10 18H2z" fill="#F0A020"/><path d="M12 10v5M12 17.5v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <div>Your original project will be <b>archived</b>. You can <b>restore</b> it later.</div></div>
+  <div id="dbtns"><span class="btn soft">Not now</span><span class="btn dark" id="up">Upgrade project</span></div>
+</div>
+
+<!-- threads panel -->
+<div class="card" id="panel">
+  <div id="tabs"><span class="on">Threads</span><span class="off">Context</span><span class="off" style="font-weight:300;font-size:44px">+</span></div>
+  <div id="active">
+    <div class="sec">Active · 3</div>
+    <div class="trow" id="a0"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Research competitors<span class="st"><span class="chk" style="opacity:1;width:42px;height:42px"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Done</span></div>
+    <div class="trow" id="a1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Draft the plan<span class="st"><span class="spin" id="sp1"></span>Running</span></div>
+    <div class="trow" id="a2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Build the budget<span class="st"><span class="spin" id="sp2"></span>Running</span></div>
+  </div>
+  <div class="sec">Resolved · 5</div>
+  <div class="trow r"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Launch timeline</div>
+  <div class="trow r"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Customer emails</div>
+  <div class="trow r"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Meeting notes</div>
+  <div class="trow r"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Blog draft</div>
+  <div class="trow r"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.6A8 8 0 0 1 4 12z"/></svg>Q1 numbers</div>
+</div>
+
+<!-- note -->
+<div class="big" id="beta" style="left:100px;top:470px"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg><b>Beta</b><span>still rolling out</span></div>
+<div class="big" id="paid" style="left:560px;top:470px"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg><b>Paid plan</b><span>required</span></div>
+
+<!-- recap -->
+<div class="card" id="recap">
+  <div class="cap">HOW TO TURN IT ON</div>
+  <div class="rrow"><span class="num">01</span>Open a project</div>
+  <div class="rrow"><span class="num">02</span>Click Get started</div>
+  <div class="rrow"><span class="num">03</span>Upgrade project</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>
+
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.06,fi)*(1-p(t,b-.18,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,frac)=>s.start+(s.end-s.start)*frac; // moment inside a spoken line
+
+// captions
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=s.start+(s.end-s.start)*acc/tot-.08;acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d]);});
+});
+
+// hook wires: hub -> three thread pills
+const W=[[540,494,190,760],[540,494,540,820],[540,494,880,760]];
+W.forEach(([x1,y1,x2,y2])=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',`M ${x1} ${y1} C ${x1} ${y1+140}, ${x2} ${y2-150}, ${x2} ${y2}`);$('wires').appendChild(p);});
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  // HOOK
+  const hb=S.open.start, hk=live(t,0,hb);
+  $('hub').style.opacity=hk;$('hub').style.transform=`scale(${lerp(.8,1,bk(t/.5))})`;
+  [...$('wires').children].forEach((w,i)=>{const L=w.getTotalLength(),k=p(t,.35+i*.12,.5);
+    w.style.strokeDasharray=L;w.style.strokeDashoffset=L*(1-k);w.style.opacity=hk;});
+  [0,1,2].forEach(i=>{const a=.75+i*.15;const el=$('tp'+i);el.style.opacity=live(t,a,hb);
+    el.style.transform=`translateY(${(1-p(t,a,.4))*30}px) scale(${lerp(.8,1,bk((t-a)/.45))})`;});
+
+  // OPEN + START: project page, ring on the offer, cursor clicks Get started
+  const O=S.open, ST=S.start;
+  pop($('page'),t,O.start,ST.next);
+  const ringT=at(O,.5);
+  $('ring').style.opacity=live(t,ringT,ST.next,.3)*(.55+.45*Math.abs(Math.sin((t-ringT)*3)));
+  const go=$('go').getBoundingClientRect(); // layout is static; transforms are small
+  const cx0=900,cy0=1150,cx1=go.left+go.width*.55,cy1=go.top+go.height*.55;
+  const mv=eio((t-ST.start+.35)/.75);
+  $('cursor').style.opacity=live(t,ST.start-.4,ST.next,.25);
+  $('cursor').style.transform=`translate(${lerp(cx0,cx1,mv)}px,${lerp(cy0,cy1,mv)}px)`;
+  const clickT=ST.start+.55, ck=clamp((t-clickT)/.25);
+  $('go').style.transform=`scale(${1-Math.sin(ck*Math.PI)*.08})`;
+  const rk=clamp((t-clickT)/.5);
+  $('ripple').style.opacity=t>clickT?(1-rk)*.9:0;
+  $('ripple').style.transform=`translate(${cx1-20}px,${cy1-20}px) scale(${1+rk*2.5})`;
+
+  // CARRY + ARCHIVE: upgrade dialog
+  const C=S.carry, A=S.archive;
+  const dk=live(t,C.start,A.next);$('dialog').style.opacity=dk;
+  $('dialog').style.transform=`translateY(${(1-p(t,C.start,.45))*50}px) scale(${lerp(.94,1,bk((t-C.start)/.5))})`;
+  document.querySelectorAll('#ctx .chk').forEach((c,i)=>{const a=at(C,[.05,.32,.58,.8][i]);
+    c.style.opacity=p(t,a,.3);c.style.transform=`scale(${lerp(.3,1,bk((t-a)/.4))})`;});
+  const wk=p(t,A.start-.05,.4);$('warn').style.opacity=wk;$('warn').style.transform=`translateY(${(1-wk)*20}px)`;
+  const bk2=p(t,at(A,.5),.4);$('dbtns').style.opacity=bk2;
+  const upT=A.end-.35,uk=clamp((t-upT)/.25);$('up').style.transform=`scale(${1-Math.sin(uk*Math.PI)*.08})`;
+
+  // THREADS + RUNS: panel; chats arrive as threads, then active work appears
+  const T=S.threads, R=S.runs;
+  pop($('panel'),t,T.start,R.next);
+  document.querySelectorAll('#panel .trow.r').forEach((r,i)=>{const a=T.start+.2+i*.18,k=p(t,a,.35);
+    r.style.opacity=k;r.style.transform=`translateX(${(1-k)*40}px)`;});
+  $('active').style.height=lerp(0,330,eio((t-R.start)/.6))+'px';
+  ['a0','a1','a2'].forEach((id,i)=>{const a=R.start+.35+i*.3,k=p(t,a,.35);$(id).style.opacity=k;$(id).style.transform=`translateX(${(1-k)*-30}px)`;});
+  ['sp1','sp2'].forEach((id,i)=>{$(id).style.transform=`rotate(${(t*360*1.2+i*90)%360}deg)`;});
+
+  // NOTE: beta + paid plan
+  const N=S.note;
+  [['beta',N.start],['paid',at(N,.55)]].forEach(([id,a])=>{const k=live(t,a,N.next,.35);$(id).style.opacity=k;
+    $(id).style.transform=`translateY(${(1-p(t,a,.4))*40}px) scale(${lerp(.85,1,bk((t-a)/.45))})`;});
+
+  // CTA: recap stays to the end
+  const Q=S.cta;
+  const qk=p(t,Q.start-.06,.4);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=Q.start+.15+i*.28,k=p(t,a,.35);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  const hd=p(t,Q.start+.9,.5);$('handle').style.opacity=hd;
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>

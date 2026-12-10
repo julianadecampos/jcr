@@ -1,0 +1,16 @@
+Claude can now coordinate your projects. Here's how to turn it on, free tutorial:
+
+1. Open any project in Claude (desktop or web).
+2. On the right, find "Let Claude coordinate this project" and click Get started.
+3. Review what comes along (files, instructions, memory and chats) and click Upgrade project.
+
+What changes:
+• Every past chat becomes a thread inside the project.
+• Claude splits new work into threads, runs them, and reports progress as it goes.
+• Your original project is archived, and you can restore it later.
+
+Good to know: it's in beta and still rolling out, and the coordinator only works while you're on a paid plan.
+
+Save this for your next project. More free tutorials on the way. 🕯️
+
+#claudeai #aitutorial #aitools #productivity #learnai

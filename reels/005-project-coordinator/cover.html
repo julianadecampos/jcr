@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover — Project coordinator</title>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 45%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 40px 90px rgba(0,0,0,.10),0 6px 18px rgba(0,0,0,.05)}
+  .head{display:flex;align-items:center;gap:12px;height:70px;padding:0 32px;border-bottom:2px solid var(--hair)}
+  .head b{width:15px;height:15px;border-radius:50%;background:rgba(20,18,23,.14)}
+  .head span{margin-left:12px;font:500 26px "Inter";color:var(--muted)}
+  .mono{font-family:"DejaVu Sans Mono",monospace}
+  .tg{color:var(--purple);font-weight:700}.st{color:var(--green)}.kw{font-weight:700}
+
+  #pill{left:0;right:0;top:330px;text-align:center}
+  #pill span{display:inline-block;padding:14px 30px;border-radius:999px;background:var(--lilac);color:var(--purple);font:800 30px "Inter";letter-spacing:.14em}
+  #title{left:80px;right:80px;top:420px;text-align:center;font:800 128px/1.0 "Inter";letter-spacing:-.05em}
+  #title em{font-style:normal;color:var(--purple)}
+  #sub{left:0;right:0;top:830px;text-align:center;font:500 48px "Inter";color:var(--muted);letter-spacing:-.02em}
+
+  #code{left:90px;top:900px;width:600px;transform:rotate(-5deg)}
+  #code .body{padding:26px 34px 34px;font-size:28px;line-height:1.6;white-space:pre}
+  #video{left:470px;top:1010px;width:520px;height:340px;background:#17131F;transform:rotate(4deg);overflow:hidden}
+  #video .t{position:absolute;left:28px;top:24px;font:600 24px "Inter";color:rgba(255,255,255,.7)}
+  #video .play{position:absolute;left:50%;top:46%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+  #video .bar{position:absolute;left:28px;right:28px;bottom:28px;height:8px;border-radius:4px;background:rgba(255,255,255,.2)}
+  #video .bar i{display:block;height:100%;width:62%;border-radius:4px;background:var(--purple)}
+  #fps{left:150px;top:1330px;padding:22px 34px;border-radius:28px;display:flex;align-items:baseline;gap:14px;transform:rotate(-2deg)}
+  #fps b{font:800 76px/1 "Inter";letter-spacing:-.04em}
+  #fps span{font:600 30px "Inter";color:var(--muted)}
+  #wave{left:560px;top:1420px;padding:24px 30px;border-radius:28px;display:flex;align-items:center;gap:7px;height:110px;transform:rotate(3deg)}
+  #wave i{width:9px;border-radius:5px;background:var(--purple)}
+  #handle{left:0;right:0;top:1620px;text-align:center;font:600 34px "Inter";color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="abs" id="pill"><span>FREE TUTORIAL</span></div>
+  <div class="abs" id="title">Let Claude<br><em>coordinate</em><br>your projects</div>
+  <div class="abs" id="sub">How to turn it on, in 3 clicks.</div>
+
+  <div class="card" id="offer2" style="left:90px;top:990px;width:640px;padding:34px;transform:rotate(-4deg)">
+    <div style="font:700 36px/1.25 Inter;letter-spacing:-.015em">Let Claude coordinate this project <span style="display:inline-block;padding:4px 14px;border-radius:10px;background:#E6EEFC;color:#1F5FD1;font:600 24px Inter;vertical-align:4px">New</span></div>
+    <div style="margin-top:24px;display:flex;gap:14px"><span style="display:inline-flex;align-items:center;height:64px;padding:0 28px;border-radius:18px;background:#141217;color:#fff;font:600 30px Inter">Get started</span><span style="display:inline-flex;align-items:center;height:64px;padding:0 28px;border-radius:18px;background:#EFEFEF;font:600 30px Inter">Learn more</span></div>
+  </div>
+  <div class="card" id="thr" style="left:520px;top:1240px;width:470px;padding:26px 30px;transform:rotate(4deg)">
+    <div style="font:600 26px Inter;color:#7a7680;margin-bottom:10px">Active · 3</div>
+    <div style="display:flex;align-items:center;gap:14px;font:500 32px Inter;padding:8px 0"><span style="width:16px;height:16px;border-radius:50%;background:#2E9E5B"></span>Research</div>
+    <div style="display:flex;align-items:center;gap:14px;font:500 32px Inter;padding:8px 0"><span style="width:16px;height:16px;border-radius:50%;background:#820AD1"></span>Draft</div>
+    <div style="display:flex;align-items:center;gap:14px;font:500 32px Inter;padding:8px 0"><span style="width:16px;height:16px;border-radius:50%;background:#C9C6CE"></span>Review</div>
+  </div>
+  <div class="card" style="left:130px;top:1350px;width:132px;height:132px;border-radius:34px;display:flex;align-items:center;justify-content:center;transform:rotate(-3deg)">
+    <svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#820AD1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="12" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v8.2M10.6 7l-4.4 8.8M13.4 7l4.4 8.8"/></svg>
+  </div>
+  <div class="abs" id="handle">@freeaitutorials</div>
+<script>window.render=()=>{};window.DURATION=1;</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[
+  {"id":"hook",   "text":"Claude can now coordinate your projects.", "caps":"Claude can now|**coordinate**|your projects."},
+  {"id":"open",   "text":"Open any project. On the right, you'll see: Let Claude coordinate this project.", "caps":"Open any **project.**|On the right,|you'll see:|Let Claude **coordinate**|this project."},
+  {"id":"start",  "text":"Click Get started.", "caps":"Click **Get started.**"},
+  {"id":"carry",  "text":"Your files, instructions, memory and chats all come along.", "caps":"Your **files,**|instructions, **memory**|and **chats**|all come along."},
+  {"id":"archive","text":"Your old project gets archived, and you can restore it later.", "caps":"Your old project|gets **archived,**|and you can **restore** it later."},
+  {"id":"threads","text":"Now every chat becomes a thread.", "caps":"Now every chat|becomes a **thread.**"},
+  {"id":"runs",   "text":"Claude splits the work into threads, runs them, and reports progress as it goes.", "caps":"Claude **splits** the work|into threads,|**runs** them,|and reports **progress**|as it goes."},
+  {"id":"note",   "text":"Heads up: it's in beta, and it needs a paid plan.", "caps":"Heads up:|it's in **beta,**|and it needs|a **paid plan.**"},
+  {"id":"cta",    "text":"Save this for your next project.", "caps":"**Save** this|for your next project."}
+]
