@@ -1,8 +1,8 @@
 [
  {
   "id": "hook",
-  "text": "You already have AI. Stop paying for these four apps.",
-  "caps": "You already have **AI.**|Stop **paying**|for these four apps."
+  "text": "Stop paying for these four apps. You already have AI.",
+  "caps": "Stop **paying**|for these four apps.|You already have **AI.**"
  },
  {
   "id": "s1",

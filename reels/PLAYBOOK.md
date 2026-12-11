@@ -121,3 +121,9 @@ reels/tools/make-reel.sh reels/NNN-slug     # -> reels/NNN-slug/reel-instagram.m
 - Frame 0 must already show the payoff or the problem, fully visible. No fade-in from an empty screen; the first caption is on screen at frame 0.
 - Captions close with 🤖 (replaced the candle on 10 Dec 2026: nobody understood it).
 - Questions at the end got 0 comments so far; prefer short, easy-to-answer questions.
+
+### Update (11 Dec 2026): visible is not enough
+- Reel 014 (Skills) showed its hook at frame 0 and still averaged 1s (95.7% skip). Small UI text does not stop a scroll.
+- Frame 0 = a giant headline (cover-size, ~120px, max 2 lines) with the promise or payoff, plus motion in the first 0.3s.
+- The first spoken words carry the stake (money, a brand name, a result). Context comes after.
+- Best performers so far: brand comparison (Claude vs ChatGPT, 10s avg), money (study apps, most interactions), behind-the-scenes (most views).

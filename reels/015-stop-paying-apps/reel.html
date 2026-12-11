@@ -17,14 +17,16 @@
   .cap{font:600 24px "Inter";letter-spacing:.12em;color:var(--muted)}
 
   /* hook: subscriptions */
-  #subs{left:90px;top:300px;width:900px;padding:34px 0 14px}
+  #htitle{left:30px;right:30px;top:250px;text-align:center;font:800 124px/1.0 "Inter";letter-spacing:-.05em}
+  #htitle em{font-style:normal;color:var(--purple)}
+  #subs{left:120px;top:540px;width:840px;padding:26px 0 8px}
   #subs .cap{padding:0 40px 10px}
-  .srow{position:relative;display:flex;align-items:center;gap:26px;padding:24px 40px;border-top:2px solid var(--hair)}
+  .srow{position:relative;display:flex;align-items:center;gap:26px;padding:18px 40px;border-top:2px solid var(--hair)}
   .srow .n{flex:1;font:700 40px "Inter"}
   .srow .pr{font:700 34px "Inter";color:var(--muted);padding:8px 18px;border-radius:14px;background:#F2F0F4}
   .strike{position:absolute;left:30px;top:50%;height:7px;border-radius:4px;background:var(--red);transform-origin:left center;transform:scaleX(0);width:calc(100% - 60px)}
-  #all{left:170px;top:1000px;width:740px;padding:28px 34px;display:flex;align-items:center;gap:24px;border:4px solid var(--or)}
-  #all b{font:800 42px "Inter"}#all span{display:block;font:600 28px "Inter";color:var(--green);margin-top:4px}
+  #all{left:190px;top:1065px;width:700px;padding:20px 30px;display:flex;align-items:center;gap:24px;border:4px solid var(--or)}
+  #all b{font:800 38px "Inter"}#all span{display:block;font:600 28px "Inter";color:var(--green);margin-top:4px}
 
   /* swap scenes */
   .chip{left:0;right:0;top:300px;text-align:center;opacity:0}
@@ -108,6 +110,7 @@ const APPS=[
 ];
 
 let html=`
+<div class="abs" id="htitle">Stop <em>paying</em><br>for these apps</div>
 <div class="card" id="subs"><div class="cap">MY SUBSCRIPTIONS</div>
   ${APPS.map(a=>`<div class="srow">${fileIcon(a.out[0],56)}<span class="n">${a.name}</span><span class="pr">$ / mo</span><span class="strike"></span></div>`).join('')}
 </div>
@@ -159,11 +162,11 @@ function render(t){
     [...el.children].forEach((w,j)=>{const k=i===0?1:p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
 
   // HOOK: list fully visible at frame 0; strikes on "Stop paying"
-  const H=S.hook,ts=chunkAt('hook','Stop');
-  const hk=1-p(t,H.next-.2,.2);$('subs').style.opacity=hk;
+  const H=S.hook,ts=.25;
+  const hk=1-p(t,H.next-.2,.2);$('subs').style.opacity=hk;$('htitle').style.opacity=hk;
   document.querySelectorAll('#subs .strike').forEach((e,i)=>{e.style.transform=`scaleX(${p(t,ts+i*.14,.3)})`;});
   document.querySelectorAll('#subs .srow').forEach((r,i)=>{r.style.opacity=lerp(1,.55,p(t,ts+i*.14+.2,.3));});
-  const ta=ts+.9;const ak=live(t,ta,H.next,.25);$('all').style.opacity=ak;$('all').style.transform=`scale(${lerp(.7,1,bk((t-ta)/.4))})`;
+  const ta=chunkAt('hook','You');const ak=live(t,ta,H.next,.25);$('all').style.opacity=ak;$('all').style.transform=`scale(${lerp(.7,1,bk((t-ta)/.4))})`;
 
   // SWAPS
   APPS.forEach(a=>{const s=S[a.id];
