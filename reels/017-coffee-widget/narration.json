@@ -1,0 +1,10 @@
+[
+ {"id":"hook","text":"I asked Claude for a widget. It made this.","caps":"I asked Claude|for a **widget.**|It made **this.**"},
+ {"id":"tap","text":"A coffee counter. One tap, one cup.","caps":"A **coffee** counter.|One tap,|one **cup.**"},
+ {"id":"ask","text":"In the Claude app, just ask: make me a coffee counter widget.","caps":"In the Claude app,|just **ask:**|make me a **coffee**|counter widget."},
+ {"id":"add","text":"Then hold your Home Screen, tap Edit, Add Widget, and pick Claude.","caps":"Then hold your|**Home Screen,**|tap Edit,|**Add Widget,**|and pick Claude."},
+ {"id":"choose","text":"Swipe to Widgets, tap Choose, and pick yours.","caps":"Swipe to **Widgets,**|tap **Choose,**|and pick yours."},
+ {"id":"req","text":"It's in beta on Pro, Max and Ultra. You need iOS 26.4, or Android 12.","caps":"It's in **beta**|on Pro, Max and Ultra.|You need **iOS 26.4,**|or Android 12."},
+ {"id":"tip","text":"Not right on the first try? Just ask Claude to change it.","caps":"Not right|on the **first** try?|Just ask Claude|to **change** it."},
+ {"id":"cta","text":"What widget would you make?","caps":"What widget|would **you** make?"}
+]

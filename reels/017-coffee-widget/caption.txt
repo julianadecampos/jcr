@@ -1,0 +1,21 @@
+I asked Claude for a widget. It made this. ☕
+
+A coffee counter for my Home Screen: one tap, one cup. No code, just a chat.
+
+How to make yours:
+1️⃣ In the Claude app, ask: "Make me a coffee counter widget." (Or any widget you want.)
+2️⃣ Hold your Home Screen → Edit → Add Widget → Claude
+3️⃣ Swipe to Widgets → Add Widget → Choose → pick yours
+4️⃣ Not right on the first try? Ask Claude to change it.
+
+Good to know:
+✅ In beta on Pro, Max and Ultra plans
+📱 Needs iOS 26.4 or later (iPadOS 26.4), or Android 12 or later
+🔄 Widgets usually refresh every 15 to 60 minutes
+🚫 Most health and finance apps aren't supported yet
+
+Screens in the video are illustrative.
+
+What widget would you make? 🤖
+
+#AI #Claude #iPhone #widgets #productivity #freetutorial
