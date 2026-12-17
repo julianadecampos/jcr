@@ -1,0 +1,10 @@
+[
+ {"id":"hook","text":"Vibe coding, AI-assisted coding, agentic coding. What's the difference?","caps":"**Vibe** coding,|**AI-assisted** coding,|**agentic** coding.|What's the difference?"},
+ {"id":"vibe","text":"Vibe coding: you describe what you want, and you never read the code. You only check if it works.","caps":"**Vibe** coding:|you describe|what you want,|and you **never** read|the code.|You only check|if it **works.**"},
+ {"id":"vibe2","text":"Great for quick personal projects. Andrej Karpathy coined the term in 2025.","caps":"Great for quick|**personal** projects.|Andrej Karpathy|coined the term|in **2025.**"},
+ {"id":"assist","text":"AI-assisted coding: you write the code. The AI suggests and explains. You review every line.","caps":"**AI-assisted** coding:|**you** write the code.|The AI suggests|and explains.|You review **every** line."},
+ {"id":"agent","text":"Agentic coding: you give a goal. The agent plans, edits files, runs the tests, and fixes what breaks.","caps":"**Agentic** coding:|you give a **goal.**|The agent plans,|edits files,|runs the **tests,**|and **fixes** what breaks."},
+ {"id":"agent2","text":"And you review the result before it ships.","caps":"And **you** review|the result|before it ships."},
+ {"id":"who","text":"So the real question is: who reads the code?","caps":"So the real question is:|who **reads**|the code?"},
+ {"id":"cta","text":"Which one have you tried?","caps":"Which one|have **you** tried?"}
+]

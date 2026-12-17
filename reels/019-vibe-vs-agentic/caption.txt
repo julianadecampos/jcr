@@ -1,0 +1,20 @@
+Vibe coding, AI-assisted coding, agentic coding. What's the difference? 🤔
+
+The real question is: who reads the code?
+
+🟠 Vibe coding
+You describe what you want and never read the code. You only check if it works. Great for quick personal projects. Andrej Karpathy coined the term in February 2025.
+
+🔵 AI-assisted coding
+You write the code. The AI suggests and explains. You review every line and can explain how it works.
+
+🟣 Agentic coding
+You give a goal. The agent plans, edits files, runs the tests and fixes what breaks. You review the result before it ships.
+
+There's no "best" one. A coffee tracker for yourself? Vibe away. Something other people will rely on? Someone needs to read the code.
+
+Screens in the video are illustrative.
+
+Which one have you tried? 🤖
+
+#AI #Claude #vibecoding #coding #agenticAI #freetutorial

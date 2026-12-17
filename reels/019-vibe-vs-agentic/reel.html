@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 019 — Vibe vs assisted vs agentic coding</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --or:#D97757;--orbg:#FBEDE7;--blue:#2F6FEB;--bluebg:#E8F0FE;--red:#D93A3A;--redbg:#FCE9E9}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 24px "Inter";letter-spacing:.12em;color:var(--muted)}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  #htitle{left:30px;right:30px;top:250px;text-align:center;font:800 116px/1.0 "Inter";letter-spacing:-.05em}
+  #htitle .v{color:var(--or)}#htitle .a{color:var(--blue)}#htitle .g{color:var(--purple)}
+  #trio{left:90px;top:560px;width:900px;display:flex;gap:24px}
+  .tc{flex:1;background:#fff;border-radius:32px;padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:18px;box-shadow:0 30px 70px rgba(0,0,0,.08);border:4px solid transparent}
+  .tc b{font:800 36px "Inter"}.tc span{font:500 24px/1.3 "Inter";color:var(--muted);text-align:center}
+  .ic{width:96px;height:96px;border-radius:28px;display:flex;align-items:center;justify-content:center}
+  #spec{left:90px;top:900px;width:900px;opacity:1}
+  #spec .track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--or),var(--blue),var(--purple));opacity:.85}
+  #spec .lab{display:flex;justify-content:space-between;font:700 28px "Inter";color:var(--muted);margin-top:16px}
+
+  /* top segment indicator */
+  #seg{left:90px;top:290px;width:900px;height:84px;border-radius:42px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.07);display:flex;padding:8px;opacity:0}
+  #seg div{flex:1;border-radius:34px;display:flex;align-items:center;justify-content:center;font:700 30px "Inter";color:var(--muted)}
+
+  /* vibe */
+  #vchat{left:90px;top:420px;width:900px;padding:30px 36px}
+  .hd{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .ub{margin-left:auto;width:fit-content;max-width:720px;padding:20px 28px;border-radius:28px 28px 8px 28px;background:#F0EEE6;font:500 36px/1.3 "Inter"}
+  #vcode{position:relative;margin-top:22px;border-radius:24px;background:#16141A;padding:24px 28px;overflow:hidden;height:250px}
+  #vcode pre{font:500 24px/1.55 "JetBrains Mono";color:#C9C4D2;filter:blur(5px)}
+  #eye{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;padding:16px 28px;border-radius:999px;background:#fff;font:700 32px "Inter";white-space:nowrap}
+  #works{margin-top:22px;display:flex;align-items:center;gap:18px;padding:20px 26px;border-radius:24px;background:var(--greenbg);color:var(--green);font:700 34px "Inter";opacity:0}
+
+  #proj{left:90px;top:420px;width:900px;padding:30px 0 14px}
+  .pj{display:flex;align-items:center;gap:22px;padding:20px 36px;border-top:2px solid var(--hair);font:600 34px "Inter";opacity:0}
+  #quote{left:150px;top:880px;width:780px;padding:26px 34px;border-left:10px solid var(--or)}
+  #quote b{font:800 34px "Inter"}#quote span{display:block;font:500 26px "Inter";color:var(--muted);margin-top:6px}
+
+  /* assisted */
+  #ed{left:70px;top:420px;width:940px;padding:26px 0 22px;background:#16141A;color:#EDEBF0}
+  #ed .tb{display:flex;gap:10px;padding:0 28px 18px}#ed .tb i{width:16px;height:16px;border-radius:50%;background:#3A3640;display:block}
+  .ln{display:flex;align-items:center;font:500 28px/1.75 "JetBrains Mono";padding:0 28px;white-space:pre}
+  .ln .g{width:50px;color:#5A5562;flex:none}.ln .ck{width:40px;flex:none;color:#5DD39E;opacity:0}
+  .k{color:#C792EA}.s{color:#C3E88D}.f{color:#82AAFF}
+  .ghost{color:#6E6878;font-style:italic}
+  #tab{left:620px;top:840px;padding:14px 22px;border-radius:16px;background:var(--bluebg);color:var(--blue);font:700 28px "Inter";opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  #you{left:110px;top:960px;padding:16px 26px;border-radius:999px;background:#fff;font:700 30px "Inter";opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+
+  /* agentic */
+  #term{left:70px;top:420px;width:940px;padding:30px 34px;background:#16141A;color:#EDEBF0}
+  #term .ln2{font:500 30px/1.7 "JetBrains Mono";opacity:0;white-space:pre}
+  #term .pr{color:var(--or)}#term .ok{color:#5DD39E}#term .bad{color:#FF7A7A}#term .dim{color:#8D8796}
+  #diff{left:70px;top:420px;width:940px;padding:28px 0 26px}
+  .dl{font:500 28px/1.7 "JetBrains Mono";padding:0 30px;white-space:pre}
+  .dl.a{background:#E6F6EC;color:#1E6B3D}.dl.r{background:#FCECEC;color:#9A2B2B}
+  #appr{display:flex;justify-content:flex-end;gap:18px;padding:24px 30px 0}
+  .btn{padding:16px 30px;border-radius:18px;font:700 30px "Inter";border:3px solid #DDD9E2}
+  .btn.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* who */
+  #who{left:70px;top:330px;width:940px;padding:26px 0 12px}
+  .wr{display:grid;grid-template-columns:250px 1fr 1fr;align-items:center;padding:24px 34px;border-top:2px solid var(--hair);font:600 30px/1.25 "Inter";opacity:0}
+  .wr.h{border-top:none;font:600 22px "Inter";letter-spacing:.12em;color:var(--muted);opacity:1;padding-top:6px}
+  .wr b{font:800 32px "Inter"}
+  .wr .q{color:var(--purple);font-weight:800}
+
+  #recap{left:110px;top:330px;width:860px}
+  #recap .cap{padding:34px 40px 10px}
+  .rrow{display:flex;align-items:center;gap:22px;padding:24px 40px;border-top:2px solid var(--hair);font:600 33px/1.25 "Inter";opacity:0}
+  .dot{width:24px;height:24px;border-radius:8px;flex:none}
+  #handle{left:0;right:0;top:1060px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+  #illus{left:0;right:0;top:1160px;text-align:center;font:500 24px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="abs" id="illus">Illustrative screens</div>
+<div id="captions"></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const at=(s,f)=>s.start+(s.end-s.start)*f;
+
+const SV={
+ vibe:c=>`<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`,
+ assist:c=>`<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>`,
+ agent:c=>`<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg>`,
+ eye:`<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A10 10 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.4M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1"/></svg>`,
+ check:`<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2E9E5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`,
+};
+const claudeMark=s=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><g stroke="#D97757" stroke-width="5" stroke-linecap="round">${[0,30,60,90,120,150].map(a=>`<line x1="20" y1="5" x2="20" y2="35" transform="rotate(${a} 20 20)"/>`).join('')}</g></svg>`;
+
+$('stage').innerHTML=`
+<div class="abs" id="htitle"><span class="v">Vibe,</span> <span class="a">assisted</span><br>or <span class="g">agentic?</span></div>
+<div class="abs" id="trio">
+  <div class="tc" id="c0"><span class="ic" style="background:var(--orbg)">${SV.vibe('#D97757')}</span><b>Vibe</b><span>AI writes.<br>Nobody reads.</span></div>
+  <div class="tc" id="c1"><span class="ic" style="background:var(--bluebg)">${SV.assist('#2F6FEB')}</span><b>Assisted</b><span>You write.<br>AI helps.</span></div>
+  <div class="tc" id="c2"><span class="ic" style="background:var(--lilac)">${SV.agent('#820AD1')}</span><b>Agentic</b><span>Agent works.<br>You review.</span></div>
+</div>
+<div class="abs" id="spec"><div class="track"></div><div class="lab"><span>Fast &amp; loose</span><span>Under control</span></div></div>
+
+<div class="abs" id="seg"><div id="g0">Vibe</div><div id="g1">Assisted</div><div id="g2">Agentic</div></div>
+
+<div class="card" id="vchat"><div class="hd">${claudeMark(40)}<span class="cap">CHAT</span></div>
+  <div class="ub">Make me a coffee counter app.</div>
+  <div id="vcode"><pre>const [cups, setCups] = useState(0);
+function addCup() {
+  setCups(c => c + 1);
+  save(new Date());
+}
+return &lt;Button onClick={addCup}&gt;</pre><div id="eye">${SV.eye}Code: not read</div></div>
+  <div id="works">${SV.check}It works. Ship it.</div></div>
+
+<div class="card" id="proj"><div class="cap" style="padding:0 36px 12px">GOOD FOR</div>
+  <div class="pj">☕&nbsp; Coffee tracker</div><div class="pj">🎂&nbsp; Birthday list</div><div class="pj">⏱&nbsp; Gym timer</div></div>
+<div class="card" id="quote"><b>“Vibe coding”</b><span>Term coined by Andrej Karpathy · Feb 2025</span></div>
+
+<div class="card" id="ed"><div class="tb"><i></i><i></i><i></i></div>
+  <div class="ln"><span class="ck">✓</span><span class="g">1</span><span class="k">function</span><span class="f"> addCup</span><span>() {</span></div>
+  <div class="ln"><span class="ck">✓</span><span class="g">2</span><span>  cups = cups + </span><span class="s">1</span><span>;</span></div>
+  <div class="ln" id="gl"><span class="ck">✓</span><span class="g">3</span><span class="ghost" id="gt">  save(cups, new Date());</span></div>
+  <div class="ln"><span class="ck">✓</span><span class="g">4</span><span>}</span></div>
+</div>
+<div class="abs" id="tab">Tab ↹ to accept</div>
+<div class="abs" id="you">👀 You read every line</div>
+
+<div class="card" id="term">
+  <div class="ln2"><span class="pr">&gt;</span> Add a dark mode to my app</div>
+  <div class="ln2 dim">● Planning…</div>
+  <div class="ln2 ok">✓ Plan: 3 steps</div>
+  <div class="ln2 ok">✓ Edited 3 files</div>
+  <div class="ln2 bad">✗ Tests: 2 failed</div>
+  <div class="ln2 dim">● Fixing…</div>
+  <div class="ln2 ok">✓ Tests: 12 passed</div>
+</div>
+<div class="card" id="diff"><div class="cap" style="padding:0 30px 14px">REVIEW CHANGES · 3 FILES</div>
+  <div class="dl r">- background: white;</div>
+  <div class="dl a">+ background: var(--bg);</div>
+  <div class="dl a">+ @media (prefers-color-scheme: dark)</div>
+  <div class="dl r">- color: black;</div>
+  <div class="dl a">+ color: var(--text);</div>
+  <div id="appr"><span class="btn">Request changes</span><span class="btn go" id="apb">Approve</span></div></div>
+
+<div class="card" id="who">
+  <div class="wr h"><span></span><span>WHO WRITES</span><span>WHO READS</span></div>
+  <div class="wr"><b style="color:var(--or)">Vibe</b><span>AI</span><span class="q">Nobody</span></div>
+  <div class="wr"><b style="color:var(--blue)">Assisted</b><span>You + AI</span><span class="q">You</span></div>
+  <div class="wr"><b style="color:var(--purple)">Agentic</b><span>Agent</span><span class="q">Agent tests,<br>you review</span></div>
+</div>
+
+<div class="card" id="recap"><div class="cap">3 WAYS TO CODE WITH AI</div>
+  <div class="rrow"><span class="dot" style="background:var(--or)"></span>Vibe: describe it, don’t read it</div>
+  <div class="rrow"><span class="dot" style="background:var(--blue)"></span>Assisted: you write, AI helps</div>
+  <div class="rrow"><span class="dot" style="background:var(--purple)"></span>Agentic: give a goal, review the result</div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>`;
+
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=Math.max(0,s.start+(s.end-s.start)*acc/tot-.08);acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d,s.id,c.replace(/\*\*/g,'')]);});
+});
+chunks[0][0]=0;
+const chunkAt=(id,txt)=>{const c=chunks.find(c=>c[2]===id&&c[3].startsWith(txt));return c?c[0]:S[id].start};
+const rows=(sel,ts,t)=>document.querySelectorAll(sel).forEach((r,i)=>{const k=p(t,ts[i],.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-20}px)`;});
+const COL=[['#D97757','#FBEDE7'],['#2F6FEB','#E8F0FE'],['#820AD1','#F1E8FA']];
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=i===0?1:p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  // HOOK — all visible at frame 0; highlight cards with each spoken term
+  const H=S.hook,ho=1-p(t,H.next-.2,.2);
+  ['htitle','trio','spec'].forEach(id=>$(id).style.opacity=ho);
+  const hl=[0,chunkAt('hook','AI-'),chunkAt('hook','agentic')];
+  const act=t<chunkAt('hook','What')?(t>=hl[2]?2:t>=hl[1]?1:t>=.4?0:-1):-1;
+  [0,1,2].forEach(i=>{const c=$('c'+i);c.style.borderColor=act===i?COL[i][0]:'transparent';c.style.transform=`translateY(${act===i?-14:0}px) scale(${act===i?1.04:1})`;});
+
+  // segment indicator for vibe..agent2
+  const segOn=live(t,S.vibe.start,S.who.start);$('seg').style.opacity=segOn;
+  const cur=t>=S.agent.start?2:t>=S.assist.start?1:0;
+  [0,1,2].forEach(i=>{const g=$('g'+i);g.style.background=i===cur?COL[i][1]:'transparent';g.style.color=i===cur?COL[i][0]:'var(--muted)';});
+
+  // VIBE
+  const V=S.vibe;pop($('vchat'),t,V.start-.05,V.next);
+  $('eye').style.opacity=p(t,chunkAt('vibe','and you'),.3);$('eye').style.transform=`translate(-50%,-50%) scale(${lerp(.7,1,bk((t-chunkAt('vibe','and you'))/.4))})`;
+  const wk=p(t,chunkAt('vibe','if it'),.3);$('works').style.opacity=wk;$('works').style.transform=`scale(${lerp(.85,1,bk((t-chunkAt('vibe','if it'))/.4))})`;
+  const V2=S.vibe2;pop($('proj'),t,V2.start-.05,V2.next);rows('#proj .pj',[V2.start+.1,V2.start+.3,V2.start+.5],t);
+  pop($('quote'),t,chunkAt('vibe2','Andrej'),V2.next,30);
+
+  // ASSISTED
+  const A=S.assist;pop($('ed'),t,A.start-.05,A.next);
+  const tg=chunkAt('assist','The AI');const acc=chunkAt('assist','and explains');
+  $('gt').className=t>=acc?'':'ghost';$('gt').style.opacity=t>=tg?1:0;
+  const tk=live(t,tg,acc+.3);$('tab').style.opacity=tk;
+  const tr=chunkAt('assist','You review');document.querySelectorAll('#ed .ck').forEach((c,i)=>{c.style.opacity=p(t,tr+.15+i*.2,.2);});
+  pop($('you'),t,tr,A.next,20);
+
+  // AGENTIC
+  const G=S.agent;pop($('term'),t,G.start-.05,G.next);
+  const tl=[G.start+.1,chunkAt('agent','The agent'),chunkAt('agent','The agent')+.5,chunkAt('agent','edits'),chunkAt('agent','runs'),chunkAt('agent','and fixes'),chunkAt('agent','and fixes')+.7];
+  document.querySelectorAll('#term .ln2').forEach((l,i)=>{l.style.opacity=p(t,tl[i],.2);});
+  const G2=S.agent2;pop($('diff'),t,G2.start-.05,G2.next);
+  const ta=chunkAt('agent2','before')+.1;const ab=$('apb');ab.style.background=t>=ta?'var(--green)':'var(--ink)';ab.style.borderColor=t>=ta?'var(--green)':'var(--ink)';ab.textContent=t>=ta?'✓ Approved':'Approve';
+  ab.style.transform=`scale(${1+.08*Math.sin(clamp((t-ta)/.3)*Math.PI)})`;
+
+  // WHO
+  const Wh=S.who;pop($('who'),t,Wh.start-.05,Wh.next);
+  const tw=Wh.start+.15;rows('#who .wr:not(.h)',[tw,tw+.35,tw+.7],t);
+
+  $('illus').style.opacity=live(t,S.vibe.start,S.who.start)*.9;
+
+  // CTA
+  const Q=S.cta;const qk=p(t,Q.start-.22,.35);$('recap').style.opacity=qk;$('recap').style.transform=`translateY(${(1-qk)*50}px)`;
+  document.querySelectorAll('#recap .rrow').forEach((r,i)=>{const a=Q.start+.05+i*.14,k=p(t,a,.3);r.style.opacity=k;r.style.transform=`translateX(${(1-k)*-24}px)`;});
+  $('handle').style.opacity=p(t,Q.start+.7,.4);
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>
