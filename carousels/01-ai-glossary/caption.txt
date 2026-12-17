@@ -1,0 +1,13 @@
+AI words, explained for normal people. 📖
+
+Prompt. Model. Token. Context window. Hallucination. Agent. Connector. Skill. MCP.
+
+You hear these every day. Now you know what they mean, and what they change in real life.
+
+Save it for later. Send it to the friend who keeps asking "what's a token?"
+
+Note: the court case on slide 6 is invented on purpose, to show what a hallucination looks like. The word split on the token slide is illustrative too. Real splits vary by model.
+
+Which word should I explain next? 🤖
+
+#ai #aiforbeginners #artificialintelligence #claude #chatgpt #aitools #learnai #techexplained #promptengineering #aiagents
