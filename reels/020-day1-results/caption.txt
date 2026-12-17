@@ -1,0 +1,27 @@
+Day 1/7 · From chatting to delegating 🚀
+
+This week you'll learn to stop chatting with AI and start making it work for you. One fundamental a day.
+
+Day 1: ask for a result, not for help.
+
+❌ "help me with my lease" → a wall of text
+✅ Three parts:
+
+🎯 GOAL: what you want at the end
+"A list of every deadline and fee in my lease."
+
+🧩 CONTEXT: who you are, what you have, what matters
+"I'm the tenant, moving out in March. Lease attached."
+
+✅ DONE WHEN: what finished looks like
+"A table: item, date, amount, clause. Flag anything unclear."
+
+📝 Today's task (5 min): rewrite one prompt you use every week with these three parts. Save it. You'll use it again.
+
+⚠️ Always check the result. AI can miss things or get them wrong, especially in contracts. If something matters, ask a professional.
+
+The example in the video is illustrative.
+
+Tomorrow, Day 2: stop explaining yourself every chat. Follow so you don't miss it. 🤖
+
+#AI #Claude #ChatGPT #promptengineering #productivity #freetutorial #7daychallenge

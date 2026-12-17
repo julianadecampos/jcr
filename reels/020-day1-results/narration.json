@@ -1,0 +1,11 @@
+[
+ {"id":"hook","text":"Day one of seven. You're using AI like a chat. Let's make it work for you.","caps":"Day **1** of 7.|You're using AI|like a **chat.**|Let's make it|**work** for you."},
+ {"id":"bad","text":"Most people type this: help me with my lease. And they get a wall of text.","caps":"Most people type this:|help me with my **lease.**|And they get|a **wall** of text."},
+ {"id":"shift","text":"Stop asking for help. Ask for a result. In three parts.","caps":"Stop asking for **help.**|Ask for a **result.**|In **three** parts."},
+ {"id":"goal","text":"One: the goal. What do you want at the end?","caps":"One: the **goal.**|What do you want|at the **end?**"},
+ {"id":"context","text":"Two: context. Who you are, what you have, what matters.","caps":"Two: **context.**|Who you are,|what you have,|what **matters.**"},
+ {"id":"done","text":"Three: done when. Tell it what finished looks like.","caps":"Three: **done** when.|Tell it what|**finished** looks like."},
+ {"id":"result","text":"Now you get a table you can use, not a conversation.","caps":"Now you get a **table**|you can use,|not a **conversation.**"},
+ {"id":"task","text":"Today's task: rewrite one prompt you use every week, with these three parts.","caps":"Today's **task:**|rewrite one prompt|you use every week,|with these **three** parts."},
+ {"id":"cta","text":"Tomorrow: stop explaining yourself every chat. Follow for day two.","caps":"Tomorrow:|stop explaining yourself|every **chat.**|Follow for **day 2.**"}
+]

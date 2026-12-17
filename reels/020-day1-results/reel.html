@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Day 1/7 — Ask for results</title>
+<script src="timing.js"></script>
+<style>
+  :root{--ink:#141217;--muted:#7a7680;--hair:rgba(20,18,23,.08);--purple:#820AD1;--lilac:#F1E8FA;--green:#2E9E5B;--greenbg:#E3F4EA;
+        --or:#D97757;--orbg:#FBEDE7;--blue:#2F6FEB;--bluebg:#E8F0FE;--red:#D93A3A;--amber:#B7791F;--amberbg:#FDF3DC}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{font-family:"Inter",sans-serif;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;
+       background:radial-gradient(120% 80% at 50% 38%,#FAFAFA 0%,#F0F0F0 55%,#E3E3E3 100%)}
+  .abs{position:absolute}
+  .card{position:absolute;background:#fff;border-radius:36px;opacity:0;will-change:transform,opacity;
+        box-shadow:0 40px 90px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.05)}
+  .cap{font:600 24px "Inter";letter-spacing:.12em;color:var(--muted)}
+
+  /* series header */
+  #series{left:90px;right:90px;top:270px;display:flex;align-items:center;gap:20px;opacity:0}
+  #series .day{padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;font:800 28px "Inter";letter-spacing:.04em}
+  #series .nm{font:700 26px "Inter";color:var(--muted);letter-spacing:.06em}
+  #series .dots{margin-left:auto;display:flex;gap:10px}
+  #series .dots i{width:18px;height:18px;border-radius:50%;background:#D6D2DB;display:block}
+  #series .dots i.on{background:var(--purple);width:44px;border-radius:9px}
+
+  /* hook */
+  #hday{left:0;right:0;top:330px;text-align:center;font:900 300px/1 "Inter Display","Inter";letter-spacing:-.07em}
+  #hday span{color:var(--purple)}
+  #hday small{font:800 120px "Inter Display";color:#BDB8C4;letter-spacing:-.04em}
+  #hsub{left:40px;right:40px;top:650px;text-align:center;font:800 84px/1.05 "Inter";letter-spacing:-.045em}
+  #hsub s{text-decoration-color:var(--red);text-decoration-thickness:10px;color:#9A96A0}
+  #hsub em{font-style:normal;color:var(--purple)}
+  #ladder{left:140px;top:900px;width:800px;display:flex;align-items:center;justify-content:space-between}
+  #ladder .lb{font:700 30px "Inter";color:var(--muted)}
+  #ladder .ln{flex:1;height:8px;margin:0 22px;border-radius:4px;background:#DDD9E2;position:relative;overflow:hidden}
+  #ladder .ln i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--or),var(--purple));display:block}
+
+  /* bad prompt */
+  #bad{left:90px;top:370px;width:900px;padding:30px 36px 0;height:690px;overflow:hidden}
+  .hd{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .ub{margin-left:auto;width:fit-content;max-width:720px;padding:20px 28px;border-radius:28px 28px 8px 28px;background:#F0EEE6;font:500 38px/1.3 "Inter"}
+  #wall{margin-top:26px;position:relative}
+  #wall i{display:block;height:20px;border-radius:10px;background:#E7E4EB;margin:18px 0}
+  #fade{position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 85%)}
+  #wtag{position:absolute;right:30px;bottom:34px;padding:14px 24px;border-radius:999px;background:var(--redbg,#FCE9E9);color:var(--red);font:700 30px "Inter";opacity:0}
+
+  /* shift: typographic */
+  #sh1{left:0;right:0;top:420px;text-align:center;font:800 150px/1 "Inter Display";letter-spacing:-.06em;color:#A9A4B0;opacity:0}
+  #sh1 b{position:relative;color:var(--ink)}
+  #sh1 b::after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:16px;background:var(--red);border-radius:8px;transform:scaleX(var(--k,0));transform-origin:left}
+  #sh2{left:0;right:0;top:600px;text-align:center;font:900 170px/.98 "Inter Display";letter-spacing:-.065em;opacity:0}
+  #sh2 em{font-style:normal;background:linear-gradient(90deg,var(--purple),#C44FE0);-webkit-background-clip:text;color:transparent}
+  #pills{left:0;right:0;top:1000px;display:flex;justify-content:center;gap:18px}
+  .pl{padding:16px 28px;border-radius:999px;font:800 32px "Inter";letter-spacing:.06em;opacity:0}
+  .pl.g{background:var(--lilac);color:var(--purple)}.pl.c{background:var(--bluebg);color:var(--blue)}.pl.d{background:var(--greenbg);color:var(--green)}
+
+  /* builder */
+  #build{left:70px;top:370px;width:940px;padding:30px 34px 34px}
+  .blk{display:flex;gap:22px;align-items:flex-start;padding:22px 0;border-top:2px solid var(--hair);opacity:.18}
+  .blk:first-of-type{border-top:none}
+  .tg{flex:none;width:200px;padding:12px 0;border-radius:16px;text-align:center;font:800 24px "Inter";letter-spacing:.08em}
+  .blk .tx{font:500 34px/1.35 "Inter";min-height:46px}
+  .blk .ex{font:500 25px "Inter";color:var(--muted);margin-top:8px}
+  #send{display:flex;justify-content:flex-end;margin-top:20px;opacity:0}
+  #send span{padding:16px 34px;border-radius:18px;background:var(--ink);color:#fff;font:700 30px "Inter"}
+  .caret{display:inline-block;width:3px;height:38px;background:var(--ink);vertical-align:-6px;margin-left:2px}
+
+  /* result */
+  #res{left:70px;top:370px;width:940px;padding:28px 0 18px}
+  .tr{display:grid;grid-template-columns:1.5fr 1.2fr .8fr .7fr;align-items:center;padding:20px 32px;border-top:2px solid var(--hair);font:600 30px "Inter";opacity:0}
+  .tr.h{font:700 21px "Inter";letter-spacing:.1em;color:var(--muted);opacity:1;border-top:none;padding-top:4px}
+  .tr .am{font-weight:800}
+  .tr.warn{background:var(--amberbg)}
+  .tr .cl{color:var(--muted);font-weight:500}
+  #flag{margin:16px 32px 0;display:flex;gap:16px;align-items:center;padding:18px 24px;border-radius:20px;background:var(--amberbg);color:var(--amber);font:600 28px "Inter";opacity:0}
+  #vs{left:0;right:0;top:1020px;display:flex;justify-content:center;gap:24px;opacity:0}
+  #vs span{padding:14px 26px;border-radius:999px;font:700 28px "Inter"}
+
+  /* task */
+  #task{left:110px;top:370px;width:860px;padding:38px 44px 30px;border:4px solid var(--ink)}
+  #task .t{font:900 64px/1.05 "Inter Display";letter-spacing:-.04em;margin:14px 0 26px}
+  .ck{display:flex;align-items:center;gap:22px;padding:18px 0;font:600 34px "Inter";opacity:0}
+  .box{width:50px;height:50px;border-radius:14px;border:4px solid #CFCAD5;flex:none;display:flex;align-items:center;justify-content:center}
+  .box.on{background:var(--green);border-color:var(--green)}
+  #timer{position:absolute;right:-22px;top:-30px;padding:14px 22px;border-radius:999px;background:var(--or);color:#fff;font:800 28px "Inter";transform:rotate(6deg)}
+
+  /* next */
+  #next{left:110px;top:370px;width:860px;padding:36px 44px 40px}
+  #next .row{display:flex;gap:12px;margin:18px 0 30px}
+  #next .row i{flex:1;height:14px;border-radius:7px;background:#E4E0E8;display:block}
+  #next .row i.done{background:var(--purple)}
+  #next .t2{font:800 56px/1.08 "Inter";letter-spacing:-.035em}
+  #next .t2 span{filter:blur(0px)}
+  #fol{display:flex;align-items:center;gap:22px;margin-top:34px}
+  #fbtn{padding:20px 44px;border-radius:20px;background:var(--purple);color:#fff;font:800 34px "Inter"}
+  #handle{left:0;right:0;top:1080px;text-align:center;font:600 34px "Inter";color:var(--muted);opacity:0}
+  #illus{left:0;right:0;top:1160px;text-align:center;font:500 24px "Inter";color:var(--muted);opacity:0}
+
+  #captions{position:absolute;left:60px;right:60px;top:1225px;height:120px}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .26em;white-space:nowrap;font:500 72px/1.14 "Inter";letter-spacing:-.035em;opacity:0}
+  .capline b{font-weight:800}
+  .cw{display:inline-block;will-change:transform,opacity,filter}
+</style>
+</head>
+<body>
+<div class="abs" id="series"><span class="day">DAY 1/7</span><span class="nm">FROM CHATTING TO DELEGATING</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+
+<!-- HOOK -->
+<div class="abs" id="hday">Day <span>1</span><small>/7</small></div>
+<div class="abs" id="hsub">Stop <s>chatting</s><br>with AI. <em>Delegate.</em></div>
+<div class="abs" id="ladder"><span class="lb">Chat</span><span class="ln"><i id="lfill"></i></span><span class="lb" style="color:var(--purple)">Agent</span></div>
+
+<!-- BAD -->
+<div class="card" id="bad"><div class="hd"><svg width="40" height="40" viewBox="0 0 40 40"><g stroke="#D97757" stroke-width="5" stroke-linecap="round"><line x1="20" y1="5" x2="20" y2="35"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(30 20 20)"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(60 20 20)"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(90 20 20)"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(120 20 20)"/><line x1="20" y1="5" x2="20" y2="35" transform="rotate(150 20 20)"/></g></svg><span class="cap">CHAT</span></div>
+  <div class="ub">help me with my lease</div>
+  <div id="wallbox" style="position:relative;height:470px;overflow:hidden;margin-top:10px"><div id="wall"></div><div id="fade"></div></div><div id="wtag">Now what?</div></div>
+
+<!-- SHIFT -->
+<div class="abs" id="sh1">Ask for <b id="hb">help.</b></div>
+<div class="abs" id="sh2">Ask for a<br><em>result.</em></div>
+<div class="abs" id="pills"><span class="pl g">GOAL</span><span class="pl c">CONTEXT</span><span class="pl d">DONE WHEN</span></div>
+
+<!-- BUILDER -->
+<div class="card" id="build"><div class="cap" style="margin-bottom:8px">YOUR NEW PROMPT</div>
+  <div class="blk" id="b0"><span class="tg" style="background:var(--lilac);color:var(--purple)">GOAL</span><div><div class="tx" id="x0"></div><div class="ex">What you want at the end</div></div></div>
+  <div class="blk" id="b1"><span class="tg" style="background:var(--bluebg);color:var(--blue)">CONTEXT</span><div><div class="tx" id="x1"></div><div class="ex">Who you are · what you have · what matters</div></div></div>
+  <div class="blk" id="b2"><span class="tg" style="background:var(--greenbg);color:var(--green)">DONE WHEN</span><div><div class="tx" id="x2"></div><div class="ex">What finished looks like</div></div></div>
+  <div id="send"><span>Send</span></div>
+</div>
+
+<!-- RESULT -->
+<div class="card" id="res"><div class="cap" style="padding:0 32px 10px">LEASE · DEADLINES &amp; FEES</div>
+  <div class="tr h"><span>ITEM</span><span>WHEN</span><span>AMOUNT</span><span>CLAUSE</span></div>
+  <div class="tr"><span>Notice to leave</span><span>30 days before</span><span class="am">—</span><span class="cl">§12</span></div>
+  <div class="tr"><span>Cleaning fee</span><span>At move-out</span><span class="am">$150</span><span class="cl">§15</span></div>
+  <div class="tr"><span>Key return</span><span>Last day</span><span class="am">—</span><span class="cl">§14</span></div>
+  <div class="tr warn"><span>Deposit back</span><span>“Reasonable time”</span><span class="am">?</span><span class="cl">§16</span></div>
+  <div id="flag"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L22 20H2z"/><path d="M12 10v4M12 17h.01"/></svg>§16 is unclear. Ask before you sign.</div>
+</div>
+<div class="abs" id="vs"><span style="background:#ECEAEE;color:#9A96A0;text-decoration:line-through">Wall of text</span><span style="background:var(--greenbg);color:var(--green)">✓ A table you can use</span></div>
+
+<!-- TASK -->
+<div class="card" id="task"><span id="timer">5 min</span><div class="cap">TODAY’S TASK</div>
+  <div class="t">Rewrite one prompt you use every week.</div>
+  <div class="ck"><span class="box"></span>Goal: what you want at the end</div>
+  <div class="ck"><span class="box"></span>Context: who, what, what matters</div>
+  <div class="ck"><span class="box"></span>Done when: what finished looks like</div>
+</div>
+
+<!-- NEXT -->
+<div class="card" id="next"><div class="cap">TOMORROW · DAY 2/7</div>
+  <div class="row"><i class="done"></i><i id="d2"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="t2">Stop explaining yourself every chat.</div>
+  <div id="fol"><span id="fbtn">Follow</span><span style="font:600 30px Inter;color:var(--muted)">for Day 2</span></div>
+</div>
+<div class="abs" id="handle">@freeaitutorials</div>
+<div class="abs" id="illus">Illustrative example</div>
+<div id="captions"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const bk=x=>{x=clamp(x);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const live=(t,a,b,fi=.3,fo=.2)=>p(t,a-.16,fi)*(1-p(t,b-.2,fo));
+const pop=(el,t,a,b,dy=40)=>{const k=live(t,a,b);el.style.opacity=k;el.style.transform=`translateY(${(1-p(t,a,.45))*dy}px) scale(${lerp(.96,1,p(t,a,.45))})`;return k};
+const type=(str,t,a,cps=30)=>str.slice(0,Math.floor(clamp((t-a)*cps,0,str.length)));
+
+// wall of text
+$('wall').innerHTML=Array.from({length:40},(_,i)=>`<i style="width:${[100,96,88,100,72,94,100,83,60,98][i%10]}%"></i>`).join('');
+
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=Math.max(0,s.start+(s.end-s.start)*acc/tot-.08);acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d,s.id,c.replace(/\*\*/g,'')]);});
+});
+chunks[0][0]=0;
+const chunkAt=(id,txt)=>{const c=chunks.find(c=>c[2]===id&&c[3].startsWith(txt));return c?c[0]:S[id].start};
+
+const PROMPT=['A list of every deadline and fee in my lease.','I’m the tenant, moving out in March. Lease attached.','A table: item, date, amount, clause. Flag anything unclear.'];
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const k=i===0?1:p(t,a+j*.07,.3);w.style.opacity=k;w.style.filter=`blur(${(1-k)*14}px)`;w.style.transform=`translateY(${(1-k)*14}px)`;});});
+
+  // HOOK — visible at frame 0
+  const H=S.hook,hx=1-p(t,H.next-.25,.25);
+  ['hday','hsub','ladder'].forEach(id=>$(id).style.opacity=hx);
+  $('hday').style.transform=`scale(${1+.015*Math.sin(t*3)})`;
+  const tw=chunkAt('hook','Let');$('lfill').style.width=`${lerp(6,100,p(t,tw,.9))}%`;
+  // series header from bad onwards
+  $('series').style.opacity=live(t,S.bad.start,DURATION+1)*1;
+
+  // BAD
+  const B=S.bad;pop($('bad'),t,B.start-.05,B.next);
+  const tw2=chunkAt('bad','And');
+  $('wall').style.transform=`translateY(${-Math.max(0,t-tw2)*260}px)`;
+  $('wall').style.opacity=t>=chunkAt('bad','help')+.4?1:0;
+  const wk=p(t,chunkAt('bad','a wall'),.3);$('wtag').style.opacity=wk;$('wtag').style.transform=`scale(${lerp(.7,1,bk((t-chunkAt('bad','a wall'))/.4))})`;
+
+  // SHIFT — typographic
+  const Sh=S.shift,so=1-p(t,Sh.next-.2,.2);
+  $('sh1').style.opacity=p(t,Sh.start-.1,.25)*so;
+  $('hb').style.setProperty('--k',p(t,Sh.start+.55,.25));
+  const tr=chunkAt('shift','Ask');const k2=p(t,tr,.3);$('sh2').style.opacity=k2*so;$('sh2').style.transform=`scale(${lerp(.8,1,bk((t-tr)/.45))})`;
+  const t3=chunkAt('shift','In');document.querySelectorAll('#pills .pl').forEach((e,i)=>{const k=p(t,t3+i*.18,.25);e.style.opacity=k*so;e.style.transform=`translateY(${(1-k)*30}px)`;});
+
+  // BUILDER (goal -> context -> done)
+  const G=S.goal,C=S.context,D=S.done;
+  pop($('build'),t,G.start-.05,D.next);
+  [[G,0],[C,1],[D,2]].forEach(([s,i])=>{
+    const a=s.start+.1,b=$('b'+i);const on=t>=a;
+    b.style.opacity=on?lerp(.18,1,p(t,a,.3)):.18;
+    b.style.transform=`translateX(${on?(1-p(t,a,.35))*-24:0}px)`;
+    const txt=type(PROMPT[i],t,a+.35,34);
+    $('x'+i).innerHTML=txt+((t>=a&&txt.length<PROMPT[i].length)?'<span class="caret"></span>':'');
+  });
+  $('send').style.opacity=p(t,D.end-.3,.3);
+
+  // RESULT
+  const R=S.result;pop($('res'),t,R.start-.05,R.next);
+  document.querySelectorAll('#res .tr:not(.h)').forEach((r,i)=>{const k=p(t,R.start+.15+i*.22,.25);r.style.opacity=k;r.style.transform=`translateY(${(1-k)*14}px)`;});
+  const tf=R.start+1.1;$('flag').style.opacity=p(t,tf,.3);
+  const tv=chunkAt('result','not');const vk=live(t,tv,R.next);$('vs').style.opacity=vk;$('vs').style.transform=`translateY(${(1-p(t,tv,.4))*20}px)`;
+
+  // TASK
+  const T=S.task;pop($('task'),t,T.start-.05,T.next);
+  const tt=chunkAt('task','with');
+  document.querySelectorAll('#task .ck').forEach((c,i)=>{const a=T.start+.3+i*.2;c.style.opacity=p(t,a,.3);
+    const on=t>=tt+i*.25;const bx=c.querySelector('.box');bx.className='box'+(on?' on':'');bx.innerHTML=on?'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>':'';});
+  $('timer').style.transform=`rotate(6deg) scale(${lerp(.6,1,bk((t-T.start-.4)/.4))})`;
+
+  // NEXT
+  const Q=S.cta;pop($('next'),t,Q.start-.05,DURATION+1);
+  $('d2').style.background=t>=Q.start+.5?`rgba(130,10,209,${.25+.25*Math.sin(t*6)})`:'#E4E0E8';
+  const tfo=chunkAt('cta','Follow');const fb=$('fbtn');const pressed=t>=tfo+.4;
+  fb.textContent=pressed?'✓ Following':'Follow';fb.style.background=pressed?'var(--green)':'var(--purple)';
+  fb.style.transform=`scale(${1-.06*Math.sin(clamp((t-tfo-.3)/.25)*Math.PI)})`;
+  $('handle').style.opacity=p(t,Q.start+.6,.4);
+
+  $('illus').style.opacity=(live(t,S.bad.start,S.shift.start)+live(t,S.goal.start,S.task.start))*.9;
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>
