@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel 018 — stop_paying.exe</title>
+<script src="timing.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{background:#008080;font-family:"Liberation Sans",sans-serif;color:#000;position:relative}
+  #scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.11) 0 2px,transparent 2px 5px);pointer-events:none;z-index:50}
+  #vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(0,0,0,.35));pointer-events:none;z-index:49}
+  .vhs{position:absolute;top:200px;font:700 42px "JetBrains Mono";color:#fff;text-shadow:3px 0 #f0f,-3px 0 #0ff;z-index:40}
+  #play{left:70px}#tc{right:70px}
+
+  .win{position:absolute;background:#C0C0C0;border:4px solid;border-color:#fff #404040 #404040 #fff;box-shadow:12px 12px 0 rgba(0,0,0,.35);opacity:0;transform-origin:50% 0}
+  .tb{background:linear-gradient(90deg,#000080,#1084D0);color:#fff;font:700 32px "Liberation Sans";padding:9px 14px;display:flex;align-items:center;gap:12px}
+  .tb .x{margin-left:auto;background:#C0C0C0;color:#000;border:3px solid;border-color:#fff #404040 #404040 #fff;width:42px;height:38px;display:flex;align-items:center;justify-content:center;font-size:26px}
+  .win.off .tb{background:linear-gradient(90deg,#808080,#A8A8A8)}
+  .bd{padding:30px 36px;font:400 40px/1.3 "Liberation Sans"}
+  .btn{display:inline-block;padding:14px 34px;border:4px solid;border-color:#fff #404040 #404040 #fff;font:700 34px "Liberation Sans";background:#C0C0C0;outline:2px dotted transparent;outline-offset:-10px}
+  .btn.dn{border-color:#404040 #fff #fff #404040;transform:translate(2px,2px)}
+  .bar{height:48px;border:3px solid;border-color:#404040 #fff #fff #404040;display:flex;gap:6px;padding:5px;background:#fff}
+  .bar i{width:30px;background:#000080;display:block}
+  .row{display:flex;align-items:center;gap:20px;padding:10px 0;font:400 38px "Liberation Sans"}
+  .row .pr{margin-left:auto;font-weight:700}
+  .row s{text-decoration-color:#D00;text-decoration-thickness:5px}
+  .field{background:#fff;border:3px solid;border-color:#404040 #fff #fff #404040;padding:16px 20px;font:400 36px/1.3 "Liberation Sans";min-height:110px}
+  .caret{display:inline-block;width:3px;height:40px;background:#000;vertical-align:-6px;margin-left:2px}
+  .file{display:flex;align-items:center;gap:22px;padding:14px 18px;margin-top:18px;background:#fff;border:3px solid;border-color:#404040 #fff #fff #404040;font:700 34px "Liberation Sans"}
+  .file span{display:block;font:400 26px "Liberation Sans";color:#226622;margin-top:4px}
+  .stamp{position:absolute;left:44px;bottom:30px;padding:8px 24px;border:7px solid #D00;color:#D00;font:900 44px "Liberation Sans";letter-spacing:.06em;transform:rotate(-6deg) scale(1.4);opacity:0;background:rgba(255,255,255,.6)}
+  .chk{display:inline-flex;width:44px;height:44px;background:#fff;border:3px solid;border-color:#404040 #fff #fff #404040;align-items:center;justify-content:center;vertical-align:-8px;margin-right:16px}
+  .tabs{display:flex;gap:4px;margin:-6px 0 20px}.tabs span{padding:10px 20px;border:3px solid;border-color:#fff #404040 #C0C0C0 #fff;font:400 30px "Liberation Sans"}
+  .tabs span.on{font-weight:700;background:#C0C0C0;transform:translateY(-4px)}
+  #cursor{position:absolute;z-index:45;opacity:0;pointer-events:none}
+
+  #illus{position:absolute;left:0;right:0;top:1160px;text-align:center;font:400 24px "JetBrains Mono";color:#CFF;opacity:0;z-index:40}
+  #handle{position:absolute;left:0;right:0;top:1120px;text-align:center;font:700 36px "JetBrains Mono";color:#fff;text-shadow:3px 3px 0 #000;opacity:0;z-index:40}
+  #captions{position:absolute;left:40px;right:40px;top:1225px;height:120px;z-index:40}
+  .capline{position:absolute;inset:0;display:flex;justify-content:center;gap:0 .5em;white-space:nowrap;font:700 64px/1.2 "JetBrains Mono";letter-spacing:-.03em;color:#fff;text-shadow:4px 4px 0 #000;opacity:0}
+  .capline b{color:#FFE600}
+  .cw{display:inline-block}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="vhs" id="play">▶ PLAY</div><div class="vhs" id="tc">00:00:00</div>
+<div id="illus">Illustrative screens</div>
+<div id="handle">@freeaitutorials</div>
+<div id="captions"></div>
+<svg id="cursor" width="56" height="84" viewBox="0 0 14 21"><path d="M1 1v16l4-4 3 7 3-1-3-7h6z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
+<div id="scan"></div><div id="vig"></div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const p=(t,a,d)=>eo((t-a)/d);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const S={};TIMING.forEach((s,i)=>{S[s.id]={...s,next:TIMING[i+1]?TIMING[i+1].start:DURATION}});
+const at=(s,f)=>s.start+(s.end-s.start)*f;
+// retro window open: 3-step zoom, instant close
+const W=(el,t,a,b)=>{const on=t>=a-.12&&t<b;el.style.opacity=on?1:0;const k=clamp((t-(a-.12))/.12);const q=Math.ceil(k*3)/3;el.style.transform=`scale(${lerp(.7,1,q)})`;return on};
+const type=(str,t,a,cps=26)=>str.slice(0,Math.floor(clamp((t-a)*cps,0,str.length)));
+
+const warn=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2L23 21H1z" fill="#FFE600" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9v5" stroke="#000" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.4"/></svg>`;
+const info=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1060E0" stroke="#000" stroke-width="1.2"/><circle cx="12" cy="7" r="1.6" fill="#fff"/><path d="M12 11v7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;
+const ok=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#22AA44" stroke="#000" stroke-width="1.2"/><path d="M6.5 12.5l3.5 3.5 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const FC={PDF:'#D93A3A',XLSX:'#1E8A44',PPTX:'#D2691E',DOCX:'#2050C8',TXT:'#666'};
+const fileIcon=(k,w=64)=>`<svg width="${w}" height="${w*1.22}" viewBox="0 0 60 73" style="flex:none"><path d="M4 2h34l18 18v51H4z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M38 2v18h18" fill="#ddd" stroke="#000" stroke-width="3"/><rect x="0" y="38" width="${k.length>3?54:46}" height="22" fill="${FC[k]}" stroke="#000" stroke-width="2"/><text x="${k.length>3?27:23}" y="54" text-anchor="middle" font-family="Liberation Sans" font-weight="700" font-size="${k.length>3?14:16}" fill="#fff">${k}</text></svg>`;
+const win=(id,title,body,style,icon='')=>`<div class="win" id="${id}" style="${style}"><div class="tb">${icon}${title}<span class="x">×</span></div><div class="bd">${body}</div></div>`;
+
+const APPS=[
+  {id:'s1',exe:'pdf_converter.exe',ask:'Turn this Word doc into a PDF.',att:'DOCX',out:['PDF','Contract draft.pdf']},
+  {id:'s2',exe:'pdf_to_excel.exe',ask:'Put these tables in a spreadsheet.',att:'PDF',out:['XLSX','Statement tables.xlsx']},
+  {id:'s3',exe:'slide_maker.exe',ask:'Turn my notes into a deck.',att:'TXT',out:['PPTX','Project kickoff.pptx']},
+  {id:'s4',exe:'resume_builder.exe',ask:'Here’s my experience. Make my resume in Word.',att:null,out:['DOCX','Resume.docx']},
+];
+const bar=n=>`<div class="bar">${'<i></i>'.repeat(n)}</div>`;
+
+let H=`
+${win('hw','stop_paying.exe','<div style="font:700 104px/1.0 Liberation Sans;letter-spacing:-.02em;padding:6px 0">Stop paying<br>for these apps.</div>','left:70px;top:290px;width:940px')}
+${win('sw','Subscriptions found: 4',`
+  <div class="row">${fileIcon('PDF',40)}<span class="n">PDF converter</span><span class="pr">$ / mo</span></div>
+  <div class="row">${fileIcon('XLSX',40)}<span class="n">PDF to Excel tool</span><span class="pr">$ / mo</span></div>
+  <div class="row">${fileIcon('PPTX',40)}<span class="n">Slide maker</span><span class="pr">$ / mo</span></div>
+  <div class="row">${fileIcon('DOCX',40)}<span class="n">Resume builder</span><span class="pr">$ / mo</span></div>
+  <div style="margin-top:14px">${bar(0)}</div>`,'left:110px;top:640px;width:860px',warn(36))}
+${win('aw','AI found',`<div style="display:flex;gap:26px;align-items:center">${ok(80)}<div style="font:700 44px Liberation Sans">Your AI can do all four.</div></div><div style="text-align:right;margin-top:24px"><span class="btn" id="abtn">OK</span></div>`,'left:200px;top:820px;width:760px')}`;
+APPS.forEach(a=>{H+=`
+${win(a.id+'e',a.exe,`<div style="display:flex;gap:26px;align-items:center">${warn(84)}<div>This app costs <b>$ / mo.</b><br>You already have AI.</div></div><div style="text-align:right;margin-top:22px"><span class="btn cb">Cancel subscription</span></div><div class="stamp">CANCELLED</div>`,'left:70px;top:290px;width:940px')}
+${win(a.id+'c','Claude',`${a.att?`<div class="file" style="margin:0 0 16px;width:fit-content">${fileIcon(a.att,40)}<div>Attached</div></div>`:''}<div class="field"><span class="tx"></span><span class="caret"></span></div>
+  <div style="display:flex;gap:20px;align-items:center;margin-top:18px"><div style="flex:1" class="pb">${bar(0)}</div><span class="btn sb">Send</span></div>
+  <div class="file out">${fileIcon(a.out[0],60)}<div>${a.out[1]}<span>✓ Saved. Ready to download.</span></div></div>`,'left:110px;top:600px;width:900px')}`;});
+H+=`
+${win('pw','Free plan','<div style="display:flex;gap:22px;align-items:center">'+ok(64)+'<b>Works on the free plan.</b></div>','left:110px;top:290px;width:860px',info(34))}
+${win('setw','Settings',`<div class="tabs"><span>General</span><span class="on">Capabilities</span><span>Connectors</span></div>
+  <div style="font:400 38px Liberation Sans;padding:14px 0"><span class="chk" id="ck"></span><b>Create and edit files</b></div>
+  <div style="font:400 28px Liberation Sans;color:#333;padding-left:64px">Docs, sheets, slides and PDFs</div>
+  <div style="text-align:right;margin-top:26px"><span class="btn">Apply</span></div>`,'left:110px;top:560px;width:860px')}
+${win('t1','File limit',`<div style="display:flex;gap:26px;align-items:center">${info(84)}<div><b style="font-size:56px">30 MB</b><br>max per file</div></div>`,'left:90px;top:290px;width:820px')}
+${win('t2','Warning',`<div style="display:flex;gap:26px;align-items:center">${warn(84)}<div>Always <b>check the result</b><br>before you send it.</div></div><div style="text-align:right;margin-top:22px"><span class="btn">OK</span></div>`,'left:170px;top:640px;width:820px',warn(34))}
+${win('cw','Cancel subscriptions?',`<div style="display:flex;gap:26px;align-items:center">${info(84)}<div style="font:700 48px/1.2 Liberation Sans">Which app are you<br>cancelling first?</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px"><span class="btn" style="text-align:center">PDF</span><span class="btn" style="text-align:center">Excel</span><span class="btn" style="text-align:center">Slides</span><span class="btn" style="text-align:center">Resume</span></div>`,'left:90px;top:400px;width:900px')}`;
+$('stage').innerHTML=H;
+
+const chunks=[];
+TIMING.forEach(s=>{
+  const parts=s.caps.split('|'),lens=parts.map(c=>c.replace(/\*\*/g,'').length),tot=lens.reduce((a,b)=>a+b,0);let acc=0;
+  parts.forEach((c,i)=>{const a=Math.max(0,s.start+(s.end-s.start)*acc/tot-.08);acc+=lens[i];
+    const d=document.createElement('div');d.className='capline';
+    d.innerHTML=c.split(' ').map(w=>{const b=w.includes('**');w=w.replace(/\*\*/g,'');return `<span class="cw">${b?'<b>'+w+'</b>':w}</span>`}).join('');
+    $('captions').appendChild(d);chunks.push([a,d,s.id,c.replace(/\*\*/g,'')]);});
+});
+chunks[0][0]=0;
+const chunkAt=(id,txt)=>{const c=chunks.find(c=>c[2]===id&&c[3].startsWith(txt));return c?c[0]:S[id].start};
+const setBar=(el,k,n=24)=>{const want=Math.round(clamp(k)*n);const cur=el.children.length;if(cur!==want)el.innerHTML='<i></i>'.repeat(want);};
+// cursor path helper
+const cur=$('cursor');let cx=900,cy=1500;
+const moveTo=(t,a,x0,y0,x1,y1,d=.4)=>{const k=p(t,a,d);return [lerp(x0,x1,k),lerp(y0,y1,k)];};
+
+function render(t){
+  chunks.forEach(([a,el],i)=>{const nxt=chunks[i+1]?chunks[i+1][0]:1e9;el.style.opacity=(t>=a&&t<nxt)?1:0;
+    [...el.children].forEach((w,j)=>{const on=i===0||t>=a+j*.06;w.style.opacity=on?1:0;});});
+  const sec=Math.floor(t),fr=Math.floor((t%1)*30);
+  $('tc').textContent=`00:00:${String(sec).padStart(2,'0')}`;
+  $('play').style.opacity=(Math.floor(t*1.5)%2)?.55:1;
+  let cvis=0,pos=[cx,cy],down=false;
+
+  // HOOK — both windows visible at frame 0
+  const Hk=S.hook,hn=Hk.next;
+  $('hw').style.opacity=t<hn?1:0;$('hw').style.transform='none';
+  $('sw').style.opacity=t<hn?1:0;$('sw').style.transform='none';
+  setBar($('sw').querySelector('.bar'),p(t,.2,1.8),24);
+  document.querySelectorAll('#sw .row').forEach((r,i)=>{const s=t>=.5+i*.35;const n=r.querySelector('.n');n.innerHTML=s?`<s>${n.textContent}</s>`:n.textContent;r.style.opacity=s?.6:1;});
+  const ta=chunkAt('hook','You');W($('aw'),t,ta,hn);
+  if(t>ta-.6&&t<hn){cvis=1;pos=moveTo(t,ta-.6,700,1500,880,1010,.5);down=t>ta+.55&&t<ta+.75;$('abtn').classList.toggle('dn',down);}
+  $('hw').classList.toggle('off',t>=ta);$('sw').classList.toggle('off',t>=ta);
+
+  // SWAPS
+  APPS.forEach(a=>{const s=S[a.id];const e=$(a.id+'e'),c=$(a.id+'c');
+    W(e,t,s.start,s.next);
+    const tcan=s.start+.7;const cb=e.querySelector('.cb');cb.classList.toggle('dn',t>tcan&&t<tcan+.2);
+    const st=e.querySelector('.stamp');const sk=p(t,tcan+.15,.2);st.style.opacity=sk;st.style.transform=`rotate(-6deg) scale(${lerp(1.5,1,sk)})`;
+    const tc2=s.start+.9;const on=W(c,t,tc2,s.next);e.classList.toggle('off',t>=tc2);
+    c.querySelector('.tx').textContent=type(a.ask,t,tc2+.25,28);
+    c.querySelector('.caret').style.opacity=(Math.floor(t*2.5)%2)?0:1;
+    const tsend=tc2+.3+a.ask.length/28+.25;const sb=c.querySelector('.sb');sb.classList.toggle('dn',t>tsend&&t<tsend+.2);
+    setBar(c.querySelector('.pb .bar'),p(t,tsend+.15,.9),18);
+    const out=c.querySelector('.out');out.style.opacity=t>=tsend+1.1?1:0;
+    if(t>=s.start&&t<s.next){cvis=1;
+      if(t<tcan+.3){pos=moveTo(t,s.start,560,1100,720,500,.5);down=t>tcan&&t<tcan+.2;}
+      else{pos=moveTo(t,tcan+.3,720,500,920,920,.6);down=t>tsend&&t<tsend+.2;}}
+  });
+
+  // SETTINGS
+  const G=S.setting;W($('pw'),t,G.start,G.next);
+  const ts=chunkAt('setting','Just');W($('setw'),t,ts,G.next);$('pw').classList.toggle('off',t>=ts);
+  const tck=chunkAt('setting','is on');$('ck').innerHTML=t>=tck?'<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 12l5 5 11-12" fill="none" stroke="#000" stroke-width="4"/></svg>':'';
+  if(t>ts&&t<G.next){cvis=1;pos=moveTo(t,ts,800,1100,195,760,.6);down=t>tck-.1&&t<tck+.1;}
+
+  // TIP
+  const T=S.tip;W($('t1'),t,T.start,T.next);const t2=chunkAt('tip','And');W($('t2'),t,t2,T.next);$('t1').classList.toggle('off',t>=t2);
+
+  // CTA
+  const Q=S.cta;W($('cw'),t,Q.start-.1,DURATION+1);
+  $('handle').style.opacity=t>=Q.start+.6?1:0;
+  $('illus').style.opacity=(t>=S.s1.start&&t<Q.start)?.9:0;
+
+  cur.style.opacity=cvis;cur.style.left=pos[0]+'px';cur.style.top=pos[1]+'px';cur.style.transform=`scale(${down?.88:1})`;
+}
+window.render=render;
+if(!location.search.includes('capture')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}else render(0);
+</script>
+</body>
+</html>
